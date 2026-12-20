@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eyemaxxing — Scelixlooks</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root{--bg:#090b10;--card:#111520;--card2:#161c2b;--line:#242c40;--txt:#eef2ff;--mut:#9aa4bd;--acc:#22c55e;--gold:#eab308;--err:#ef4444}
+    *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--txt)}
+    .wrap{max-width:540px;margin:0 auto;padding:14px 14px 48px}
+    .hero{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+    .hero img{width:100%;height:205px;object-fit:cover;display:block}
+    .hero-ov{padding:14px;background:linear-gradient(180deg,rgba(9,11,16,.15),rgba(9,11,16,.95))}
+    .tag{font-size:11px;letter-spacing:.12em;color:var(--mut);text-transform:uppercase}
+    h1{margin:4px 0 6px;font-size:22px} .sub{margin:0;color:var(--mut);font-size:13px}
+    .card{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+    .row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    .pill{padding:5px 10px;border-radius:999px;font-size:12px;font-weight:600}
+    .pill.ok{background:rgba(34,197,94,.16);color:#86efac;border:1px solid rgba(34,197,94,.35)}
+    .pill.no{background:rgba(239,68,68,.16);color:#fca5a5;border:1px solid rgba(239,68,68,.35)}
+    .pill.wait{background:rgba(234,179,8,.16);color:#fde047;border:1px solid rgba(234,179,8,.35)}
+    btn,button{cursor:pointer;border:0;border-radius:12px;padding:10px 14px;font-weight:600;font-size:14px}
+    .btn-gold{background:var(--gold);color:#111;width:100%}
+    .btn-ok{background:var(--acc);color:#06210f;display:inline-flex;align-items:center;gap:6px}
+    .btn-no{background:var(--err);color:#fff;display:inline-flex;align-items:center;gap:6px}
+    .btn-ghost{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+    input,textarea{width:100%;background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px;margin-top:6px}
+    .sample{border:1px dashed #475569;border-radius:14px;padding:12px;background:#0d121d;margin-top:10px}
+    .sample-head{display:flex;justify-content:space-between;font-size:12px;color:#93c5fd;border-bottom:1px solid #1e293b;padding-bottom:6px;margin-bottom:8px}
+    .sample-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px}
+    .sample-grid b{color:#e2e8f0}
+    .lesson{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
+    .lesson-imgs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+    .lesson-imgs img{width:100%;height:110px;object-fit:cover;border-radius:10px}
+    .req{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
+    .req img{width:100%;max-height:220px;object-fit:contain;border-radius:10px;background:#07090e;margin-top:8px}
+    .msg{margin-top:10px;padding:12px;border-radius:12px;font-size:14px;line-height:1.45}
+    .msg.ok{background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.4);color:#bbf7d0}
+    .msg.no{background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.4);color:#fecaca}
+    .msg.wait{background:rgba(234,179,8,.14);border:1px solid rgba(234,179,8,.4);color:#fef08a}
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;flex-direction:column;z-index:50}
+    .modal.open{display:flex}
+    .modal-top{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#0d111a;border-bottom:1px solid var(--line)}
+    .modal iframe{flex:1;width:100%;border:0;background:#fff}
+    .hidden{display:none!important}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <img id="heroImg" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=900&q=80" alt="Eyemaxxing" />
+    <div class="hero-ov">
+      <div class="tag">Scelixlooks • Hunter Eyes Protocol</div>
+      <h1>Eyemaxxing</h1>
+      <p class="sub">30 kunlik qo‘llanma — PDF darsliklar, sxemalar va mashqlar</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div>
+        <div id="userLabel" style="font-weight:700">Foydalanuvchi</div>
+        <div id="subInfo" class="sub">Tekshirilmoqda...</div>
+      </div>
+      <span id="statusPill" class="pill no">Yopiq</span>
+    </div>
+    <div id="statusBanner"></div>
+  </div>
+
+  <div id="payCard" class="card">
+    <h3 style="margin:0 0 6px">Kurs narxi: 29 000 UZS (30 kun)</h3>
+    <div class="sub">To‘lov ilova ichida amalga oshiriladi. Karta raqam: <b id="cardNum">8600 0000 0000 0000</b></div>
+
+    <div class="sample">
+      <div class="sample-head"><span>CHEK NAMUNASI (TO‘LOV)</span><span>TO‘LANDI ✓</span></div>
+      <div class="sample-grid">
+        <div><span>Karta:</span> <b>8600 •••• 0000</b></div>
+        <div><span>Summa:</span> <b>29 000 UZS</b></div>
+        <div><span>Sana:</span> <b>20.12.2026 13:45</b></div>
+        <div><span>Holat:</span> <b>Muvaffaqiyatli</b></div>
+      </div>
+    </div>
+
+    <button class="btn-gold" style="margin-top:12px" onclick="openCheckout()">Sotib olish (29 000 UZS)</button>
+
+    <div id="checkoutBox" class="hidden" style="margin-top:12px">
+      <label class="sub">Chek rasmini yuklang (Chek yuborish)</label>
+      <input id="receiptFile" type="file" accept="image/*" />
+      <button class="btn-ok" style="width:100%;justify-content:center;margin-top:10px" onclick="submitReceipt()">Chek yuborish</button>
+    </div>
+  </div>
+
+  <div id="lessonsCard" class="card hidden">
+    <h3 style="margin:0 0 6px">Darsliklar (1 oyga ochiq)</h3>
+    <div id="lessonsList"></div>
+  </div>
+
+  <!-- FAQAT @abthe01 UCHUN KO'RINADI -->
+  <div id="adminCard" class="card hidden">
+    <div class="row">
+      <h3 style="margin:0">Admin panel (@abthe01)</h3>
+      <button class="btn-ghost" onclick="toggleAdminBody()">Ochish / Yopish</button>
+    </div>
+    <div id="adminBody" class="hidden" style="margin-top:12px">
+      <h4>1. Hero (Eyemaxxing) rasmini o‘zgartirish</h4>
+      <input id="heroUrlInput" placeholder="Rasm URL (yoki pastdan fayl tanlang)" />
+      <input id="heroFileInput" type="file" accept="image/*" />
+      <button class="btn-ghost" style="margin-top:8px" onclick="saveHero()">Hero rasmni saqlash</button>
+
+      <h4 style="margin-top:16px">2. Karta raqami</h4>
+      <input id="cardInput" placeholder="8600 ..." />
+      <button class="btn-ghost" style="margin-top:8px" onclick="saveCard()">Kartani saqlash</button>
+
+      <h4 style="margin-top:16px">3. Darslik va PDF qo‘shish</h4>
+      <input id="lessonTitle" placeholder="Dars nomi (masalan: 1-hafta — Anatomiya)" />
+      <textarea id="lessonDesc" rows="3" placeholder="Dars matni / qisqacha tavsif"></textarea>
+      <input id="lessonPdf" placeholder="PDF havola (https://...pdf) — qo‘shilsa bosganda to‘g‘ridan-to‘g‘ri PDF ochiladi" />
+      <input id="lessonImgs" placeholder="Qo‘shimcha rasmlar URL (vergul bilan)" />
+      <button class="btn-ok" style="margin-top:8px" onclick="addLesson()">Darslikni qo‘shish</button>
+
+      <h4 style="margin-top:18px">4. Kelgan so‘rovlar va cheklar</h4>
+      <div id="requestsList"></div>
+    </div>
+  </div>
+</div>
+
+<div id="pdfModal" class="modal">
+  <div class="modal-top">
+    <span id="pdfTitle" style="font-weight:700">PDF Qo‘llanma</span>
+    <div class="row">
+      <a id="pdfExternal" target="_blank" style="color:#93c5fd;font-size:13px;margin-right:8px">Yangi oynada</a>
+      <button class="btn-ghost" onclick="closePdf()">Yopish</button>
+    </div>
+  </div>
+  <iframe id="pdfFrame"></iframe>
+</div>
+
+<script>
+const ADMIN_USERNAME = "abthe01";
+const tg = window.Telegram?.WebApp;
+tg?.ready(); tg?.expand();
+
+const tgUser = tg?.initDataUnsafe?.user;
+// Test uchun brauzerda ?u=abthe01 ishlatish mumkin; Telegram ichida faqat haqiqiy username ishlaydi
+const urlUser = new URLSearchParams(location.search).get("u");
+const currentUsername = (tgUser?.username || urlUser || "mehmon").toLowerCase().replace(/^@/, "");
+const currentName = tgUser?.first_name || currentUsername;
+const isAdmin = currentUsername === ADMIN_USERNAME;
+
+const KEY = "eyemaxxing_v2_state";
+const defaultState = {
+  cardNumber: "8600 0000 0000 0000",
+  heroImage: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=900&q=80",
+  lessons: [
+    {
+      id: "l1",
+      title: "Dars #1 — Hunter Eyes anatomiyasi",
+      desc: "Uyqu rejimi, mushak zo‘riqishini kamaytirish va kundalik protokol.",
+      pdfUrl: "",
+      images: []
+    }
+  ],
+  users: {}, // username -> { expiresAt: ms }
+  requests: [] // { id, username, name, receiptDataUrl, status: 'pending'|'approved'|'rejected', createdAt }
+};
+
+let state = loadState();
+function loadState(){
+  try { return { ...defaultState, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; }
+  catch { return structuredClone(defaultState); }
+}
+function saveState(){ localStorage.setItem(KEY, JSON.stringify(state)); render(); }
+
+function hasActiveAccess(u){
+  if (u === ADMIN_USERNAME) return true;
+  const exp = state.users?.[u]?.expiresAt || 0;
+  return exp > Date.now();
+}
+
+function openCheckout(){ document.getElementById("checkoutBox").classList.remove("hidden"); }
+
+function fileToDataUrl(file){
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(r.result);
+    r.onerror = rej;
+    r.readAsDataURL(file);
+  });
+}
+
+async function submitReceipt(){
+  const f = document.getElementById("receiptFile").files[0];
+  if (!f) return alert("Iltimos, chek rasmini tanlang.");
+  const receiptDataUrl = await fileToDataUrl(f);
+  const existing = state.requests.find(r => r.username === currentUsername && r.status === "pending");
+  if (existing) {
+    existing.receiptDataUrl = receiptDataUrl;
+    existing.createdAt = Date.now();
+  } else {
+    state.requests.unshift({
+      id: "req_" + Date.now(),
+      username: currentUsername,
+      name: currentName,
+      receiptDataUrl,
+      status: "pending",
+      createdAt: Date.now()
+    });
+  }
+  saveState();
+}
+
+function approveReq(id){
+  if (!isAdmin) return;
+  const req = state.requests.find(r => r.id === id);
+  if (!req) return;
+  req.status = "approved";
+  const thirtyDays = 30 * 24 * 60 * 60 * 1000;
+  const prev = Math.max(Date.now(), state.users[req.username]?.expiresAt || 0);
+  state.users[req.username] = { expiresAt: prev + thirtyDays };
+  saveState();
+}
+
+function rejectReq(id){
+  if (!isAdmin) return;
+  const req = state.requests.find(r => r.id === id);
+  if (!req) return;
+  req.status = "rejected";
+  saveState();
+}
+
+function openLesson(id){
+  const l = state.lessons.find(x => x.id === id);
+  if (!l) return;
+  if (l.pdfUrl) {
+    document.getElementById("pdfTitle").textContent = l.title;
+    document.getElementById("pdfFrame").src = l.pdfUrl;
+    document.getElementById("pdfExternal").href = l.pdfUrl;
+    document.getElementById("pdfModal").classList.add("open");
+  }
+}
+function closePdf(){
+  document.getElementById("pdfModal").classList.remove("open");
+  document.getElementById("pdfFrame").src = "";
+}
+
+function toggleAdminBody(){ document.getElementById("adminBody").classList.toggle("hidden"); }
+
+async function saveHero(){
+  if (!isAdmin) return;
+  const file = document.getElementById("heroFileInput").files[0];
+  const url = document.getElementById("heroUrlInput").value.trim();
+  if (file) state.heroImage = await fileToDataUrl(file);
+  else if (url) state.heroImage = url;
+  saveState();
+}
+
+function saveCard(){
+  if (!isAdmin) return;
+  const v = document.getElementById("cardInput").value.trim();
+  if (v) state.cardNumber = v;
+  saveState();
+}
+
+function addLesson(){
+  if (!isAdmin) return;
+  const title = document.getElementById("lessonTitle").value.trim();
+  if (!title) return alert("Dars nomini kiriting.");
+  const desc = document.getElementById("lessonDesc").value.trim();
+  const pdfUrl = document.getElementById("lessonPdf").value.trim();
+  const images = document.getElementById("lessonImgs").value.split(",").map(s => s.trim()).filter(Boolean);
+  state.lessons.push({ id: "l_" + Date.now(), title, desc, pdfUrl, images });
+  document.getElementById("lessonTitle").value = "";
+  document.getElementById("lessonDesc").value = "";
+  document.getElementById("lessonPdf").value = "";
+  document.getElementById("lessonImgs").value = "";
+  saveState();
+}
+
+function render(){
+  document.getElementById("heroImg").src = state.heroImage;
+  document.getElementById("cardNum").textContent = state.cardNumber;
+  document.getElementById("userLabel").textContent = `${currentName} (@${currentUsername})`;
+
+  const active = hasActiveAccess(currentUsername);
+  const myLastReq = state.requests.find(r => r.username === currentUsername);
+  const pill = document.getElementById("statusPill");
+  const banner = document.getElementById("statusBanner");
+
+  if (active) {
+    pill.className = "pill ok";
+    pill.textContent = currentUsername === ADMIN_USERNAME ? "Admin (Faol)" : "Faol (30 kun)";
+    banner.innerHTML = myLastReq?.status === "approved"
+      ? `<div class="msg ok">So‘rovingiz qabul qilindi. Scelixlooks Eyemaxxing qo‘llanmasi sizga 1 oyga ochiq.</div>`
+      : "";
+    document.getElementById("lessonsCard").classList.remove("hidden");
+    document.getElementById("payCard").classList.add("hidden");
+  } else {
+    pill.className = myLastReq?.status === "pending" ? "pill wait" : "pill no";
+    pill.textContent = myLastReq?.status === "pending" ? "Kutilmoqda" : "Yopiq";
+    document.getElementById("lessonsCard").classList.add("hidden");
+    document.getElementById("payCard").classList.remove("hidden");
+
+    if (myLastReq?.status === "pending") {
+      banner.innerHTML = `<div class="msg wait">So‘rovingiz 24 soat ichida ko‘rib chiqiladi.</div>`;
+    } else if (myLastReq?.status === "rejected") {
+      banner.innerHTML = `<div class="msg no">So‘rovingiz rad etildi, iltimos chekni qaytatdan tashlab yana urinib ko‘ring.</div>`;
+    } else {
+      banner.innerHTML = "";
+    }
+  }
+
+  // Darsliklar
+  const lBox = document.getElementById("lessonsList");
+  lBox.innerHTML = state.lessons.map(l => `
+    <div class="lesson" onclick="openLesson('${l.id}')">
+      <div class="row"><b>${l.title}</b><span class="tag">${l.pdfUrl ? "PDF OCHISH →" : "MATN"}</span></div>
+      <div class="sub" style="margin-top:6px">${l.desc || ""}</div>
+      ${l.images?.length ? `<div class="lesson-imgs">${l.images.map(u => `<img src="${u}" alt="" />`).join("")}</div>` : ""}
+    </div>
+  `).join("");
+
+  // Admin panel — FAQAT @abthe01
+  const adminCard = document.getElementById("adminCard");
+  if (isAdmin) {
+    adminCard.classList.remove("hidden");
+    document.getElementById("heroUrlInput").value = state.heroImage;
+    document.getElementById("cardInput").value = state.cardNumber;
+    const rBox = document.getElementById("requestsList");
+    rBox.innerHTML = state.requests.length ? state.requests.map(r => `
+      <div class="req">
+        <div class="row"><b>@${r.username}</b><span class="pill ${r.status === 'approved' ? 'ok' : r.status === 'rejected' ? 'no' : 'wait'}">${r.status}</span></div>
+        ${r.receiptDataUrl ? `<img src="${r.receiptDataUrl}" alt="Chek" />` : ""}
+        <div class="row" style="margin-top:10px">
+          <button class="btn-ok" onclick="approveReq('${r.id}')">✓ Tasdiqlash</button>
+          <button class="btn-no" onclick="rejectReq('${r.id}')">✕ Rad etish</button>
+        </div>
+      </div>
+    `).join("") : `<div class="sub">Hozircha cheklar yo‘q.</div>`;
+  } else {
+    adminCard.classList.add("hidden");
+  }
+}
+render();
+</script>
+</body>
+</html>
