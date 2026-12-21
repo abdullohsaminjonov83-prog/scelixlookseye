@@ -28,7 +28,8 @@
 
     .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
     .brand{display:flex;align-items:center;gap:10px;min-width:0}
-    .brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#3B82F6,#1D4ED8);display:grid;place-items:center;box-shadow:0 8px 24px rgba(37,99,235,.35);flex-shrink:0}
+    .brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#3B82F6,#1D4ED8);display:grid;place-items:center;box-shadow:0 8px 24px rgba(37,99,235,.35);flex-shrink:0;overflow:hidden;border:1px solid rgba(96,165,250,.35)}
+    .brand-mark img{width:100%;height:100%;object-fit:cover;display:block}
     .brand-title{font-family:"Manrope",sans-serif;font-weight:800;font-size:17px;letter-spacing:.03em}
     .brand-sub{font-size:9.5px;letter-spacing:.12em;color:var(--mut);text-transform:uppercase;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
@@ -115,10 +116,11 @@
   <!-- GLOBAL HEADER -->
   <header class="topbar">
     <div id="brandBlock" class="brand">
-      <div class="brand-mark">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <div id="brandMark" class="brand-mark">
+        <svg id="brandDefaultSvg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
           <path d="M17 4H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
         </svg>
+        <img id="brandLogoImg" class="hidden" alt="SCELIXLOOKS" />
       </div>
       <div>
         <div class="brand-title">SCELIXLOOKS</div>
@@ -182,7 +184,7 @@
           <h3 id="benefitTitle" style="font-size:17px">Siz kurslardan nima olasiz?</h3>
           <div id="benefitSub" class="sub" style="font-size:12px">30 kunlik amaliy reja va PDF qo‘llanma</div>
         </div>
-        <button id="benefitPdfBtn" class="btn btn-pri" style="padding:8px 12px" onclick="openPreviewPdf()">PDF ko‘rish →</button>
+        <button id="benefitPdfBtn" class="btn btn-pri" style="padding:8px 12px" onclick="openPreviewPdf()">Ko‘rish →</button>
       </div>
       <ul class="benefit-list">
         <li><span>•</span><span id="benefitItem1">Bosqichma-bosqich kundalik mashqlar va texnikalar</span></li>
@@ -273,6 +275,14 @@
         <h4 id="admCardTitle">Karta raqami</h4>
         <input id="cardInput" placeholder="8600 ..." />
         <button id="admSaveCardBtn" class="btn btn-ghost" style="margin-top:8px" onclick="saveCard()">Kartani saqlash</button>
+
+        <h4 id="admLogoTitle" style="margin-top:16px">Logo rasmi (SCELIXLOOKS chap tarafi)</h4>
+        <input id="brandLogoUrlInput" placeholder="Logo rasm URL (bo‘sh qoldirsangiz S belgisi turadi)" />
+        <input id="brandLogoFileInput" type="file" accept="image/*" />
+        <div class="row" style="margin-top:8px">
+          <button id="admSaveLogoBtn" class="btn btn-ghost" onclick="saveBrandLogo()">Logoni saqlash</button>
+          <button id="admClearLogoBtn" class="btn btn-ghost" onclick="clearBrandLogo()">S ga qaytarish</button>
+        </div>
 
         <h4 id="admPreviewPdfTitle" style="margin-top:16px">«Siz kurslardan nima olasiz?» PDF</h4>
         <input id="previewPdfUrlInput" placeholder="PDF havola (https://...)" />
@@ -366,7 +376,7 @@ const I18N = {
     viewAll: "Barchasi ›",
     benefitTitle: "Siz kurslardan nima olasiz?",
     benefitSub: "30 kunlik amaliy reja va PDF qo‘llanma",
-    benefitPdfBtn: "PDF ko‘rish →",
+    benefitPdfBtn: "Ko‘rish →",
     benefitItem1: "Bosqichma-bosqich kundalik mashqlar va texnikalar",
     benefitItem2: "Teri, soch, nigoh va jag‘ chizig‘i bo‘yicha aniq tartib",
     benefitItem3: "Ko‘chirib olinadigan PDF darslik va eslatmalar",
@@ -391,6 +401,7 @@ const I18N = {
     navHome: "Asosiy", navCourses: "Kurslar", navHistory: "Tarix", navProfile: "Profil", navSupport: "Yordam",
     openExternal: "Yangi oyna",
     admToggle: "Ochish / Yopish", admCardTitle: "Karta raqami", admSaveCard: "Kartani saqlash",
+    admLogoTitle: "Logo rasmi (SCELIXLOOKS chap tarafi)", admSaveLogo: "Logoni saqlash", admClearLogo: "S ga qaytarish",
     admPreviewPdfTitle: "«Siz kurslardan nima olasiz?» PDF", admSavePreviewPdf: "PDFni saqlash",
     admBannerTitle: "Banner rasmlarini almashtirish (1, 2, 3)", admSaveBanner: "Banner rasmini saqlash",
     admSampleTitle: "Chek namunasi rasmi", admSaveSample: "Namunani saqlash",
@@ -421,7 +432,7 @@ const I18N = {
     viewAll: "View All ›",
     benefitTitle: "What you get from the courses?",
     benefitSub: "30-day action plan & PDF guide",
-    benefitPdfBtn: "View PDF →",
+    benefitPdfBtn: "View →",
     benefitItem1: "Step-by-step daily routines and techniques",
     benefitItem2: "Clear protocol for skin, hair, eyes & jawline",
     benefitItem3: "Downloadable PDF guide and checklists",
@@ -446,6 +457,7 @@ const I18N = {
     navHome: "Home", navCourses: "Courses", navHistory: "History", navProfile: "Profile", navSupport: "Support",
     openExternal: "New tab",
     admToggle: "Open / Close", admCardTitle: "Card number", admSaveCard: "Save card",
+    admLogoTitle: "Logo image (left of SCELIXLOOKS)", admSaveLogo: "Save logo", admClearLogo: "Reset to S",
     admPreviewPdfTitle: "“What you get from the courses?” PDF", admSavePreviewPdf: "Save PDF",
     admBannerTitle: "Change banner images (1, 2, 3)", admSaveBanner: "Save banner image",
     admSampleTitle: "Receipt sample image", admSaveSample: "Save sample",
@@ -491,6 +503,7 @@ let slideIdx = 0;
 let selectedCourseKey = "eyemaxxing";
 let state = {
   cardNumber: "8600 0000 0000 0000",
+  brandLogo: "",
   previewPdf: "",
   banners: [{ image: "" }, { image: "" }, { image: "" }],
   sampleReceipt: "",
@@ -585,16 +598,19 @@ async function syncFromSupabase() {
       state.cardNumber = s.card_number || state.cardNumber;
       if (Array.isArray(s.lessons)) {
         const metaObj = s.lessons.find(x => x && x._meta);
-        if (metaObj?.sampleReceipt) state.sampleReceipt = metaObj.sampleReceipt;
-        if (metaObj?.previewPdf) state.previewPdf = metaObj.previewPdf;
-        if (Array.isArray(metaObj?.banners)) {
-          state.banners = [0,1,2].map(i => ({ image: metaObj.banners[i]?.image || "" }));
-        }
-        if (Array.isArray(metaObj?.courses)) {
-          state.courses = DEFAULT_COURSES.map(dc => {
-            const saved = metaObj.courses.find(mc => mc.key === dc.key) || {};
-            return { ...dc, ...saved, price: Number(saved.price ?? dc.price) };
-          });
+        if (metaObj) {
+          state.brandLogo = metaObj.brandLogo || "";
+          if (metaObj.sampleReceipt) state.sampleReceipt = metaObj.sampleReceipt;
+          if (metaObj.previewPdf) state.previewPdf = metaObj.previewPdf;
+          if (Array.isArray(metaObj.banners)) {
+            state.banners = [0,1,2].map(i => ({ image: metaObj.banners[i]?.image || "" }));
+          }
+          if (Array.isArray(metaObj.courses)) {
+            state.courses = DEFAULT_COURSES.map(dc => {
+              const saved = metaObj.courses.find(mc => mc.key === dc.key) || {};
+              return { ...dc, ...saved, price: Number(saved.price ?? dc.price) };
+            });
+          }
         }
       }
       if (s.hero_image && !state.banners[0]?.image) state.banners[0].image = s.hero_image;
@@ -677,6 +693,7 @@ async function submitReceipt() {
 async function saveSettingsPayload() {
   const metaPayload = [{
     _meta: true,
+    brandLogo: state.brandLogo,
     sampleReceipt: state.sampleReceipt,
     previewPdf: state.previewPdf,
     banners: state.banners,
@@ -688,6 +705,18 @@ async function saveSettingsPayload() {
 async function saveCard() {
   const v = document.getElementById("cardInput").value.trim();
   if (!v) return; state.cardNumber = v; await saveSettingsPayload();
+}
+async function saveBrandLogo() {
+  const f = document.getElementById("brandLogoFileInput").files[0];
+  const url = document.getElementById("brandLogoUrlInput").value.trim();
+  state.brandLogo = f ? await uploadFile(f, "brand_logo") : url;
+  await saveSettingsPayload();
+}
+async function clearBrandLogo() {
+  state.brandLogo = "";
+  document.getElementById("brandLogoUrlInput").value = "";
+  document.getElementById("brandLogoFileInput").value = "";
+  await saveSettingsPayload();
 }
 async function savePreviewPdf() {
   const f = document.getElementById("previewPdfFileInput").files[0];
@@ -752,6 +781,19 @@ function saveProfile() {
   location.reload();
 }
 
+function renderBrandLogo() {
+  const img = document.getElementById("brandLogoImg");
+  const svg = document.getElementById("brandDefaultSvg");
+  if (state.brandLogo) {
+    img.src = state.brandLogo;
+    img.classList.remove("hidden");
+    svg.classList.add("hidden");
+  } else {
+    img.classList.add("hidden");
+    svg.classList.remove("hidden");
+  }
+}
+
 function renderHero() {
   const t = I18N[lang];
   const b = t.banners[slideIdx] || t.banners[0];
@@ -770,6 +812,7 @@ function render() {
   document.getElementById("langUz").classList.toggle("active", lang === "uz");
   document.getElementById("langEn").classList.toggle("active", lang === "en");
 
+  renderBrandLogo();
   document.getElementById("brandSub").textContent = t.brandSub;
   document.getElementById("ourCoursesTitle").textContent = t.ourCoursesTitle;
   document.getElementById("ourCoursesSub").textContent = t.ourCoursesSub;
@@ -872,6 +915,9 @@ function render() {
     document.getElementById("adminToggleBtn").textContent = t.admToggle;
     document.getElementById("admCardTitle").textContent = t.admCardTitle;
     document.getElementById("admSaveCardBtn").textContent = t.admSaveCard;
+    document.getElementById("admLogoTitle").textContent = t.admLogoTitle;
+    document.getElementById("admSaveLogoBtn").textContent = t.admSaveLogo;
+    document.getElementById("admClearLogoBtn").textContent = t.admClearLogo;
     document.getElementById("admPreviewPdfTitle").textContent = t.admPreviewPdfTitle;
     document.getElementById("admSavePreviewPdfBtn").textContent = t.admSavePreviewPdf;
     document.getElementById("admBannerTitle").textContent = t.admBannerTitle;
@@ -883,6 +929,7 @@ function render() {
     document.getElementById("admReqTitle").textContent = t.admReqTitle;
 
     if (document.activeElement?.id !== "cardInput") document.getElementById("cardInput").value = state.cardNumber;
+    if (document.activeElement?.id !== "brandLogoUrlInput") document.getElementById("brandLogoUrlInput").value = state.brandLogo;
     if (document.activeElement?.id !== "previewPdfUrlInput") document.getElementById("previewPdfUrlInput").value = state.previewPdf;
     if (document.activeElement?.id !== "sampleUrlInput") document.getElementById("sampleUrlInput").value = state.sampleReceipt;
     if (document.activeElement?.id !== "editBannerUrl") fillBannerEditor();
