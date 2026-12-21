@@ -45,7 +45,7 @@
     .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
     .hero-ov{position:relative;z-index:2;padding:20px;min-height:248px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(90deg,rgba(6,10,19,.93) 0%,rgba(6,10,19,.66) 62%,rgba(6,10,19,.30) 100%)}
     .chip{display:inline-flex;align-items:center;width:fit-content;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(30,58,138,.65);border:1px solid rgba(96,165,250,.45);color:#DBEAFE}
-    .hero h1{font-size:24px;line-height:1.15;margin-top:12px;max-width:330px}
+    .hero h1{font-size:23px;line-height:1.18;margin-top:12px;max-width:340px}
     .hero p{margin:8px 0 0;font-size:13px;color:#CBD5E1;max-width:320px;line-height:1.45}
     .hero-btn{margin-top:14px;display:inline-flex;align-items:center;gap:8px;width:fit-content;background:linear-gradient(180deg,#3B82F6,#2563EB);color:#fff;border:0;border-radius:14px;padding:12px 18px;font-weight:700;font-size:14px;cursor:pointer}
     .dots{display:flex;gap:7px;justify-content:center;margin-top:12px}
@@ -107,7 +107,7 @@
 </head>
 <body>
 <div class="wrap">
-  <!-- GLOBAL HEADER (HAR DOIM TIL TUGMALARI BOR) -->
+  <!-- GLOBAL HEADER -->
   <header class="topbar">
     <div id="brandBlock" class="brand">
       <div class="brand-mark">
@@ -147,11 +147,11 @@
       <img id="heroBannerImg" class="hero-bg" src="" alt="" />
       <div class="hero-ov">
         <div>
-          <span id="heroChip" class="chip">LOOKS MAXIMIZATION</span>
-          <h1 id="heroTitle">Discover your potential. Build your style. Improve yourself.</h1>
-          <p id="heroDesc">Scelixlooks — your guide to maximizing your appearance.</p>
+          <span id="heroChip" class="chip">KO‘RINISHNI YAXSHILASH</span>
+          <h1 id="heroTitle">Salohiyatingizni kashf eting. Uslubingizni yarating. O‘zingizni rivojlantiring.</h1>
+          <p id="heroDesc">Scelixlooks — ko‘rinishingizni rivojlantirish qo‘llanmasi.</p>
         </div>
-        <button id="heroBtn" class="hero-btn" onclick="onHeroAction()">Explore Courses →</button>
+        <button id="heroBtn" class="hero-btn" onclick="onHeroAction()">Kurslarni ko‘rish →</button>
       </div>
     </div>
     <div id="heroDots" class="dots">
@@ -162,10 +162,10 @@
 
     <div class="sec-head">
       <div>
-        <h2 id="ourCoursesTitle" style="font-size:21px">Our Courses</h2>
-        <div id="ourCoursesSub" class="sub">Choose a course and start your transformation.</div>
+        <h2 id="ourCoursesTitle" style="font-size:21px">Kurslarimiz</h2>
+        <div id="ourCoursesSub" class="sub">O‘zgarishni boshlash uchun kursni tanlang.</div>
       </div>
-      <button id="viewAllBtn" class="pill-link" onclick="switchTab('courses')">View All ›</button>
+      <button id="viewAllBtn" class="pill-link" onclick="switchTab('courses')">Barchasi ›</button>
     </div>
 
     <div id="homeCoursesGrid" class="grid2"></div>
@@ -175,10 +175,10 @@
         <span style="color:#4ADE80;font-weight:800;font-size:18px">✓</span>
         <div>
           <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
-            <span id="trustTitle" style="font-weight:700;font-size:14px">Join 10,000+ users</span>
-            <span id="trustBadge" class="trust-pill">Verified</span>
+            <span id="trustTitle" style="font-weight:700;font-size:14px">10,000+ foydalanuvchi</span>
+            <span id="trustBadge" class="trust-pill">Ishonchli</span>
           </div>
-          <div id="trustSub" class="sub" style="font-size:11.5px">Ishonchli natijalar va tasdiqlangan darsliklar</div>
+          <div id="trustSub" class="sub" style="font-size:11.5px">Tasdiqlangan natijalar va darsliklar</div>
         </div>
       </div>
       <div class="avatars"><span>A</span><span>S</span><span>B</span><span>+</span></div>
@@ -188,8 +188,8 @@
   <!-- 2. COURSES -->
   <section id="tab-courses" class="hidden">
     <div class="row">
-      <h2 id="coursesHeading" style="font-size:21px">Courses</h2>
-      <button id="backHomeBtn" class="pill-link" onclick="switchTab('home')">← Home</button>
+      <h2 id="coursesHeading" style="font-size:21px">Kurslar</h2>
+      <button id="backHomeBtn" class="pill-link" onclick="switchTab('home')">← Asosiy</button>
     </div>
     <div class="card" style="padding:12px 14px">
       <div class="row">
@@ -255,9 +255,9 @@
 
         <h4 id="admBannerTitle" style="margin-top:16px">Banner rasmlarini almashtirish (1, 2, 3)</h4>
         <select id="editBannerIdx" onchange="fillBannerEditor()">
-          <option value="0">1-banner — Looks Maximization</option>
-          <option value="1">2-banner — Self Improvement</option>
-          <option value="2">3-banner — Skincare</option>
+          <option value="0">1-banner</option>
+          <option value="1">2-banner</option>
+          <option value="2">3-banner</option>
         </select>
         <input id="editBannerUrl" placeholder="Banner rasm URL" />
         <input id="editBannerFile" type="file" accept="image/*" />
@@ -294,23 +294,23 @@
   <div class="nav-in">
     <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>
-      <span id="navHome">Home</span>
+      <span id="navHome">Asosiy</span>
     </button>
     <button class="nav-btn" data-tab="courses" onclick="switchTab('courses')">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5h8a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H2z"/><path d="M22 5h-8a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h8z"/></svg>
-      <span id="navCourses">Courses</span>
+      <span id="navCourses">Kurslar</span>
     </button>
     <button class="nav-btn" data-tab="history" onclick="switchTab('history')">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-      <span id="navHistory">History</span>
+      <span id="navHistory">Tarix</span>
     </button>
     <button class="nav-btn" data-tab="profile" onclick="switchTab('profile')">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
-      <span id="navProfile">Profile</span>
+      <span id="navProfile">Profil</span>
     </button>
     <button class="nav-btn" data-tab="support" onclick="switchTab('support')">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="13" width="4" height="6" rx="2"/><rect x="18" y="13" width="4" height="6" rx="2"/></svg>
-      <span id="navSupport">Support</span>
+      <span id="navSupport">Yordam</span>
     </button>
   </div>
 </nav>
@@ -320,7 +320,7 @@
   <div class="modal-top">
     <b id="pdfTitle">Darslik</b>
     <div class="row">
-      <a id="pdfExternal" target="_blank" style="color:#60A5FA;font-size:13px;text-decoration:none">Open</a>
+      <a id="pdfExternal" target="_blank" style="color:#60A5FA;font-size:13px;text-decoration:none">Yangi oyna</a>
       <button id="closePdfBtn" class="btn btn-ghost" onclick="closePdfModal()">Yopish</button>
     </div>
   </div>
@@ -370,9 +370,14 @@ const I18N = {
       jawline: "Keskin jag‘ chizig‘i va tuzilma."
     },
     banners: [
-      { chip: "KO‘RINISHNI YAXSHILASH", title: "Discover your potential. Build your style. Improve yourself.", desc: "Scelixlooks — ko‘rinishingizni rivojlantirish qo‘llanmasi.", btn: "Kurslarni ko‘rish →" },
-      { chip: "O‘Z USTIDA ISHLASH", title: "BECOME THE BEST VERSION OF YOURSELF.", desc: "Bilim. Intizom. Davomiylik. Yo‘lingiz shu yerdan boshlanadi.", btn: "Scelixlooks’ga qo‘shilish →" },
-      { chip: "TERI PARVARISHI", title: "HEALTHY SKIN. CONFIDENT YOU.", desc: "Teri parvarishi fanini o‘rganing va kundalik rutinani tuzing.", btn: "Skincare’ni ochish →" }
+      { chip: "KO‘RINISHNI YAXSHILASH", title: "Salohiyatingizni kashf eting. Uslubingizni yarating. O‘zingizni rivojlantiring.", desc: "Scelixlooks — ko‘rinishingizni rivojlantirish qo‘llanmasi.", btn: "Kurslarni ko‘rish →" },
+      { chip: "O‘Z USTIDA ISHLASH", title: "O‘ZINGIZNING ENG YAXSHI VERSIYANGIZGA AYLANING.", desc: "Bilim. Intizom. Davomiylik. Yo‘lingiz shu yerdan boshlanadi.", btn: "Scelixlooks’ga qo‘shilish →" },
+      { chip: "TERI PARVARISHI", title: "SOG‘LOM TERI. O‘ZIGA ISHONGAN SIZ.", desc: "Teri parvarishi fanini o‘rganing va kundalik rutinani tuzing.", btn: "Skincare’ni ochish →" }
+    ],
+    bannerOpts: [
+      "1-banner — Ko‘rinishni yaxshilash",
+      "2-banner — O‘z ustida ishlash",
+      "3-banner — Teri parvarishi"
     ]
   },
   en: {
@@ -415,6 +420,11 @@ const I18N = {
       { chip: "LOOKS MAXIMIZATION", title: "Discover your potential. Build your style. Improve yourself.", desc: "Scelixlooks — your guide to maximizing your appearance.", btn: "Explore Courses →" },
       { chip: "SELF IMPROVEMENT", title: "BECOME THE BEST VERSION OF YOURSELF.", desc: "Knowledge. Discipline. Consistency. Your journey starts here.", btn: "Join Scelixlooks →" },
       { chip: "SKINCARE", title: "HEALTHY SKIN. CONFIDENT YOU.", desc: "Learn the science of skincare and build your daily routine.", btn: "Discover Skincare →" }
+    ],
+    bannerOpts: [
+      "Banner 1 — Looks Maximization",
+      "Banner 2 — Self Improvement",
+      "Banner 3 — Skincare"
     ]
   }
 };
@@ -729,6 +739,13 @@ function render() {
   document.getElementById("navSupport").textContent = t.navSupport;
   document.getElementById("pdfExternal").textContent = t.openExternal;
   document.getElementById("closePdfBtn").textContent = t.close;
+
+  const bannerSel = document.getElementById("editBannerIdx");
+  if (bannerSel) {
+    const prevIdx = bannerSel.value || "0";
+    bannerSel.innerHTML = t.bannerOpts.map((label, i) => `<option value="${i}">${label}</option>`).join("");
+    bannerSel.value = prevIdx;
+  }
 
   renderHero();
 
