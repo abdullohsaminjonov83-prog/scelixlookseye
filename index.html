@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Eyemaxxing — Scelixlooks</title>
+  <title>Scelixlooks — Eyemaxxing & Skincare</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,50 +13,52 @@
       --bg:#090D18;--card:#141D2E;--card2:#1C2940;--line:#29364B;
       --txt:#F4F7FF;--mut:#8795AB;--acc:#8EBEFF;
       --ok:#22c55e;--warn:#f59e0b;--err:#ef4444;
-      --r:20px;--pad:16px
+      --r:18px;--pad:16px
     }
     *{box-sizing:border-box}
     body{margin:0;font-family:"Inter",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--txt);-webkit-font-smoothing:antialiased}
     h1,h2,h3,h4{font-family:"Manrope","Inter",sans-serif;margin:0;letter-spacing:-0.015em}
-    .wrap{max-width:560px;margin:0 auto;padding:14px 14px 88px}
+    .wrap{max-width:560px;margin:0 auto;padding:14px 14px 104px}
     .hero{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--card)}
-    .hero img{width:100%;height:196px;object-fit:cover;display:block}
-    .hero-ov{padding:16px;background:linear-gradient(180deg,rgba(9,13,24,.12),rgba(9,13,24,.96))}
-    .tag{font-size:11px;letter-spacing:.12em;color:var(--acc);text-transform:uppercase;font-weight:600}
-    h1{margin-top:4px;font-size:23px}
+    .hero-media{width:100%;height:192px;display:block;object-fit:cover;background:var(--card2)}
+    .hero-ov{padding:16px;background:linear-gradient(180deg,rgba(9,13,24,.18),rgba(9,13,24,.97))}
+    .tag{font-size:11px;letter-spacing:.12em;color:var(--acc);text-transform:uppercase;font-weight:700}
+    h1{margin-top:4px;font-size:24px}
     .sub{color:var(--mut);font-size:13px;line-height:1.45}
-    .card{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--pad);transition:border-color .18s ease}
-    .card:hover{border-color:rgba(142,190,255,.35)}
+    .card{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--pad)}
     .row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
     .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-    .stat{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px}
+    .stat{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px}
     .stat .val{font-family:"Manrope",sans-serif;font-size:18px;font-weight:700;margin-top:4px}
-    .pill{padding:5px 10px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid transparent}
+    .pill{padding:5px 10px;border-radius:6px;font-size:12px;font-weight:600;border:1px solid transparent}
     .pill.ok{background:rgba(34,197,94,.14);color:#86efac;border-color:rgba(34,197,94,.32)}
     .pill.wait{background:rgba(142,190,255,.14);color:var(--acc);border-color:rgba(142,190,255,.32)}
     .pill.no{background:rgba(239,68,68,.14);color:#fca5a5;border-color:rgba(239,68,68,.32)}
-    button{cursor:pointer;border:0;border-radius:14px;padding:11px 14px;font-weight:600;font-size:14px;font-family:inherit;transition:transform .12s ease,opacity .15s ease}
+    button{cursor:pointer;border:0;border-radius:10px;padding:11px 14px;font-weight:600;font-size:14px;font-family:inherit;transition:transform .12s ease,opacity .15s ease}
     button:active{transform:scale(.99)}
     .btn-acc{background:var(--acc);color:#090D18;width:100%}
     .btn-ok{background:var(--ok);color:#052010;display:inline-flex;align-items:center;gap:6px}
     .btn-no{background:var(--err);color:#fff;display:inline-flex;align-items:center;gap:6px}
     .btn-ghost{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
-    input,textarea{width:100%;background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:14px;font-family:inherit;margin-top:8px}
-    input:focus,textarea:focus{outline:none;border-color:var(--acc)}
+    input,textarea,select{width:100%;background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:14px;font-family:inherit;margin-top:8px}
+    input:focus,textarea:focus,select:focus{outline:none;border-color:var(--acc)}
+    .course-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+    .course-btn{background:var(--card2);color:var(--mut);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:13px;font-weight:700}
+    .course-btn.active{background:rgba(142,190,255,.16);color:var(--acc);border-color:var(--acc)}
     .steps{display:grid;gap:8px;margin-top:12px}
-    .step{display:flex;gap:12px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px}
+    .step{display:flex;gap:12px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px}
     .step.done{border-color:rgba(142,190,255,.55)}
-    .step-num{width:26px;height:26px;border-radius:999px;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--card);border:1px solid var(--line);flex-shrink:0}
+    .step-num{width:26px;height:26px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--card);border:1px solid var(--line);flex-shrink:0}
     .step.done .step-num{background:var(--acc);color:#090D18;border-color:var(--acc)}
-    .prog-wrap{height:8px;border-radius:999px;background:var(--card2);overflow:hidden;border:1px solid var(--line);margin-top:8px}
+    .prog-wrap{height:8px;border-radius:4px;background:var(--card2);overflow:hidden;border:1px solid var(--line);margin-top:10px}
     .prog-bar{height:100%;background:var(--acc);transition:width .25s ease}
-    .lesson,.req{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:10px}
-    .req img{width:100%;max-height:210px;object-fit:contain;border-radius:12px;background:#090D18;margin-top:8px}
-    .nav{position:fixed;left:0;right:0;bottom:0;background:rgba(9,13,24,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line);z-index:30}
-    .nav-in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 8px;gap:4px}
-    .nav-btn{background:transparent;color:var(--mut);padding:8px 4px;border-radius:12px;font-size:11px;font-weight:600}
-    .nav-btn.active{background:var(--card2);color:var(--acc);border:1px solid var(--line)}
-    .modal{position:fixed;inset:0;background:rgba(9,13,24,.92);display:none;flex-direction:column;z-index:50}
+    .lesson,.req{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}
+    .req img{width:100%;max-height:210px;object-fit:contain;border-radius:10px;background:#090D18;margin-top:8px}
+    .nav{position:fixed;left:0;right:0;bottom:0;background:rgba(9,13,24,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);z-index:30}
+    .nav-in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);padding:8px;gap:6px}
+    .nav-btn{background:var(--card);color:var(--mut);padding:13px 4px;border-radius:4px;border:1px solid var(--line);font-size:13px;font-weight:700}
+    .nav-btn.active{background:var(--acc);color:#090D18;border-color:var(--acc)}
+    .modal{position:fixed;inset:0;background:rgba(9,13,24,.94);display:none;flex-direction:column;z-index:50}
     .modal.open{display:flex}
     .modal-top{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:var(--card);border-bottom:1px solid var(--line)}
     .modal iframe{flex:1;width:100%;border:0;background:#fff}
@@ -66,13 +68,34 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="hero">
-    <img id="heroImg" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=900&q=80" alt="Eyemaxxing" />
-    <div class="hero-ov">
-      <div class="tag">Scelixlooks • Hunter Eyes Protocol</div>
-      <h1>Eyemaxxing</h1>
-      <p class="sub">30 kunlik qo‘llanma — PDF darsliklar, sxemalar va progress nazorati</p>
+  <!-- HERO: FAQAT HOME VA COURSES DA KO'RINADI -->
+  <div id="heroBox" class="hero">
+    <div id="heroFallback" class="hero-media" style="display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#1c2f4f,#0b1120)">
+      <svg id="heroSvg" width="100%" height="192" viewBox="0 0 560 192" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#17253d"/>
+            <stop offset="100%" stop-color="#090d18"/>
+          </linearGradient>
+        </defs>
+        <rect width="560" height="192" fill="url(#g1)"/>
+        <ellipse cx="280" cy="96" rx="115" ry="44" fill="none" stroke="#8ebeef" stroke-opacity=".45" stroke-width="2"/>
+        <circle cx="280" cy="96" r="24" fill="#8ebeef" fill-opacity=".22" stroke="#8ebeef" stroke-width="2"/>
+        <circle cx="280" cy="96" r="8" fill="#f4f7ff"/>
+      </svg>
     </div>
+    <img id="heroImg" class="hero-media hidden" alt="Kurs muqovasi" />
+    <div class="hero-ov">
+      <div id="heroTag" class="tag">Scelixlooks • Hunter Eyes Protocol</div>
+      <h1 id="heroTitle">Eyemaxxing</h1>
+      <p id="heroSub" class="sub">30 kunlik qo‘llanma — PDF darsliklar, sxemalar va progress nazorati</p>
+    </div>
+  </div>
+
+  <!-- KURS TANLASH (EYEMAXXING / SKINCARE) -->
+  <div id="courseSwitchBox" class="course-switch">
+    <button id="btnCourseEye" class="course-btn active" onclick="selectCourse('eyemaxxing')">Eyemaxxing</button>
+    <button id="btnCourseSkin" class="course-btn" onclick="selectCourse('skincare')">Skincare</button>
   </div>
 
   <!-- 1. DASHBOARD -->
@@ -102,7 +125,7 @@
     <div id="payBox" style="margin-top:14px">
       <div class="row">
         <div>
-          <h3 style="font-size:16px">Kurs narxi: 29 000 UZS (30 kun)</h3>
+          <h3 id="priceTitle" style="font-size:16px">Kurs narxi: 29 000 UZS (30 kun)</h3>
           <div class="sub">Karta: <b id="cardNum">8600 0000 0000 0000</b></div>
         </div>
       </div>
@@ -134,10 +157,10 @@
   <!-- 2. MY COURSES -->
   <section id="tab-courses" class="card hidden">
     <div class="row">
-      <h3>My Courses</h3>
+      <h3 id="coursesHeading">My Courses — Eyemaxxing</h3>
       <span id="courseAccessBadge" class="pill no">Yopiq</span>
     </div>
-    <p class="sub" style="margin-top:6px">Sotib olingan kurs darslari va o‘qilganini belgilash.</p>
+    <p class="sub" style="margin-top:6px">Tanlangan kurs darslari va o‘qilganini belgilash.</p>
     <div id="lessonsList"></div>
   </section>
 
@@ -167,7 +190,7 @@
   <section id="tab-support" class="card hidden">
     <h3>Support</h3>
     <p class="sub" style="margin-top:6px">To‘lov yoki kirish bo‘yicha yordam.</p>
-    <div class="card2" style="padding:12px;border-radius:16px;border:1px solid var(--line);margin-top:10px">
+    <div class="stat" style="margin-top:10px">
       <div><b>Telegram administrator:</b> @abthe01</div>
       <div class="sub" style="margin-top:6px">Eslatma: chekdagi muvaffaqiyatli tranzaksiya yozuvi o‘z-o‘zidan kursni ochmaydi; admin tasdiqlashi kerak.</div>
       <a href="https://t.me/abthe01" target="_blank" style="display:inline-block;margin-top:10px;color:var(--acc);font-weight:600;text-decoration:none">Admin bilan bog‘lanish →</a>
@@ -181,7 +204,7 @@
       <button class="btn-ghost" onclick="toggleAdminBody()">Ochish / Yopish</button>
     </div>
     <div id="adminBody" class="hidden" style="margin-top:12px">
-      <h4>Kurs holati va karta</h4>
+      <h4>Karta raqami</h4>
       <input id="cardInput" placeholder="8600 ..." />
       <div class="row" style="margin-top:8px">
         <button class="btn-ghost" onclick="saveCard()">Kartani saqlash</button>
@@ -189,12 +212,16 @@
       </div>
       <div id="courseOpenLabel" class="sub" style="margin-top:6px"></div>
 
-      <h4 style="margin-top:16px">Hero rasm</h4>
-      <input id="heroUrlInput" placeholder="Rasm URL" />
+      <h4 style="margin-top:16px">Tanlangan kursga Hero rasm</h4>
+      <input id="heroUrlInput" placeholder="Rasm URL (ixtiyoriy)" />
       <input id="heroFileInput" type="file" accept="image/*" />
       <button class="btn-ghost" style="margin-top:8px" onclick="saveHero()">Hero rasmni saqlash</button>
 
       <h4 style="margin-top:16px">Darslik / PDF qo‘shish</h4>
+      <select id="lessonCourse">
+        <option value="eyemaxxing">Eyemaxxing</option>
+        <option value="skincare">Skincare</option>
+      </select>
       <input id="lessonTitle" placeholder="Dars nomi" />
       <textarea id="lessonDesc" rows="2" placeholder="Tavsif"></textarea>
       <input id="lessonPdf" placeholder="PDF havola (https://...pdf)" />
@@ -233,6 +260,19 @@ const SUPABASE_URL = "https://dvqbcjvqqistqbmwghpm.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_cF-iw-8xeOPE0C1kTcJvPQ_ZP_uDjBF";
 const ADMIN_USERNAME = "abthe01";
 
+const COURSE_META = {
+  eyemaxxing: {
+    title: "Eyemaxxing",
+    tag: "Scelixlooks • Hunter Eyes Protocol",
+    sub: "30 kunlik qo‘llanma — PDF darsliklar, sxemalar va progress nazorati"
+  },
+  skincare: {
+    title: "Skincare",
+    tag: "Scelixlooks • Skin Barrier Protocol",
+    sub: "30 kunlik parvarish — tozalash, namlantirish, SPF va aktivlar jadvali"
+  }
+};
+
 const tg = window.Telegram?.WebApp;
 tg?.ready(); tg?.expand();
 
@@ -242,20 +282,37 @@ const currentUsername = (tgUser?.username || urlUser || "mehmon").toLowerCase().
 const currentName = localStorage.getItem("scelix_name_" + currentUsername) || tgUser?.first_name || currentUsername;
 const isAdmin = currentUsername === ADMIN_USERNAME;
 
+let activeTab = "dashboard";
+let activeCourse = "eyemaxxing";
 let completedLessons = JSON.parse(localStorage.getItem("scelix_done_" + currentUsername) || "[]");
+
 let state = {
   cardNumber: "8600 0000 0000 0000",
-  heroImage: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=900&q=80",
+  heroImages: { eyemaxxing: "", skincare: "" },
   courseOpen: true,
-  lessons: [],
+  lessons: [
+    { id: "eye_1", course: "eyemaxxing", title: "1-dars: Ko‘z atrofi anatomiyasi", desc: "Orbicularis oculi va temporal mushaklarni bo‘shashtirish.", pdfUrl: "" },
+    { id: "skin_1", course: "skincare", title: "1-dars: Teri bar’yeri va pH", desc: "Ertalabki va kechki rutina asoslari.", pdfUrl: "" }
+  ],
   requests: []
 };
 
+function selectCourse(course) {
+  activeCourse = course;
+  const sel = document.getElementById("lessonCourse");
+  if (sel) sel.value = course;
+  render();
+}
+
 function switchTab(tab) {
+  activeTab = tab;
   ["dashboard","courses","history","profile","support"].forEach(t => {
     document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
   });
   document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  const showHero = tab === "dashboard" || tab === "courses";
+  document.getElementById("heroBox").classList.toggle("hidden", !showHero);
+  document.getElementById("courseSwitchBox").classList.toggle("hidden", !showHero);
 }
 
 function sbHeaders(extra = {}) {
@@ -305,9 +362,12 @@ async function syncFromSupabase() {
     if (settingsRows?.[0]) {
       const s = settingsRows[0];
       state.cardNumber = s.card_number || state.cardNumber;
-      state.heroImage = s.hero_image || state.heroImage;
-      state.lessons = Array.isArray(s.lessons) ? s.lessons : [];
-      if (typeof s.course_open === "boolean") state.courseOpen = s.course_open;
+      if (s.hero_image && s.hero_image.startsWith("http")) {
+        state.heroImages[activeCourse] = s.hero_image;
+      }
+      if (Array.isArray(s.lessons) && s.lessons.length) {
+        state.lessons = s.lessons.map(l => ({ ...l, course: l.course || "eyemaxxing" }));
+      }
     }
     state.requests = (reqRows || []).map(r => ({
       id: r.id, username: r.username, name: r.name,
@@ -408,7 +468,7 @@ async function saveSettings(patch) {
   await sbUpsert("course_settings", {
     id: "main",
     card_number: patch.card_number ?? state.cardNumber,
-    hero_image: patch.hero_image ?? state.heroImage,
+    hero_image: patch.hero_image ?? (state.heroImages[activeCourse] || ""),
     lessons: patch.lessons ?? state.lessons
   });
   await syncFromSupabase();
@@ -418,24 +478,46 @@ async function toggleCourseOpen() { state.courseOpen = !state.courseOpen; render
 async function saveHero() {
   const file = document.getElementById("heroFileInput").files[0];
   const url = document.getElementById("heroUrlInput").value.trim();
-  let heroImage = state.heroImage;
-  if (file) heroImage = await uploadToBucket("receipts", file, "hero");
+  let heroImage = state.heroImages[activeCourse] || "";
+  if (file) heroImage = await uploadToBucket("receipts", file, "hero_" + activeCourse);
   else if (url) heroImage = url;
+  state.heroImages[activeCourse] = heroImage;
   await saveSettings({ hero_image: heroImage });
 }
 async function addLesson() {
   const title = document.getElementById("lessonTitle").value.trim();
   if (!title) return alert("Dars nomini kiriting.");
+  const course = document.getElementById("lessonCourse").value || activeCourse;
   const desc = document.getElementById("lessonDesc").value.trim();
   const pdfUrl = document.getElementById("lessonPdf").value.trim();
-  await saveSettings({ lessons: [...state.lessons, { id: "l_" + Date.now(), title, desc, pdfUrl }] });
+  await saveSettings({ lessons: [...state.lessons, { id: "l_" + Date.now(), course, title, desc, pdfUrl }] });
   document.getElementById("lessonTitle").value = "";
   document.getElementById("lessonDesc").value = "";
   document.getElementById("lessonPdf").value = "";
 }
 
 function render() {
-  document.getElementById("heroImg").src = state.heroImage;
+  const meta = COURSE_META[activeCourse];
+  document.getElementById("heroTag").textContent = meta.tag;
+  document.getElementById("heroTitle").textContent = meta.title;
+  document.getElementById("heroSub").textContent = meta.sub;
+  document.getElementById("coursesHeading").textContent = "My Courses — " + meta.title;
+  document.getElementById("btnCourseEye").classList.toggle("active", activeCourse === "eyemaxxing");
+  document.getElementById("btnCourseSkin").classList.toggle("active", activeCourse === "skincare");
+
+  const imgEl = document.getElementById("heroImg");
+  const fbEl = document.getElementById("heroFallback");
+  const customHero = state.heroImages[activeCourse];
+  if (customHero) {
+    imgEl.src = customHero;
+    imgEl.classList.remove("hidden");
+    fbEl.classList.add("hidden");
+    imgEl.onerror = () => { imgEl.classList.add("hidden"); fbEl.classList.remove("hidden"); };
+  } else {
+    imgEl.classList.add("hidden");
+    fbEl.classList.remove("hidden");
+  }
+
   document.getElementById("cardNum").textContent = state.cardNumber;
   document.getElementById("userLabel").textContent = `${currentName} (@${currentUsername})`;
   document.getElementById("profileName").textContent = `${currentName} (@${currentUsername})`;
@@ -449,7 +531,7 @@ function render() {
 
   const pill = document.getElementById("statusPill");
   const badge = document.getElementById("courseAccessBadge");
-  document.getElementById("activeCoursesCount").textContent = active ? "1" : "0";
+  document.getElementById("activeCoursesCount").textContent = active ? "2" : "0";
   document.getElementById("expiryVal").textContent = currentUsername === ADMIN_USERNAME
     ? "Cheksiz"
     : approvedReq?.expiresAt ? new Date(approvedReq.expiresAt).toLocaleDateString("uz-UZ") : "—";
@@ -457,13 +539,13 @@ function render() {
   if (active) {
     pill.className = "pill ok"; pill.textContent = "Faol";
     badge.className = "pill ok"; badge.textContent = "Ochiq";
-    document.getElementById("subInfo").textContent = "30 kunlik kurs faol";
+    document.getElementById("subInfo").textContent = `${meta.title} — 30 kunlik kurs faol`;
     document.getElementById("payBox").classList.add("hidden");
   } else {
     pill.className = lastReq?.status === "pending" ? "pill wait" : "pill no";
     pill.textContent = lastReq?.status === "pending" ? "Kutilmoqda" : "Yopiq";
     badge.className = pill.className; badge.textContent = pill.textContent;
-    document.getElementById("subInfo").textContent = state.courseOpen ? "Kurs hali ochilmagan" : "Kurs vaqtincha yopilgan";
+    document.getElementById("subInfo").textContent = state.courseOpen ? `${meta.title} hali ochilmagan` : "Kurs vaqtincha yopilgan";
     document.getElementById("payBox").classList.remove("hidden");
   }
 
@@ -472,18 +554,20 @@ function render() {
   s2.classList.toggle("done", lastReq?.status === "pending" || active);
   s3.classList.toggle("done", active);
 
-  const total = state.lessons.length || 1;
-  const pct = Math.round((completedLessons.length / total) * 100);
+  const courseLessons = state.lessons.filter(l => (l.course || "eyemaxxing") === activeCourse);
+  const doneInCourse = completedLessons.filter(id => courseLessons.some(l => l.id === id));
+  const total = courseLessons.length || 1;
+  const pct = Math.round((doneInCourse.length / total) * 100);
   document.getElementById("progressBar").style.width = (active ? pct : 0) + "%";
-  document.getElementById("progressText").textContent = `Progress: ${active ? pct : 0}% (${completedLessons.length}/${state.lessons.length} dars)`;
+  document.getElementById("progressText").textContent = `${meta.title} progress: ${active ? pct : 0}% (${doneInCourse.length}/${courseLessons.length} dars)`;
 
   const lBox = document.getElementById("lessonsList");
   if (!active) {
     lBox.innerHTML = `<div class="sub" style="margin-top:10px">Darslarni ko‘rish uchun to‘lov tasdiqlanishi kerak.</div>`;
-  } else if (!state.lessons.length) {
-    lBox.innerHTML = `<div class="sub" style="margin-top:10px">Hozircha darslik qo‘shilmagan.</div>`;
+  } else if (!courseLessons.length) {
+    lBox.innerHTML = `<div class="sub" style="margin-top:10px">${meta.title} uchun hali darslik qo‘shilmagan.</div>`;
   } else {
-    lBox.innerHTML = state.lessons.map(l => {
+    lBox.innerHTML = courseLessons.map(l => {
       const done = completedLessons.includes(l.id);
       return `<div class="lesson" onclick="openLesson('${l.id}')">
         <div class="row"><b>${l.title}</b><button class="btn-ghost" style="padding:6px 10px;font-size:12px" onclick="toggleLessonDone('${l.id}',event)">${done ? "✓ O‘qildi" : "Belgilash"}</button></div>
@@ -505,7 +589,7 @@ function render() {
   if (isAdmin) {
     adminCard.classList.remove("hidden");
     if (document.activeElement?.id !== "cardInput") document.getElementById("cardInput").value = state.cardNumber;
-    if (document.activeElement?.id !== "heroUrlInput") document.getElementById("heroUrlInput").value = state.heroImage;
+    if (document.activeElement?.id !== "heroUrlInput") document.getElementById("heroUrlInput").value = state.heroImages[activeCourse] || "";
     document.getElementById("courseOpenLabel").textContent = "Joriy holat: " + (state.courseOpen ? "Ochiq" : "Yopiq");
     document.getElementById("requestsList").innerHTML = state.requests.length ? state.requests.map(r => `
       <div class="req">
