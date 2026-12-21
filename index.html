@@ -219,7 +219,7 @@
         <span id="totalLabel" class="sub">4 ta kurs jami narxi:</span>
         <b id="totalPriceVal" style="color:#93C5FD">142 000 so‘m</b>
       </div>
-      <div id="coursesHint" class="sub" style="margin-top:4px;font-size:12px">Kursni tanlab «Kirish» ni bossangiz, darslik ochiladi.</div>
+      <div id="coursesHint" class="sub" style="margin-top:4px;font-size:12px">Kursni tanlab «Sotib olish» ni bossangiz, to‘lov oynasi ochiladi.</div>
     </div>
     <div id="coursesList"></div>
 
@@ -233,7 +233,7 @@
       </div>
       <div id="sampleReceiptWrap" class="hidden">
         <div id="lblSample" class="sub" style="margin-top:10px">Chek namunasi:</div>
-        <img id="sampleReceiptImg" class="sample-img" alt="Sample" />
+        <img id="sampleReceiptImg" class="sample-img" alt="Sample" onerror="this.parentElement.classList.add('hidden')" />
       </div>
       <input id="receiptFile" type="file" accept="image/*" />
       <button id="submitReceiptBtn" class="btn btn-ok btn-wide" style="margin-top:10px" onclick="submitReceipt()">Chek yuborish</button>
@@ -303,6 +303,7 @@
         <input id="sampleUrlInput" placeholder="Chek namunasi URL" />
         <input id="sampleFileInput" type="file" accept="image/*" />
         <button id="admSaveSampleBtn" class="btn btn-ghost" style="margin-top:8px" onclick="saveSampleReceipt()">Namunani saqlash</button>
+        <img id="admSamplePreview" class="sample-img hidden" alt="Sample preview" onerror="this.classList.add('hidden')" />
 
         <h4 id="admCourseTitle" style="margin-top:16px">Kurs rasm, narx, tavsif va darslik/PDF</h4>
         <select id="editCourseKey" onchange="fillCourseEditor()">
@@ -387,10 +388,10 @@ const I18N = {
     coursesHeading: "Kurslar",
     backHome: "← Asosiy",
     totalLabel: "4 ta kurs jami narxi:",
-    coursesHint: "Kursni tanlab «Kirish» ni bossangiz, darslik ochiladi.",
+    coursesHint: "Kursni tanlab «Sotib olish» ni bossangiz, to‘lov oynasi ochiladi.",
     lblCourse: "Kurs", lblPrice: "Narxi", lblCard: "Karta", lblSample: "Chek namunasi:",
     close: "Yopish", submitReceipt: "Chek yuborish", uploading: "Yuklanmoqda...",
-    openLesson: "Darslikni ochish →", buyOrEnter: "Sotib olish / Kirish", openBadge: "Ochiq",
+    openLesson: "Darslikni ochish →", buyOrEnter: "Sotib olish", openBadge: "Ochiq",
     lessonsWord: "dars", daysWord: "kun",
     historyHeading: "To‘lovlar tarixi", historyEmpty: "To‘lovlar tarixi bo‘sh.",
     profileHeading: "Profil", save: "Saqlash",
@@ -408,6 +409,8 @@ const I18N = {
     admCourseTitle: "Kurs rasm, narx, tavsif va darslik/PDF", admSaveCourse: "Kurs ma’lumotlarini saqlash",
     admReqTitle: "Kelgan cheklar va kurslar", admNoReq: "So‘rovlar yo‘q.",
     approve30: "✓ +30 kun", reject: "✕ Rad etish", som: "so‘m",
+    sampleSaved: "Chek namunasi saqlandi.",
+    sampleMissing: "Avval rasm tanlang yoki URL kiriting.",
     courseSub: {
       hairmaxxing: "Qalinroq va mustahkam sochlar.",
       eyemaxxing: "Aniq va jozibador nigoh.",
@@ -443,10 +446,10 @@ const I18N = {
     coursesHeading: "Courses",
     backHome: "← Home",
     totalLabel: "Total for 4 courses:",
-    coursesHint: "Select a course and tap Enter to open its lesson.",
+    coursesHint: "Select a course and tap Buy to open checkout.",
     lblCourse: "Course", lblPrice: "Price", lblCard: "Card", lblSample: "Receipt sample:",
     close: "Close", submitReceipt: "Submit receipt", uploading: "Uploading...",
-    openLesson: "Open lesson →", buyOrEnter: "Buy / Enter", openBadge: "Open",
+    openLesson: "Open lesson →", buyOrEnter: "Buy", openBadge: "Open",
     lessonsWord: "lessons", daysWord: "days",
     historyHeading: "Payment History", historyEmpty: "No payment history yet.",
     profileHeading: "Profile", save: "Save",
@@ -464,6 +467,8 @@ const I18N = {
     admCourseTitle: "Course image, price, description & lesson/PDF", admSaveCourse: "Save course info",
     admReqTitle: "Submitted receipts & courses", admNoReq: "No requests.",
     approve30: "✓ +30 days", reject: "✕ Reject", som: "UZS",
+    sampleSaved: "Receipt sample saved.",
+    sampleMissing: "Select an image file or enter a URL first.",
     courseSub: {
       hairmaxxing: "Stronger, thicker, healthier hair.",
       eyemaxxing: "Sharper, deeper, more attractive eyes.",
@@ -709,8 +714,12 @@ async function saveCard() {
 async function saveBrandLogo() {
   const f = document.getElementById("brandLogoFileInput").files[0];
   const url = document.getElementById("brandLogoUrlInput").value.trim();
-  state.brandLogo = f ? await uploadFile(f, "brand_logo") : url;
-  await saveSettingsPayload();
+  if (!f && !url) return;
+  try {
+    state.brandLogo = f ? await uploadFile(f, "brand_logo") : url;
+    document.getElementById("brandLogoFileInput").value = "";
+    await saveSettingsPayload();
+  } catch (e) { alert("Logo xato: " + e.message); }
 }
 async function clearBrandLogo() {
   state.brandLogo = "";
@@ -721,8 +730,12 @@ async function clearBrandLogo() {
 async function savePreviewPdf() {
   const f = document.getElementById("previewPdfFileInput").files[0];
   const url = document.getElementById("previewPdfUrlInput").value.trim();
-  state.previewPdf = f ? await uploadFile(f, "preview_pdf") : url;
-  await saveSettingsPayload();
+  if (!f && !url) return;
+  try {
+    state.previewPdf = f ? await uploadFile(f, "preview_pdf") : url;
+    document.getElementById("previewPdfFileInput").value = "";
+    await saveSettingsPayload();
+  } catch (e) { alert("PDF xato: " + e.message); }
 }
 function fillBannerEditor() {
   const idx = Number(document.getElementById("editBannerIdx").value || 0);
@@ -732,14 +745,23 @@ async function saveBannerImage() {
   const idx = Number(document.getElementById("editBannerIdx").value || 0);
   const f = document.getElementById("editBannerFile").files[0];
   const url = document.getElementById("editBannerUrl").value.trim();
-  state.banners[idx].image = f ? await uploadFile(f, "banner_" + idx) : url;
-  await saveSettingsPayload();
+  if (!f && !url) return;
+  try {
+    state.banners[idx].image = f ? await uploadFile(f, "banner_" + idx) : url;
+    document.getElementById("editBannerFile").value = "";
+    await saveSettingsPayload();
+  } catch (e) { alert("Banner xato: " + e.message); }
 }
 async function saveSampleReceipt() {
   const f = document.getElementById("sampleFileInput").files[0];
   const url = document.getElementById("sampleUrlInput").value.trim();
-  state.sampleReceipt = f ? await uploadFile(f, "samples") : (url || state.sampleReceipt);
-  await saveSettingsPayload();
+  if (!f && !url) return alert(I18N[lang].sampleMissing);
+  try {
+    state.sampleReceipt = f ? await uploadFile(f, "samples") : url;
+    document.getElementById("sampleFileInput").value = "";
+    await saveSettingsPayload();
+    alert(I18N[lang].sampleSaved);
+  } catch (e) { alert("Namuna xato: " + e.message); }
 }
 function fillCourseEditor() {
   const key = document.getElementById("editCourseKey").value;
@@ -756,12 +778,15 @@ async function saveCourseAsset() {
   const f = document.getElementById("editCourseImgFile").files[0];
   const imgUrl = document.getElementById("editCourseImgUrl").value.trim();
   const pdfUrl = document.getElementById("editCoursePdfUrl").value.trim();
-  const finalImg = f ? await uploadFile(f, "courses_" + key) : imgUrl;
-  state.courses = state.courses.map(c => c.key === key ? {
-    ...c, price: Number.isFinite(priceVal) && priceVal > 0 ? priceVal : c.price,
-    sub: subVal, image: finalImg, pdfUrl
-  } : c);
-  await saveSettingsPayload();
+  try {
+    const finalImg = f ? await uploadFile(f, "courses_" + key) : imgUrl;
+    document.getElementById("editCourseImgFile").value = "";
+    state.courses = state.courses.map(c => c.key === key ? {
+      ...c, price: Number.isFinite(priceVal) && priceVal > 0 ? priceVal : c.price,
+      sub: subVal, image: finalImg, pdfUrl
+    } : c);
+    await saveSettingsPayload();
+  } catch (e) { alert("Kurs xato: " + e.message); }
 }
 async function approveReq(id, days = 30) {
   const req = state.requests.find(r => r.id === id);
@@ -932,6 +957,9 @@ function render() {
     if (document.activeElement?.id !== "brandLogoUrlInput") document.getElementById("brandLogoUrlInput").value = state.brandLogo;
     if (document.activeElement?.id !== "previewPdfUrlInput") document.getElementById("previewPdfUrlInput").value = state.previewPdf;
     if (document.activeElement?.id !== "sampleUrlInput") document.getElementById("sampleUrlInput").value = state.sampleReceipt;
+    const samplePrev = document.getElementById("admSamplePreview");
+    if (state.sampleReceipt) { samplePrev.src = state.sampleReceipt; samplePrev.classList.remove("hidden"); }
+    else samplePrev.classList.add("hidden");
     if (document.activeElement?.id !== "editBannerUrl") fillBannerEditor();
     if (document.activeElement?.id !== "editCourseImgUrl" && document.activeElement?.id !== "editCourseDesc" && document.activeElement?.id !== "editCoursePrice") {
       fillCourseEditor();
