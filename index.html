@@ -18,393 +18,268 @@
     body{
       margin:0;font-family:"Inter",system-ui,-apple-system,sans-serif;color:var(--txt);
       background:
-        radial-gradient(ellipse 90% 55% at 50% -10%, rgba(37,99,235,.28), transparent 65%),
+        radial-gradient(ellipse 90% 55% at 50% -10%, rgba(37,99,235,.32), transparent 65%),
         radial-gradient(ellipse 70% 45% at 85% 95%, rgba(29,78,216,.18), transparent 60%),
         var(--bg);
       min-height:100vh;-webkit-font-smoothing:antialiased
     }
     h1,h2,h3,h4{font-family:"Manrope","Inter",sans-serif;margin:0;letter-spacing:-0.02em}
-    .wrap{max-width:540px;margin:0 auto;padding:14px 14px 98px}
+    .wrap{max-width:540px;margin:0 auto;padding:14px 14px 100px}
+
     .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
     .brand{display:flex;align-items:center;gap:11px}
-    .brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#3B82F6,#1D4ED8);display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px}
-    .brand-title{font-family:"Manrope",sans-serif;font-weight:800;font-size:17px;letter-spacing:.03em}
+    .brand-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(145deg,#3B82F6,#1D4ED8);display:grid;place-items:center;box-shadow:0 8px 24px rgba(37,99,235,.35)}
+    .brand-title{font-family:"Manrope",sans-serif;font-weight:800;font-size:18px;letter-spacing:.03em}
     .brand-sub{font-size:10px;letter-spacing:.14em;color:var(--mut);text-transform:uppercase;margin-top:1px}
-    .icon-btn{width:40px;height:40px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--txt);display:grid;place-items:center;cursor:pointer;font-size:16px}
-    .screen-hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-    .screen-hdr-left{display:flex;align-items:center;gap:10px}
-    .screen-title{font-size:20px;font-weight:700}
+    .icon-btn{position:relative;width:42px;height:42px;border-radius:13px;background:var(--card);border:1px solid var(--line);color:var(--txt);display:grid;place-items:center;cursor:pointer}
+    .notif-dot{position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:999px;background:#38BDF8}
 
-    .card{background:linear-gradient(180deg,rgba(20,34,59,.72),rgba(11,19,36,.92));border:1px solid var(--line);border-radius:var(--r);padding:15px;margin-top:12px}
-    .banner{position:relative;border-radius:22px;overflow:hidden;border:1px solid rgba(96,165,250,.28);background:var(--card);cursor:pointer}
-    .banner-art{width:100%;height:186px;display:block}
-    .banner-grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,10,19,.12) 0%,rgba(6,10,19,.55) 52%,rgba(6,10,19,.95) 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:16px}
-    .chip{display:inline-flex;align-items:center;gap:6px;width:fit-content;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:rgba(37,99,235,.28);border:1px solid rgba(96,165,250,.45);color:#DBEAFE}
-    .banner-title{font-size:24px;font-weight:800;margin-top:8px}
-    .banner-sub{font-size:13px;color:#CBD5E1;margin-top:2px}
-    .banner-arrow{position:absolute;right:16px;bottom:16px;width:38px;height:38px;border-radius:999px;background:rgba(15,23,42,.75);border:1px solid rgba(148,163,184,.35);display:grid;place-items:center;color:#fff}
+    .hero{position:relative;border-radius:24px;overflow:hidden;border:1px solid rgba(96,165,250,.32);background:var(--card);min-height:248px}
+    .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+    .hero-ov{position:relative;z-index:2;padding:20px;min-height:248px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(90deg,rgba(6,10,19,.92) 0%,rgba(6,10,19,.62) 58%,rgba(6,10,19,.28) 100%)}
+    .chip{display:inline-flex;align-items:center;width:fit-content;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(30,58,138,.65);border:1px solid rgba(96,165,250,.45);color:#DBEAFE}
+    .hero h1{font-size:28px;line-height:1.12;margin-top:12px;max-width:300px}
+    .hero h1 span{color:#60A5FA}
+    .hero p{margin:8px 0 0;font-size:13px;color:#CBD5E1;max-width:290px;line-height:1.45}
+    .hero-btn{margin-top:14px;display:inline-flex;align-items:center;gap:8px;width:fit-content;background:linear-gradient(180deg,#3B82F6,#2563EB);color:#fff;border:0;border-radius:14px;padding:12px 18px;font-weight:700;font-size:14px;cursor:pointer}
+    .dots{display:flex;gap:6px;justify-content:center;margin-top:12px}
+    .dots i{width:6px;height:6px;border-radius:999px;background:#334155;display:block}
+    .dots i.on{width:18px;background:#3B82F6}
 
+    .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:18px}
+    .pill-link{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer}
+
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:12px}
+    .c-tile{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card);min-height:186px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between}
+    .c-tile:hover{border-color:var(--acc2)}
+    .c-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .c-tile-ov{position:relative;z-index:2;padding:12px;height:100%;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,rgba(6,10,19,.18) 0%,rgba(6,10,19,.52) 48%,rgba(6,10,19,.95) 100%)}
+    .c-badge{width:34px;height:34px;border-radius:11px;background:rgba(15,23,42,.72);border:1px solid rgba(96,165,250,.4);display:grid;place-items:center;color:#93C5FD}
+    .c-title{font-family:"Manrope",sans-serif;font-size:17px;font-weight:800}
+    .c-sub{font-size:11.5px;color:#CBD5E1;margin-top:2px;line-height:1.3}
+    .c-foot{display:flex;align-items:center;justify-content:space-between;margin-top:10px;font-size:11px;color:#94A3B8}
+    .c-go{width:30px;height:30px;border-radius:999px;background:rgba(30,41,59,.85);border:1px solid rgba(148,163,184,.4);display:grid;place-items:center;color:#fff;font-size:14px}
+
+    .social-bar{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .avatars{display:flex;align-items:center}
+    .avatars span{width:28px;height:28px;border-radius:999px;border:2px solid var(--card);margin-left:-8px;background:linear-gradient(135deg,#3B82F6,#1E3A8A);display:grid;place-items:center;font-size:11px;font-weight:700}
+    .avatars span:first-child{margin-left:0}
+
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:15px;margin-top:12px}
     .row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-    .metric-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-    .metric-left{display:flex;align-items:center;gap:12px}
-    .ic-box{width:42px;height:42px;border-radius:13px;background:rgba(59,130,246,.14);border:1px solid rgba(96,165,250,.28);display:grid;place-items:center;color:var(--acc2);flex-shrink:0}
-    .ring-wrap{position:relative;width:58px;height:58px;flex-shrink:0}
-    .ring-txt{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:700}
-    .prog-track{height:6px;border-radius:999px;background:#1A2A47;overflow:hidden;margin-top:10px}
-    .prog-fill{height:100%;background:linear-gradient(90deg,#3B82F6,#60A5FA);border-radius:999px;transition:width .25s ease}
-
-    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:10px}
-    .tile{background:linear-gradient(180deg,rgba(23,39,68,.85),rgba(12,20,38,.95));border:1px solid var(--line);border-radius:18px;padding:16px 12px;text-align:center;cursor:pointer}
-    .tile-ic{width:44px;height:44px;margin:0 auto 10px;border-radius:14px;background:rgba(59,130,246,.15);border:1px solid rgba(96,165,250,.3);display:grid;place-items:center;color:#93C5FD;font-size:18px}
-
-    .seg{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
-    .seg-btn{background:var(--card);color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
-    .seg-btn.active{background:var(--acc);color:#fff;border-color:var(--acc)}
-
-    .course-card{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card);margin-top:12px}
-    .course-thumb{position:relative;height:142px;overflow:hidden}
-    .course-thumb svg,.course-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-    .course-thumb-ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,10,19,.18),rgba(6,10,19,.94));padding:14px;display:flex;flex-direction:column;justify-content:flex-end}
-    .course-foot{padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#0B1426;border-top:1px solid rgba(34,53,87,.7)}
-    .meta-inline{display:flex;align-items:center;gap:12px;font-size:12px;color:var(--mut)}
-
+    .sub{color:var(--mut);font-size:13px;line-height:1.45}
     .btn{border:0;border-radius:13px;padding:10px 14px;font-weight:600;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}
     .btn-pri{background:linear-gradient(180deg,#3B82F6,#2563EB);color:#fff}
-    .btn-wide{width:100%;padding:13px 16px;font-size:14px;border-radius:14px}
+    .btn-wide{width:100%;padding:13px 16px;font-size:14px}
     .btn-ghost{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
     .btn-ok{background:#16A34A;color:#fff}
     .btn-no{background:#DC2626;color:#fff}
+    .pill{padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700}
+    .pill.ok{background:rgba(34,197,94,.16);color:#4ADE80}
+    .pill.wait{background:rgba(245,158,11,.16);color:#FBBF24}
+    .pill.no{background:rgba(239,68,68,.16);color:#F87171}
 
-    .pill{padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;border:1px solid transparent}
-    .pill.ok{background:rgba(34,197,94,.16);color:#4ADE80;border-color:rgba(34,197,94,.35)}
-    .pill.wait{background:rgba(245,158,11,.16);color:#FBBF24;border-color:rgba(245,158,11,.35)}
-    .pill.no{background:rgba(239,68,68,.16);color:#F87171;border-color:rgba(239,68,68,.35)}
-
-    .profile-top{display:flex;align-items:center;gap:14px}
-    .avatar{width:64px;height:64px;border-radius:999px;background:radial-gradient(circle at 30% 25%,#3B82F6,#0F254A);border:2px solid rgba(96,165,250,.55);display:grid;place-items:center;font-family:"Manrope",sans-serif;font-size:26px;font-weight:800;color:#fff;flex-shrink:0}
-    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
-    .mini-stat{background:var(--card2);border:1px solid var(--line);border-radius:15px;padding:12px 8px;text-align:center}
-    .mini-stat .n{font-family:"Manrope",sans-serif;font-size:18px;font-weight:800;margin-top:4px}
-    .menu-list{margin-top:12px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
-    .menu-item{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(34,53,87,.65);color:var(--txt);padding:14px 15px;display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:500;cursor:pointer;text-align:left}
-    .menu-item:last-child{border-bottom:0}
-
-    .kv{display:grid;grid-template-columns:1fr auto;gap:7px 12px;margin-top:12px;font-size:13px}
-    .kv .k{color:var(--mut)}
-    .kv .v{font-weight:600;text-align:right}
-    .faq-item{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:9px;overflow:hidden}
-    .faq-q{width:100%;background:transparent;border:0;color:var(--txt);padding:13px 14px;display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:600;cursor:pointer;text-align:left}
-    .faq-a{padding:0 14px 13px;font-size:13px;color:var(--mut);line-height:1.5}
-    .user-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border-radius:14px;background:var(--card2);border:1px solid var(--line);margin-top:9px}
-    .user-av{width:34px;height:34px;border-radius:999px;background:rgba(59,130,246,.22);border:1px solid rgba(96,165,250,.4);display:grid;place-items:center;font-weight:700;font-size:13px;flex-shrink:0}
+    .course-row-card{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:11px;margin-top:11px}
+    .course-row-img{width:84px;height:76px;border-radius:14px;object-fit:cover;flex-shrink:0;background:var(--card2)}
+    .sample-img{width:100%;max-height:220px;object-fit:contain;border-radius:14px;background:#060A13;border:1px solid var(--line);margin-top:8px}
 
     input,textarea,select{width:100%;background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:14px;font-family:inherit;margin-top:8px}
-    .steps{display:grid;gap:8px;margin-top:12px}
-    .step{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:13px;background:var(--card2);border:1px solid var(--line);font-size:13px}
-    .step.done{border-color:rgba(96,165,250,.6)}
-    .sub{color:var(--mut);font-size:13px;line-height:1.45}
     .hidden{display:none!important}
 
-    .nav{position:fixed;left:0;right:0;bottom:0;background:rgba(6,10,19,.96);border-top:1px solid var(--line);z-index:30}
+    .nav{position:fixed;left:0;right:0;bottom:0;background:rgba(6,10,19,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);z-index:30}
     .nav-in{max-width:540px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 6px 8px}
-    .nav-btn{background:transparent;border:0;color:var(--mut);padding:7px 2px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;cursor:pointer}
+    .nav-btn{background:transparent;border:0;color:var(--mut);padding:6px 2px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:600;cursor:pointer}
     .nav-btn.active{color:#60A5FA}
 
-    .modal{position:fixed;inset:0;background:rgba(6,10,19,.94);z-index:60;display:none;flex-direction:column}
+    .modal{position:fixed;inset:0;background:rgba(6,10,19,.95);z-index:60;display:none;flex-direction:column}
     .modal.open{display:flex}
-    .modal-box{max-width:540px;width:100%;margin:0 auto;height:100%;display:flex;flex-direction:column;background:var(--bg)}
-    .modal-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--card)}
-    .modal-body{flex:1;overflow:auto;padding:14px}
-    .video-box{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000}
-    .play-overlay{position:absolute;inset:0;display:grid;place-items:center;background:rgba(6,10,19,.35);pointer-events:none}
-    .play-circle{width:62px;height:62px;border-radius:999px;background:rgba(15,23,42,.82);border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;color:#fff;font-size:20px}
-    .tabs2{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);margin-top:12px}
-    .tab2{background:transparent;border:0;border-bottom:2px solid transparent;color:var(--mut);padding:11px;font-weight:600;cursor:pointer}
-    .tab2.active{color:#60A5FA;border-bottom-color:#3B82F6}
-    .check-li{display:flex;align-items:center;gap:9px;margin-top:9px;font-size:13px;color:#E2E8F0}
-    .receipt-preview{width:100%;max-height:360px;object-fit:contain;border-radius:14px;background:#000}
+    .modal-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:var(--card);border-bottom:1px solid var(--line)}
+    .modal iframe{flex:1;width:100%;border:0;background:#fff}
   </style>
 </head>
 <body>
 <div class="wrap">
-  <div id="brandHeader" class="topbar">
+  <!-- HEADER -->
+  <header id="topHeader" class="topbar">
     <div class="brand">
-      <div class="brand-mark">S</div>
+      <div class="brand-mark">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 4H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+        </svg>
+      </div>
       <div>
         <div class="brand-title">SCELIXLOOKS</div>
         <div class="brand-sub">PREMIUM APPEARANCE SYSTEM</div>
       </div>
     </div>
-    <button class="icon-btn" onclick="switchTab('history')" title="Bildirishnomalar">🔔</button>
-  </div>
-
-  <!-- HOME -->
-  <section id="tab-home">
-    <div class="banner" onclick="openCourseDetail('eyemaxxing')">
-      <svg class="banner-art" viewBox="0 0 540 186" xmlns="http://www.w3.org/2000/svg">
-        <rect width="540" height="186" fill="#0B1933"/>
-        <ellipse cx="355" cy="92" rx="115" ry="42" fill="none" stroke="#60A5FA" stroke-opacity=".45" stroke-width="2"/>
-        <circle cx="355" cy="92" r="24" fill="#1D4ED8" fill-opacity=".45" stroke="#93C5FD" stroke-width="2"/>
-        <circle cx="355" cy="92" r="9" fill="#F4F7FF"/>
+    <button class="icon-btn" onclick="switchTab('history')" title="To‘lovlar">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
       </svg>
-      <div class="banner-grad">
-        <span class="chip">PREMIUM COURSE</span>
-        <div class="banner-title">Eyemaxxing</div>
-        <div class="banner-sub">Hunter eyes. Perfect gaze.</div>
-      </div>
-      <div class="banner-arrow">→</div>
-    </div>
+      <span class="notif-dot"></span>
+    </button>
+  </header>
 
-    <div class="card" onclick="switchTab('courses')" style="cursor:pointer">
-      <div class="metric-row">
-        <div class="metric-left">
-          <div class="ic-box">👑</div>
-          <div>
-            <div style="font-weight:700;font-size:15px">Faol kurslar</div>
-            <div id="homeExpiryText" class="sub">Kurs muddati: —</div>
-          </div>
+  <!-- 1. HOME -->
+  <section id="tab-home">
+    <div class="hero">
+      <img id="heroBannerImg" class="hero-bg" src="" alt="" />
+      <div class="hero-ov">
+        <div>
+          <span class="chip">LOOKS MAXIMIZATION</span>
+          <h1>Become the best version of <span>yourself.</span></h1>
+          <p>Scelixlooks — your guide to maximizing your appearance.</p>
         </div>
-        <div style="display:flex;align-items:center;gap:6px">
-          <span id="homeActiveCount" style="font-family:'Manrope',sans-serif;font-size:22px;font-weight:800">0</span>
-          <span style="color:var(--mut)">›</span>
+        <button class="hero-btn" onclick="switchTab('courses')">Explore Courses →</button>
+      </div>
+    </div>
+    <div class="dots"><i class="on"></i><i></i><i></i></div>
+
+    <div class="sec-head">
+      <div>
+        <h2 style="font-size:21px">Our Courses</h2>
+        <div class="sub">Choose a course and start your transformation.</div>
+      </div>
+      <button class="pill-link" onclick="switchTab('courses')">View All ›</button>
+    </div>
+
+    <div id="homeCoursesGrid" class="grid2"></div>
+
+    <div class="social-bar">
+      <div style="display:flex;align-items:center;gap:11px">
+        <span style="color:#60A5FA;font-weight:800;font-size:18px">📈</span>
+        <div>
+          <div style="font-weight:700;font-size:14px">Join 10,000+ users</div>
+          <div class="sub" style="font-size:11.5px">on their looksmaxxing journey</div>
         </div>
       </div>
+      <div class="avatars"><span>A</span><span>S</span><span>B</span><span>+</span></div>
     </div>
+  </section>
 
-    <div class="card">
-      <div class="metric-row">
-        <div class="metric-left">
-          <div class="ring-wrap">
-            <svg width="58" height="58" viewBox="0 0 58 58">
-              <circle cx="29" cy="29" r="24" fill="none" stroke="#1E3358" stroke-width="5"/>
-              <circle id="homeRing" cx="29" cy="29" r="24" fill="none" stroke="#3B82F6" stroke-width="5" stroke-linecap="round"
-                stroke-dasharray="150.8" stroke-dashoffset="150.8" transform="rotate(-90 29 29)"/>
-            </svg>
-            <div id="homeRingPct" class="ring-txt">0%</div>
-          </div>
-          <div>
-            <div style="font-weight:700;font-size:15px">Umumiy progress</div>
-            <div id="homeLessonsText" class="sub">0 / 4 dars</div>
-          </div>
-        </div>
-        <span id="homeStatusPill" class="pill no">Yopiq</span>
-      </div>
-      <div class="prog-track"><div id="homeProgBar" class="prog-fill" style="width:0%"></div></div>
+  <!-- 2. COURSES (TO'G'RIDAN-TO'G'RI PDF OCHISH) -->
+  <section id="tab-courses" class="hidden">
+    <div class="row">
+      <h2 style="font-size:21px">Courses</h2>
+      <button class="pill-link" onclick="switchTab('home')">← Home</button>
     </div>
+    <p class="sub" style="margin-top:4px">Kursni tanlab «Kirish» ni bossangiz, ulangan PDF darhol ochiladi.</p>
+    <div id="coursesList"></div>
 
-    <h3 style="margin-top:18px;font-size:16px">Asosiy bo‘limlar</h3>
-    <div class="grid2">
-      <div class="tile" onclick="openCourseDetail('eyemaxxing')">
-        <div class="tile-ic">👁</div>
-        <div style="font-weight:700;font-size:15px">Eyemaxxing</div>
-        <div class="sub" style="font-size:12px">30 kunlik kurs</div>
-      </div>
-      <div class="tile" onclick="openCourseDetail('skincare')">
-        <div class="tile-ic">✦</div>
-        <div style="font-weight:700;font-size:15px">Skin Care</div>
-        <div class="sub" style="font-size:12px">30 kunlik kurs</div>
-      </div>
-    </div>
-
-    <div id="homePayCard" class="card">
+    <div id="checkoutCard" class="card hidden">
       <div class="row">
         <div>
-          <div style="font-weight:700;font-size:15px">Kurs narxi: 29 000 UZS (30 kun)</div>
-          <div class="sub">Karta: <b id="cardNum">8600 0000 0000 0000</b></div>
+          <div style="font-weight:700;font-size:15px">Kurs: <span id="checkoutCourseName">Eyemaxxing</span></div>
+          <div class="sub">Narxi: <b>29 000 UZS</b> • Karta: <b id="cardNum">8600 0000 0000 0000</b></div>
         </div>
-        <span class="pill wait">3 bosqich</span>
+        <button class="btn btn-ghost" onclick="document.getElementById('checkoutCard').classList.add('hidden')">Yopish</button>
       </div>
-      <div class="steps">
-        <div id="step1" class="step"><b>1. Pending</b> <span class="sub">— To‘lov kutilmoqda</span></div>
-        <div id="step2" class="step"><b>2. Under review</b> <span class="sub">— Administrator tekshirmoqda</span></div>
-        <div id="step3" class="step"><b>3. Approved</b> <span class="sub">— Kurs avtomatik ochiladi</span></div>
+      <div id="sampleReceiptWrap" class="hidden">
+        <div class="sub" style="margin-top:10px">Chek namunasi:</div>
+        <img id="sampleReceiptImg" class="sample-img" alt="Chek namunasi" />
       </div>
-      <button class="btn btn-pri btn-wide" style="margin-top:12px" onclick="openCheckout()">Sotib olish (29 000 UZS)</button>
-      <div id="checkoutBox" class="hidden" style="margin-top:10px">
-        <input id="receiptFile" type="file" accept="image/*" />
-        <button id="submitBtn" class="btn btn-ok btn-wide" style="margin-top:10px" onclick="submitReceipt()">Chek yuborish</button>
-      </div>
+      <input id="receiptFile" type="file" accept="image/*" />
+      <button id="submitReceiptBtn" class="btn btn-ok btn-wide" style="margin-top:10px" onclick="submitReceipt()">Chek yuborish</button>
     </div>
   </section>
 
-  <!-- COURSES -->
-  <section id="tab-courses" class="hidden">
-    <div class="screen-hdr">
-      <div class="screen-title">Courses</div>
-      <button class="icon-btn" onclick="switchTab('home')">⌂</button>
-    </div>
-    <div class="seg">
-      <button class="seg-btn active" data-filter="all" onclick="setCourseFilter('all')">Barchasi</button>
-      <button class="seg-btn" data-filter="eyemaxxing" onclick="setCourseFilter('eyemaxxing')">Eyemaxxing</button>
-      <button class="seg-btn" data-filter="skincare" onclick="setCourseFilter('skincare')">Skincare</button>
-    </div>
-    <div id="coursesCatalog"></div>
-  </section>
-
-  <!-- HISTORY -->
+  <!-- 3. HISTORY -->
   <section id="tab-history" class="hidden">
-    <div class="screen-hdr">
-      <div class="screen-hdr-left">
-        <button class="icon-btn" onclick="switchTab('home')">←</button>
-        <div class="screen-title">To‘lovlar tarixi</div>
-      </div>
-    </div>
-    <div id="historyCards"></div>
+    <h2 style="font-size:21px">To‘lovlar tarixi</h2>
+    <div id="historyList"></div>
   </section>
 
-  <!-- PROFILE -->
+  <!-- 4. PROFILE -->
   <section id="tab-profile" class="hidden">
-    <div class="screen-hdr">
-      <div class="screen-title">Profil</div>
-      <button class="icon-btn" onclick="toggleProfileEdit()">⚙</button>
-    </div>
+    <h2 style="font-size:21px">Profil</h2>
     <div class="card">
-      <div class="profile-top">
-        <div id="avatarLetter" class="avatar">S</div>
-        <div>
-          <div id="profileFullName" style="font-size:19px;font-weight:700">Foydalanuvchi</div>
-          <div id="profileHandle" class="sub">@username</div>
-          <span class="chip" style="margin-top:6px">★ Premium</span>
-        </div>
-      </div>
-      <div class="row" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
-        <div class="sub">Obuna muddati: <b id="profileExpiry" style="color:var(--txt)">—</b></div>
-        <span id="profileSubPill" class="pill no">Yopiq</span>
-      </div>
-    </div>
-
-    <div class="grid3">
-      <div class="mini-stat"><div class="sub">Kurslar</div><div id="statCourses" class="n">0</div></div>
-      <div class="mini-stat"><div class="sub">Darslar</div><div id="statLessons" class="n">0</div></div>
-      <div class="mini-stat"><div class="sub">Progress</div><div id="statPct" class="n">0%</div></div>
-    </div>
-
-    <div id="profileEditBox" class="card hidden">
-      <div style="font-weight:700">Profil sozlamalari</div>
-      <input id="profileNameInput" placeholder="Ko‘rinadigan ism" />
-      <button class="btn btn-pri btn-wide" style="margin-top:10px" onclick="saveProfileName()">Saqlash</button>
-    </div>
-
-    <div class="menu-list">
-      <button class="menu-item" onclick="toggleProfileEdit()"><span>⚙ Profil sozlamalari</span><span>›</span></button>
-      <button class="menu-item" onclick="switchTab('history')"><span>🧾 To‘lovlar tarixi</span><span>›</span></button>
-      <button class="menu-item" onclick="switchTab('support')"><span>🎧 Yordam va qo‘llab-quvvatlash</span><span>›</span></button>
-      <button class="menu-item" onclick="resetLocalProgress()"><span style="color:#FCA5A5">↺ Progressni tozalash</span><span>›</span></button>
+      <div id="profileName" style="font-size:18px;font-weight:700">—</div>
+      <div id="profileHandle" class="sub">@username</div>
+      <input id="profileInput" placeholder="Ko‘rinadigan ism" />
+      <button class="btn btn-pri btn-wide" style="margin-top:10px" onclick="saveProfile()">Saqlash</button>
     </div>
   </section>
 
-  <!-- SUPPORT -->
+  <!-- 5. SUPPORT -->
   <section id="tab-support" class="hidden">
-    <div class="screen-hdr">
-      <div class="screen-hdr-left">
-        <button class="icon-btn" onclick="switchTab('home')">←</button>
-        <div class="screen-title">Yordam</div>
-      </div>
-    </div>
-    <div class="card" style="text-align:center;padding:22px 16px">
-      <div class="tile-ic" style="width:56px;height:56px;border-radius:18px;margin-bottom:12px">🎧</div>
-      <h3 style="font-size:19px">Biz doim yonimizdamiz!</h3>
-      <p class="sub" style="margin-top:6px">Savollaringiz bo‘lsa, administratorga murojaat qiling.</p>
-      <a href="https://t.me/abthe01" target="_blank" class="btn btn-pri btn-wide" style="margin-top:14px;text-decoration:none">Telegram orqali bog‘lanish (@abthe01)</a>
-    </div>
-    <div class="faq-item">
-      <button class="faq-q" onclick="toggleFaq(this)"><span>Kursni qanday sotib olish mumkin?</span><span>›</span></button>
-      <div class="faq-a hidden">Home sahifasidagi «Sotib olish (29 000 UZS)» tugmasini bosib, chek rasmini yuklang.</div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-q" onclick="toggleFaq(this)"><span>To‘lov holatini qanday tekshirish?</span><span>›</span></button>
-      <div class="faq-a hidden">Admin tasdiqlagach History va Home’da «Faol» ko‘rinadi.</div>
+    <h2 style="font-size:21px">Yordam</h2>
+    <div class="card">
+      <div style="font-weight:700">Telegram administrator: @abthe01</div>
+      <p class="sub" style="margin-top:6px">To‘lov cheki yuborilgach, admin tasdiqlagan kurs PDF’i ochiladi.</p>
+      <a href="https://t.me/abthe01" target="_blank" class="btn btn-pri btn-wide" style="margin-top:12px;text-decoration:none">Telegramda yozish →</a>
     </div>
   </section>
 
-  <!-- ADMIN -->
-  <section id="adminSection" class="card hidden">
+  <!-- ADMIN PANEL (@abthe01) -->
+  <section id="adminCard" class="card hidden">
     <div class="row">
       <b>Admin Panel (@abthe01)</b>
-      <button class="btn btn-ghost" onclick="toggleAdminBody()">Ochish / Yopish</button>
+      <button class="btn btn-ghost" onclick="document.getElementById('adminBody').classList.toggle('hidden')">Ochish / Yopish</button>
     </div>
     <div id="adminBody" class="hidden" style="margin-top:12px">
-      <div class="tabs2" style="margin-top:0">
-        <button id="admTabUsers" class="tab2 active" onclick="setAdminTab('users')">Foydalanuvchilar</button>
-        <button id="admTabPay" class="tab2" onclick="setAdminTab('pay')">To‘lovlar & Sozlamalar</button>
-      </div>
-      <div id="admUsersPane" style="margin-top:12px">
-        <div class="grid2" style="margin-top:0">
-          <div class="mini-stat"><div class="sub">Foydalanuvchilar</div><div id="admUserCount" class="n">0</div></div>
-          <div class="mini-stat"><div class="sub">To‘lovlar</div><div id="admReqCount" class="n">0</div></div>
-        </div>
-        <div id="admUsersList"></div>
-      </div>
-      <div id="admPayPane" class="hidden" style="margin-top:12px">
-        <input id="cardInput" placeholder="8600 ..." />
-        <button class="btn btn-ghost" style="margin-top:8px" onclick="saveCard()">Kartani saqlash</button>
-        <input id="heroFileInput" type="file" accept="image/*" />
-        <button class="btn btn-ghost" style="margin-top:8px" onclick="saveHero()">Hero rasm yuklash</button>
-        <select id="lessonCourse">
-          <option value="eyemaxxing">Eyemaxxing</option>
-          <option value="skincare">Skincare</option>
-        </select>
-        <input id="lessonTitle" placeholder="Dars nomi" />
-        <textarea id="lessonDesc" rows="2" placeholder="Tavsif"></textarea>
-        <input id="lessonPdf" placeholder="PDF / video havola" />
-        <button class="btn btn-ok" style="margin-top:8px" onclick="addLesson()">Darslik qo‘shish</button>
-        <div id="admRequestsList"></div>
-      </div>
+      <h4>Karta raqami</h4>
+      <input id="cardInput" placeholder="8600 ..." />
+      <button class="btn btn-ghost" style="margin-top:8px" onclick="saveCard()">Kartani saqlash</button>
+
+      <h4 style="margin-top:16px">Chek namunasi rasmi</h4>
+      <input id="sampleUrlInput" placeholder="Chek namunasi URL" />
+      <input id="sampleFileInput" type="file" accept="image/*" />
+      <button class="btn btn-ghost" style="margin-top:8px" onclick="saveSampleReceipt()">Namunani saqlash</button>
+
+      <h4 style="margin-top:16px">Kurs rasmi va PDF havolasini almashtirish</h4>
+      <select id="editCourseKey" onchange="fillCourseEditor()">
+        <option value="hairmaxxing">Hairmaxxing</option>
+        <option value="eyemaxxing">Eyemaxxing</option>
+        <option value="skincare">Skincare</option>
+        <option value="jawline">Jawline</option>
+      </select>
+      <input id="editCourseImgUrl" placeholder="Kurs rasm URL" />
+      <input id="editCourseImgFile" type="file" accept="image/*" />
+      <input id="editCoursePdfUrl" placeholder="PDF havola (https://...pdf)" />
+      <button class="btn btn-pri" style="margin-top:8px" onclick="saveCourseAsset()">Kurs rasm & PDF saqlash</button>
+
+      <h4 style="margin-top:18px">Kelgan cheklar va kurslar</h4>
+      <div id="adminRequests"></div>
     </div>
   </section>
 </div>
 
+<!-- 5-TAB BOTTOM NAV -->
 <nav class="nav">
   <div class="nav-in">
-    <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">🏠<span>Home</span></button>
-    <button class="nav-btn" data-tab="courses" onclick="switchTab('courses')">📘<span>Courses</span></button>
-    <button class="nav-btn" data-tab="history" onclick="switchTab('history')">🕒<span>History</span></button>
-    <button class="nav-btn" data-tab="profile" onclick="switchTab('profile')">👤<span>Profile</span></button>
-    <button class="nav-btn" data-tab="support" onclick="switchTab('support')">🎧<span>Support</span></button>
+    <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="nav-btn" data-tab="courses" onclick="switchTab('courses')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5h8a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H2z"/><path d="M22 5h-8a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h8z"/></svg>
+      <span>Courses</span>
+    </button>
+    <button class="nav-btn" data-tab="history" onclick="switchTab('history')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span>History</span>
+    </button>
+    <button class="nav-btn" data-tab="profile" onclick="switchTab('profile')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+      <span>Profile</span>
+    </button>
+    <button class="nav-btn" data-tab="support" onclick="switchTab('support')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="13" width="4" height="6" rx="2"/><rect x="18" y="13" width="4" height="6" rx="2"/></svg>
+      <span>Support</span>
+    </button>
   </div>
 </nav>
 
-<div id="courseModal" class="modal">
-  <div class="modal-box">
-    <div class="modal-top">
-      <div style="display:flex;align-items:center;gap:10px">
-        <button class="icon-btn" onclick="closeCourseModal()">←</button>
-        <b id="modalCourseTitle">Eyemaxxing</b>
-      </div>
-      <span id="modalAccessPill" class="pill no">Yopiq</span>
-    </div>
-    <div class="modal-body">
-      <div class="video-box">
-        <div id="modalArtHost"></div>
-        <div class="play-overlay"><div class="play-circle">▶</div></div>
-      </div>
-      <div class="tabs2">
-        <button id="mTabInfo" class="tab2 active" onclick="setModalTab('info')">Dars haqida</button>
-        <button id="mTabMat" class="tab2" onclick="setModalTab('mat')">Materiallar</button>
-      </div>
-      <div id="mPaneInfo" class="card">
-        <h3 id="activeLessonTitle">1. Hunter Eyes nima?</h3>
-        <p id="activeLessonDesc" class="sub" style="margin-top:8px"></p>
-        <div class="check-li">✓ Ko‘z mushaklarini mashq qilish</div>
-        <div class="check-li">✓ Ko‘z atrofidagi terini parvarish qilish</div>
-      </div>
-      <div id="mPaneMat" class="hidden"><div id="modalLessonsList"></div></div>
-      <div class="row" style="margin-top:14px">
-        <button id="modalDoneBtn" class="btn btn-ghost" onclick="toggleActiveLessonDone()">✓ O‘qildi</button>
-        <button class="btn btn-pri" style="flex:1" onclick="nextLesson()">Keyingi dars →</button>
-      </div>
+<!-- DIRECT PDF MODAL -->
+<div id="pdfModal" class="modal">
+  <div class="modal-top">
+    <b id="pdfTitle">PDF Darslik</b>
+    <div class="row">
+      <a id="pdfExternal" target="_blank" style="color:#60A5FA;font-size:13px;text-decoration:none">Yangi oyna</a>
+      <button class="btn btn-ghost" onclick="closePdfModal()">Yopish</button>
     </div>
   </div>
-</div>
-
-<div id="receiptModal" class="modal">
-  <div class="modal-box">
-    <div class="modal-top">
-      <b>Chek rasmi</b>
-      <button class="btn btn-ghost" onclick="document.getElementById('receiptModal').classList.remove('open')">Yopish</button>
-    </div>
-    <div class="modal-body"><img id="receiptModalImg" class="receipt-preview" alt="Chek" /></div>
-  </div>
+  <iframe id="pdfFrame"></iframe>
 </div>
 
 <script>
@@ -420,29 +295,27 @@ const currentUsername = (tgUser?.username || urlUser || "mehmon").toLowerCase().
 const currentName = localStorage.getItem("scelix_name_" + currentUsername) || tgUser?.first_name || currentUsername;
 const isAdmin = currentUsername === ADMIN_USERNAME;
 
-let courseFilter = "all";
-let modalCourse = "eyemaxxing";
-let modalLessonIdx = 0;
-let completedLessons = JSON.parse(localStorage.getItem("scelix_done_" + currentUsername) || "[]");
+const DEFAULT_COURSES = [
+  { key: "hairmaxxing", title: "Hairmaxxing", sub: "Stronger, thicker, healthier hair.", lessons: 30, days: 30, image: "", pdfUrl: "" },
+  { key: "eyemaxxing", title: "Eyemaxxing", sub: "Sharper, deeper, more attractive eyes.", lessons: 30, days: 30, image: "", pdfUrl: "" },
+  { key: "skincare", title: "Skincare", sub: "Clearer, healthier, glowing skin.", lessons: 30, days: 30, image: "", pdfUrl: "" },
+  { key: "jawline", title: "Jawline", sub: "Defined jawline, better facial structure.", lessons: 30, days: 30, image: "", pdfUrl: "" }
+];
 
+let selectedCourseKey = "eyemaxxing";
 let state = {
   cardNumber: "8600 0000 0000 0000",
   heroImage: "",
-  lessons: [
-    { id: "eye_1", course: "eyemaxxing", title: "1. Hunter Eyes nima?", desc: "Ko‘z shakli va mushaklarni bo‘shashtirish.", pdfUrl: "" },
-    { id: "eye_2", course: "eyemaxxing", title: "2. 30 kunlik mashq sxemasi", desc: "Kundalik 10 daqiqalik texnika.", pdfUrl: "" },
-    { id: "skin_1", course: "skincare", title: "1. Teri bar’yeri va pH", desc: "Tozalash, namlantirish va SPF.", pdfUrl: "" },
-    { id: "skin_2", course: "skincare", title: "2. Kechki tiklash rutinasi", desc: "Aktiv komponentlar jadvali.", pdfUrl: "" }
-  ],
+  sampleReceipt: "",
+  courses: DEFAULT_COURSES,
   requests: []
 };
 
-function courseSvg(key, h = 142) {
-  if (key === "eyemaxxing" && state.heroImage) {
-    return `<img src="${state.heroImage}" alt="Eyemaxxing" onerror="this.remove()" />`;
-  }
-  const fill = key === "skincare" ? "#0D243A" : "#0B1933";
-  return `<svg viewBox="0 0 540 ${h}" xmlns="http://www.w3.org/2000/svg"><rect width="540" height="${h}" fill="${fill}"/><circle cx="355" cy="${h/2}" r="34" fill="#3B82F6" fill-opacity=".22" stroke="#60A5FA" stroke-width="2"/></svg>`;
+function courseIconSvg(key) {
+  if (key === "hairmaxxing") return `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18"/><path d="M7 6c0 5 10 5 10 12"/></svg>`;
+  if (key === "skincare") return `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0-6 6c0 4.5 6 12 6 12s6-7.5 6-12a6 6 0 0 0-6-6z"/></svg>`;
+  if (key === "jawline") return `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>`;
+  return `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
 }
 
 function switchTab(tab) {
@@ -450,21 +323,7 @@ function switchTab(tab) {
     document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
   });
   document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-  document.getElementById("brandHeader").classList.toggle("hidden", tab !== "home");
-}
-function setCourseFilter(f) {
-  courseFilter = f;
-  document.querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === f));
-  renderCourses();
-}
-function toggleFaq(btn) { btn.nextElementSibling.classList.toggle("hidden"); }
-function toggleProfileEdit() { document.getElementById("profileEditBox").classList.toggle("hidden"); }
-function toggleAdminBody() { document.getElementById("adminBody").classList.toggle("hidden"); }
-function setAdminTab(t) {
-  document.getElementById("admTabUsers").classList.toggle("active", t === "users");
-  document.getElementById("admTabPay").classList.toggle("active", t === "pay");
-  document.getElementById("admUsersPane").classList.toggle("hidden", t !== "users");
-  document.getElementById("admPayPane").classList.toggle("hidden", t !== "pay");
+  document.getElementById("topHeader").classList.toggle("hidden", tab !== "home");
 }
 
 function sbHeaders(extra = {}) {
@@ -493,7 +352,7 @@ async function sbPatch(table, filter, body) {
   if (!r.ok) throw new Error(await r.text());
   return r.json();
 }
-async function uploadReceipt(file, folder) {
+async function uploadFile(file, folder) {
   const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
   const path = `${folder}/${currentUsername}_${Date.now()}.${ext}`;
   const r = await fetch(`${SUPABASE_URL}/storage/v1/object/receipts/${path}`, {
@@ -512,42 +371,141 @@ async function syncFromSupabase() {
       sbSelect("course_requests", "?select=*&order=created_at.desc")
     ]);
     if (settings?.[0]) {
-      state.cardNumber = settings[0].card_number || state.cardNumber;
-      if (settings[0].hero_image?.startsWith("http")) state.heroImage = settings[0].hero_image;
-      if (Array.isArray(settings[0].lessons) && settings[0].lessons.length) {
-        state.lessons = settings[0].lessons.map(l => ({ ...l, course: l.course || "eyemaxxing" }));
+      const s = settings[0];
+      state.cardNumber = s.card_number || state.cardNumber;
+      state.heroImage = s.hero_image || "";
+      if (Array.isArray(s.lessons)) {
+        const metaObj = s.lessons.find(x => x && x._meta);
+        if (metaObj?.sampleReceipt) state.sampleReceipt = metaObj.sampleReceipt;
+        if (Array.isArray(metaObj?.courses)) {
+          state.courses = DEFAULT_COURSES.map(dc => ({
+            ...dc,
+            ...(metaObj.courses.find(mc => mc.key === dc.key) || {})
+          }));
+        }
       }
     }
-    state.requests = (reqs || []).map(r => ({
-      id: r.id, username: r.username, name: r.name, receiptUrl: r.receipt_url,
-      status: r.status, expiresAt: Number(r.expires_at || 0), createdAt: Number(r.created_at || 0)
-    }));
+    state.requests = (reqs || []).map(r => {
+      const rawName = r.name || "";
+      const parts = rawName.split(" | ");
+      const courseKey = (parts[1] || "eyemaxxing").toLowerCase();
+      const courseTitle = state.courses.find(c => c.key === courseKey)?.title || courseKey;
+      return {
+        id: r.id, username: r.username, userTitle: parts[0] || r.username,
+        courseKey, courseTitle, receiptUrl: r.receipt_url,
+        status: r.status, expiresAt: Number(r.expires_at || 0), createdAt: Number(r.created_at || 0)
+      };
+    });
   } catch (e) { console.error(e); }
   render();
 }
 
-function hasAccess(u) {
-  if (u === ADMIN_USERNAME) return true;
-  return state.requests.some(r => r.username === u && r.status === "approved" && r.expiresAt > Date.now());
+function hasCourseAccess(courseKey) {
+  if (currentUsername === ADMIN_USERNAME) return true;
+  return state.requests.some(r =>
+    r.username === currentUsername &&
+    r.courseKey === courseKey &&
+    r.status === "approved" &&
+    r.expiresAt > Date.now()
+  );
 }
-function openCheckout() { document.getElementById("checkoutBox").classList.remove("hidden"); }
+
+function onCourseClick(courseKey) {
+  const c = state.courses.find(x => x.key === courseKey);
+  if (!c) return;
+  selectedCourseKey = courseKey;
+
+  if (hasCourseAccess(courseKey)) {
+    if (!c.pdfUrl) return alert(`${c.title} uchun hali PDF havola ulanmagan. Admin paneldan qo‘shing.`);
+    document.getElementById("pdfTitle").textContent = c.title + " — PDF";
+    document.getElementById("pdfExternal").href = c.pdfUrl;
+    document.getElementById("pdfFrame").src = c.pdfUrl;
+    document.getElementById("pdfModal").classList.add("open");
+    return;
+  }
+
+  switchTab("courses");
+  document.getElementById("checkoutCourseName").textContent = c.title;
+  document.getElementById("checkoutCard").classList.remove("hidden");
+}
+
+function closePdfModal() {
+  document.getElementById("pdfModal").classList.remove("open");
+  document.getElementById("pdfFrame").src = "";
+}
+
 async function submitReceipt() {
   const f = document.getElementById("receiptFile").files[0];
   if (!f) return alert("Chek rasmini tanlang.");
-  const btn = document.getElementById("submitBtn");
+  const btn = document.getElementById("submitReceiptBtn");
   btn.disabled = true; btn.textContent = "Yuklanmoqda...";
   try {
-    const url = await uploadReceipt(f, "submissions");
+    const url = await uploadFile(f, "submissions");
     await sbUpsert("course_requests", {
-      id: "req_" + Date.now(), username: currentUsername, name: currentName,
-      receipt_url: url, status: "pending", expires_at: 0, created_at: Date.now()
+      id: "req_" + Date.now(),
+      username: currentUsername,
+      name: `${currentName} | ${selectedCourseKey}`,
+      receipt_url: url,
+      status: "pending",
+      expires_at: 0,
+      created_at: Date.now()
     });
     document.getElementById("receiptFile").value = "";
+    document.getElementById("checkoutCard").classList.add("hidden");
     await syncFromSupabase();
     switchTab("history");
   } catch (e) { alert("Xato: " + e.message); }
   finally { btn.disabled = false; btn.textContent = "Chek yuborish"; }
 }
+
+async function saveSettingsPayload() {
+  const metaPayload = [{
+    _meta: true,
+    sampleReceipt: state.sampleReceipt,
+    courses: state.courses
+  }];
+  await sbUpsert("course_settings", {
+    id: "main",
+    card_number: state.cardNumber,
+    hero_image: state.heroImage || state.courses[1]?.image || "",
+    lessons: metaPayload
+  });
+  await syncFromSupabase();
+}
+
+async function saveCard() {
+  const v = document.getElementById("cardInput").value.trim();
+  if (!v) return;
+  state.cardNumber = v;
+  await saveSettingsPayload();
+}
+
+async function saveSampleReceipt() {
+  const f = document.getElementById("sampleFileInput").files[0];
+  const url = document.getElementById("sampleUrlInput").value.trim();
+  state.sampleReceipt = f ? await uploadFile(f, "samples") : (url || state.sampleReceipt);
+  await saveSettingsPayload();
+}
+
+function fillCourseEditor() {
+  const key = document.getElementById("editCourseKey").value;
+  const c = state.courses.find(x => x.key === key) || {};
+  document.getElementById("editCourseImgUrl").value = c.image || "";
+  document.getElementById("editCoursePdfUrl").value = c.pdfUrl || "";
+}
+
+async function saveCourseAsset() {
+  const key = document.getElementById("editCourseKey").value;
+  const f = document.getElementById("editCourseImgFile").files[0];
+  const imgUrl = document.getElementById("editCourseImgUrl").value.trim();
+  const pdfUrl = document.getElementById("editCoursePdfUrl").value.trim();
+  const finalImg = f ? await uploadFile(f, "courses_" + key) : imgUrl;
+
+  state.courses = state.courses.map(c => c.key === key ? { ...c, image: finalImg, pdfUrl } : c);
+  if (key === "eyemaxxing" && finalImg) state.heroImage = finalImg;
+  await saveSettingsPayload();
+}
+
 async function approveReq(id, days = 30) {
   const req = state.requests.find(r => r.id === id);
   if (!req) return;
@@ -559,179 +517,88 @@ async function rejectReq(id) {
   await sbPatch("course_requests", `id=eq.${encodeURIComponent(id)}`, { status: "rejected" });
   await syncFromSupabase();
 }
-function openReceiptModal(url) {
-  document.getElementById("receiptModalImg").src = url;
-  document.getElementById("receiptModal").classList.add("open");
-}
-function openCourseDetail(course) {
-  modalCourse = course; modalLessonIdx = 0; setModalTab("info"); renderModal();
-  document.getElementById("courseModal").classList.add("open");
-}
-function closeCourseModal() { document.getElementById("courseModal").classList.remove("open"); }
-function setModalTab(t) {
-  document.getElementById("mTabInfo").classList.toggle("active", t === "info");
-  document.getElementById("mTabMat").classList.toggle("active", t === "mat");
-  document.getElementById("mPaneInfo").classList.toggle("hidden", t !== "info");
-  document.getElementById("mPaneMat").classList.toggle("hidden", t !== "mat");
-}
-function nextLesson() {
-  const list = state.lessons.filter(l => l.course === modalCourse);
-  if (!list.length) return;
-  modalLessonIdx = (modalLessonIdx + 1) % list.length;
-  renderModal();
-}
-function toggleActiveLessonDone() {
-  const list = state.lessons.filter(l => l.course === modalCourse);
-  const cur = list[modalLessonIdx];
-  if (!cur) return;
-  if (completedLessons.includes(cur.id)) completedLessons = completedLessons.filter(x => x !== cur.id);
-  else completedLessons.push(cur.id);
-  localStorage.setItem("scelix_done_" + currentUsername, JSON.stringify(completedLessons));
-  render(); renderModal();
-}
-function renderModal() {
-  const active = hasAccess(currentUsername);
-  const list = state.lessons.filter(l => l.course === modalCourse);
-  const cur = list[modalLessonIdx] || { id: "none", title: "Darsliklar", desc: "Tez orada qo‘shiladi.", pdfUrl: "" };
-  document.getElementById("modalCourseTitle").textContent = modalCourse === "skincare" ? "Skincare" : "Eyemaxxing";
-  document.getElementById("modalArtHost").innerHTML = courseSvg(modalCourse, 195);
-  const pill = document.getElementById("modalAccessPill");
-  pill.className = "pill " + (active ? "ok" : "no");
-  pill.textContent = active ? "Ochiq" : "Yopiq";
-  document.getElementById("activeLessonTitle").textContent = cur.title;
-  document.getElementById("activeLessonDesc").textContent = active ? cur.desc : "Darsni ochish uchun to‘lov tasdiqlanishi kerak.";
-  document.getElementById("modalDoneBtn").textContent = completedLessons.includes(cur.id) ? "✓ O‘qildi" : "Belgilash";
-  document.getElementById("modalLessonsList").innerHTML = list.map((l, i) => `
-    <div class="card" style="cursor:pointer" onclick="modalLessonIdx=${i};setModalTab('info');renderModal()">
-      <div class="row"><b>${l.title}</b><span class="pill ${completedLessons.includes(l.id) ? 'ok' : 'wait'}">${completedLessons.includes(l.id) ? 'O‘qildi' : 'Dars'}</span></div>
-      <div class="sub" style="margin-top:5px">${l.desc || ""}</div>
-      ${active && l.pdfUrl ? `<a href="${l.pdfUrl}" target="_blank" style="display:inline-block;margin-top:8px;color:#60A5FA;font-size:13px">PDF / Material →</a>` : ""}
-    </div>
-  `).join("");
-}
-function saveProfileName() {
-  const v = document.getElementById("profileNameInput").value.trim();
+function saveProfile() {
+  const v = document.getElementById("profileInput").value.trim();
   if (!v) return;
   localStorage.setItem("scelix_name_" + currentUsername, v);
   location.reload();
 }
-function resetLocalProgress() {
-  completedLessons = [];
-  localStorage.removeItem("scelix_done_" + currentUsername);
-  render();
-}
-async function saveCard() {
-  const v = document.getElementById("cardInput").value.trim();
-  if (!v) return;
-  await sbUpsert("course_settings", { id: "main", card_number: v, hero_image: state.heroImage || "", lessons: state.lessons });
-  await syncFromSupabase();
-}
-async function saveHero() {
-  const f = document.getElementById("heroFileInput").files[0];
-  if (!f) return alert("Rasm tanlang.");
-  const url = await uploadReceipt(f, "hero");
-  state.heroImage = url;
-  await sbUpsert("course_settings", { id: "main", card_number: state.cardNumber, hero_image: url, lessons: state.lessons });
-  await syncFromSupabase();
-}
-async function addLesson() {
-  const title = document.getElementById("lessonTitle").value.trim();
-  if (!title) return alert("Dars nomini kiriting.");
-  const course = document.getElementById("lessonCourse").value;
-  const desc = document.getElementById("lessonDesc").value.trim();
-  const pdfUrl = document.getElementById("lessonPdf").value.trim();
-  const lessons = [...state.lessons, { id: "l_" + Date.now(), course, title, desc, pdfUrl }];
-  await sbUpsert("course_settings", { id: "main", card_number: state.cardNumber, hero_image: state.heroImage || "", lessons });
-  document.getElementById("lessonTitle").value = "";
-  document.getElementById("lessonDesc").value = "";
-  document.getElementById("lessonPdf").value = "";
-  await syncFromSupabase();
-}
-function renderCourses() {
-  const meta = [
-    { key: "eyemaxxing", badge: "01 • EYE AREA", title: "Eyemaxxing", sub: "Hunter eyes va ko‘z shakli uchun qo‘llanma.", days: "30 kun" },
-    { key: "skincare", badge: "02 • SKINCARE", title: "Skin Care", sub: "Terining sog‘lom va tiniq ko‘rinishi uchun rutina.", days: "30 kun" }
-  ].filter(c => courseFilter === "all" || c.key === courseFilter);
-  document.getElementById("coursesCatalog").innerHTML = meta.map(c => {
-    const cnt = state.lessons.filter(l => l.course === c.key).length;
-    return `<div class="course-card">
-      <div class="course-thumb">${courseSvg(c.key, 142)}<div class="course-thumb-ov"><span class="chip">${c.badge}</span><div style="font-size:20px;font-weight:800;margin-top:6px">${c.title}</div><div class="sub" style="color:#CBD5E1">${c.sub}</div></div></div>
-      <div class="course-foot"><div class="meta-inline"><span>🕒 ${c.days}</span><span>📖 ${cnt} dars</span></div><button class="btn btn-pri" onclick="openCourseDetail('${c.key}')">Kursga kirish</button></div>
+
+function render() {
+  const hero = document.getElementById("heroBannerImg");
+  const eyeImg = state.heroImage || state.courses.find(c => c.key === "eyemaxxing")?.image || "";
+  if (eyeImg) { hero.src = eyeImg; hero.style.display = "block"; } else hero.style.display = "none";
+
+  document.getElementById("homeCoursesGrid").innerHTML = state.courses.map(c => `
+    <div class="c-tile" onclick="onCourseClick('${c.key}')">
+      ${c.image ? `<img src="${c.image}" alt="${c.title}" onerror="this.remove()" />` : ""}
+      <div class="c-tile-ov">
+        <div class="c-badge">${courseIconSvg(c.key)}</div>
+        <div>
+          <div class="c-title">${c.title}</div>
+          <div class="c-sub">${c.sub}</div>
+          <div class="c-foot">
+            <span>${c.lessons} lessons • ${c.days} days</span>
+            <span class="c-go">→</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join("");
+
+  document.getElementById("coursesList").innerHTML = state.courses.map(c => {
+    const ok = hasCourseAccess(c.key);
+    return `<div class="course-row-card">
+      ${c.image ? `<img class="course-row-img" src="${c.image}" alt="${c.title}" onerror="this.remove()" />` : `<div class="course-row-img" style="display:grid;place-items:center">${courseIconSvg(c.key)}</div>`}
+      <div style="flex:1;min-width:0">
+        <div class="row"><b>${c.title}</b><span class="pill ${ok ? 'ok' : 'wait'}">${ok ? 'PDF Ochiq' : '29 000 UZS'}</span></div>
+        <div class="sub" style="font-size:12px">${c.sub}</div>
+        <button class="btn btn-pri" style="margin-top:8px;padding:8px 12px" onclick="onCourseClick('${c.key}')">${ok ? 'PDF ochish →' : 'Sotib olish / Kirish'}</button>
+      </div>
     </div>`;
   }).join("");
-}
-function render() {
-  try {
-    const active = hasAccess(currentUsername);
-    const mine = state.requests.filter(r => r.username === currentUsername);
-    const last = mine[0];
-    const approved = mine.find(r => r.status === "approved");
-    const totalLessons = state.lessons.length || 1;
-    const doneCount = completedLessons.filter(id => state.lessons.some(l => l.id === id)).length;
-    const pct = active ? Math.round((doneCount / totalLessons) * 100) : 0;
 
-    document.getElementById("cardNum").textContent = state.cardNumber;
-    document.getElementById("homeActiveCount").textContent = active ? "2" : "0";
-    document.getElementById("homeExpiryText").textContent = currentUsername === ADMIN_USERNAME
-      ? "Kurs muddati: Cheksiz"
-      : approved?.expiresAt ? "Kurs muddati: " + new Date(approved.expiresAt).toLocaleDateString("uz-UZ") : "Kurs muddati: —";
-    document.getElementById("homeLessonsText").textContent = `${active ? doneCount : 0} / ${state.lessons.length} dars`;
-    document.getElementById("homeRingPct").textContent = pct + "%";
-    document.getElementById("homeProgBar").style.width = pct + "%";
-    document.getElementById("homeRing").style.strokeDashoffset = (150.8 * (1 - pct / 100)).toFixed(1);
+  document.getElementById("cardNum").textContent = state.cardNumber;
+  const sampleWrap = document.getElementById("sampleReceiptWrap");
+  if (state.sampleReceipt) {
+    sampleWrap.classList.remove("hidden");
+    document.getElementById("sampleReceiptImg").src = state.sampleReceipt;
+  } else sampleWrap.classList.add("hidden");
 
-    const pill = document.getElementById("homeStatusPill");
-    pill.className = "pill " + (active ? "ok" : last?.status === "pending" ? "wait" : "no");
-    pill.textContent = active ? "Faol" : last?.status === "pending" ? "Pending" : "Yopiq";
+  const mine = state.requests.filter(r => r.username === currentUsername);
+  document.getElementById("historyList").innerHTML = mine.length ? mine.map(r => `
+    <div class="card">
+      <div class="row"><b>${r.courseTitle}</b><span class="pill ${r.status === 'approved' ? 'ok' : r.status === 'rejected' ? 'no' : 'wait'}">${r.status}</span></div>
+      <div class="sub" style="margin-top:4px">${r.createdAt ? new Date(r.createdAt).toLocaleString("uz-UZ") : ""} • 29 000 UZS</div>
+      ${r.receiptUrl ? `<img class="sample-img" src="${r.receiptUrl}" alt="Chek" />` : ""}
+    </div>
+  `).join("") : `<div class="card sub">To‘lovlar tarixi bo‘sh.</div>`;
 
-    document.getElementById("step1").classList.toggle("done", Boolean(last));
-    document.getElementById("step2").classList.toggle("done", last?.status === "pending" || active);
-    document.getElementById("step3").classList.toggle("done", active);
-    document.getElementById("homePayCard").classList.toggle("hidden", active);
+  document.getElementById("profileName").textContent = currentName;
+  document.getElementById("profileHandle").textContent = "@" + currentUsername;
+  if (document.activeElement?.id !== "profileInput") document.getElementById("profileInput").value = currentName;
 
-    renderCourses();
+  const adm = document.getElementById("adminCard");
+  if (isAdmin) {
+    adm.classList.remove("hidden");
+    if (document.activeElement?.id !== "cardInput") document.getElementById("cardInput").value = state.cardNumber;
+    if (document.activeElement?.id !== "sampleUrlInput") document.getElementById("sampleUrlInput").value = state.sampleReceipt;
+    if (document.activeElement?.id !== "editCourseImgUrl") fillCourseEditor();
 
-    document.getElementById("historyCards").innerHTML = mine.length ? mine.map(r => {
-      const cls = r.status === "approved" ? "ok" : r.status === "rejected" ? "no" : "wait";
-      const lbl = r.status === "approved" ? "Tasdiqlangan" : r.status === "rejected" ? "Rad etilgan" : "Tekshirilmoqda";
-      return `<div class="card">
-        <div class="row"><div><b>To‘lov ${lbl}</b><div class="sub">${r.createdAt ? new Date(r.createdAt).toLocaleString("uz-UZ") : ""} • 29 000 UZS</div></div><span class="pill ${cls}">${lbl}</span></div>
-        <div class="kv"><span class="k">Kurs:</span><span class="v">Eyemaxxing & Skincare</span><span class="k">Summa:</span><span class="v">29 000 UZS</span></div>
-        ${r.receiptUrl ? `<button class="btn btn-ghost btn-wide" style="margin-top:12px" onclick="openReceiptModal('${r.receiptUrl}')">⬇ Chekni ko‘rish</button>` : ""}
-      </div>`;
-    }).join("") : `<div class="card sub">Hozircha to‘lovlar tarixi bo‘sh.</div>`;
-
-    document.getElementById("avatarLetter").textContent = (currentName || "S")[0].toUpperCase();
-    document.getElementById("profileFullName").textContent = currentName;
-    document.getElementById("profileHandle").textContent = "@" + currentUsername;
-    document.getElementById("profileExpiry").textContent = currentUsername === ADMIN_USERNAME ? "Cheksiz" : approved?.expiresAt ? new Date(approved.expiresAt).toLocaleDateString("uz-UZ") : "—";
-    document.getElementById("profileSubPill").className = "pill " + (active ? "ok" : "no");
-    document.getElementById("profileSubPill").textContent = active ? "Faol" : "Yopiq";
-    document.getElementById("statCourses").textContent = active ? "2" : "0";
-    document.getElementById("statLessons").textContent = String(doneCount);
-    document.getElementById("statPct").textContent = pct + "%";
-    if (document.activeElement?.id !== "profileNameInput") document.getElementById("profileNameInput").value = currentName;
-
-    const adm = document.getElementById("adminSection");
-    if (isAdmin) {
-      adm.classList.remove("hidden");
-      if (document.activeElement?.id !== "cardInput") document.getElementById("cardInput").value = state.cardNumber;
-      const uniqueUsers = [...new Map(state.requests.map(r => [r.username, r])).values()];
-      document.getElementById("admUserCount").textContent = String(uniqueUsers.length);
-      document.getElementById("admReqCount").textContent = String(state.requests.length);
-      document.getElementById("admUsersList").innerHTML = uniqueUsers.length ? uniqueUsers.map(u => {
-        const ok = hasAccess(u.username);
-        return `<div class="user-row"><div style="display:flex;align-items:center;gap:10px"><div class="user-av">${(u.name || u.username)[0].toUpperCase()}</div><div><div style="font-weight:700;font-size:14px">${u.name || u.username}</div><div class="sub">@${u.username}</div></div></div><span class="pill ${ok ? "ok" : "no"}">${ok ? "Faol" : "Yopiq"}</span></div>`;
-      }).join("") : `<div class="sub" style="margin-top:10px">Hali foydalanuvchi yo‘q.</div>`;
-      document.getElementById("admRequestsList").innerHTML = state.requests.length ? state.requests.map(r => `
-        <div class="card">
-          <div class="row"><b>@${r.username}</b><span class="pill ${r.status === "approved" ? "ok" : r.status === "rejected" ? "no" : "wait"}">${r.status}</span></div>
-          ${r.receiptUrl ? `<button class="btn btn-ghost" style="margin-top:8px" onclick="openReceiptModal('${r.receiptUrl}')">Chekni ko‘rish</button>` : ""}
-          <div class="row" style="margin-top:10px"><button class="btn btn-ok" onclick="approveReq('${r.id}',30)">✓ +30 kun</button><button class="btn btn-no" onclick="rejectReq('${r.id}')">✕ Rad etish</button></div>
+    document.getElementById("adminRequests").innerHTML = state.requests.length ? state.requests.map(r => `
+      <div class="card">
+        <div class="row">
+          <div><b>@${r.username}</b> • <span style="color:#60A5FA;font-weight:700">${r.courseTitle}</span></div>
+          <span class="pill ${r.status === 'approved' ? 'ok' : r.status === 'rejected' ? 'no' : 'wait'}">${r.status}</span>
         </div>
-      `).join("") : `<div class="sub" style="margin-top:8px">So‘rovlar yo‘q.</div>`;
-    } else adm.classList.add("hidden");
-  } catch (e) { console.error("Render error:", e); }
+        ${r.receiptUrl ? `<img class="sample-img" src="${r.receiptUrl}" alt="Chek" />` : ""}
+        <div class="row" style="margin-top:10px">
+          <button class="btn btn-ok" onclick="approveReq('${r.id}',30)">✓ +30 kun</button>
+          <button class="btn btn-no" onclick="rejectReq('${r.id}')">✕ Rad etish</button>
+        </div>
+      </div>
+    `).join("") : `<div class="sub" style="margin-top:8px">So‘rovlar yo‘q.</div>`;
+  } else adm.classList.add("hidden");
 }
 
 render();
