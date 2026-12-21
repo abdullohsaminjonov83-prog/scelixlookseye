@@ -5,47 +5,62 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Eyemaxxing — Scelixlooks</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root{--bg:#090b10;--card:#111520;--card2:#161c2b;--line:#242c40;--txt:#eef2ff;--mut:#9aa4bd;--acc:#22c55e;--gold:#eab308;--err:#ef4444}
-    *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--txt)}
-    .wrap{max-width:540px;margin:0 auto;padding:14px 14px 48px}
-    .hero{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
-    .hero img{width:100%;height:205px;object-fit:cover;display:block}
-    .hero-ov{padding:14px;background:linear-gradient(180deg,rgba(9,11,16,.15),rgba(9,11,16,.95))}
-    .tag{font-size:11px;letter-spacing:.12em;color:var(--mut);text-transform:uppercase}
-    h1{margin:4px 0 6px;font-size:22px} .sub{margin:0;color:var(--mut);font-size:13px}
-    .card{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
-    .row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-    .pill{padding:5px 10px;border-radius:999px;font-size:12px;font-weight:600}
-    .pill.ok{background:rgba(34,197,94,.16);color:#86efac;border:1px solid rgba(34,197,94,.35)}
-    .pill.no{background:rgba(239,68,68,.16);color:#fca5a5;border:1px solid rgba(239,68,68,.35)}
-    .pill.wait{background:rgba(234,179,8,.16);color:#fde047;border:1px solid rgba(234,179,8,.35)}
-    button{cursor:pointer;border:0;border-radius:12px;padding:10px 14px;font-weight:600;font-size:14px}
-    .btn-gold{background:var(--gold);color:#111;width:100%}
-    .btn-ok{background:var(--acc);color:#06210f;display:inline-flex;align-items:center;gap:6px}
+    :root{
+      --bg:#090D18;--card:#141D2E;--card2:#1C2940;--line:#29364B;
+      --txt:#F4F7FF;--mut:#8795AB;--acc:#8EBEFF;
+      --ok:#22c55e;--warn:#f59e0b;--err:#ef4444;
+      --r:20px;--pad:16px
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:"Inter",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--txt);-webkit-font-smoothing:antialiased}
+    h1,h2,h3,h4{font-family:"Manrope","Inter",sans-serif;margin:0;letter-spacing:-0.015em}
+    .wrap{max-width:560px;margin:0 auto;padding:14px 14px 88px}
+    .hero{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--card)}
+    .hero img{width:100%;height:196px;object-fit:cover;display:block}
+    .hero-ov{padding:16px;background:linear-gradient(180deg,rgba(9,13,24,.12),rgba(9,13,24,.96))}
+    .tag{font-size:11px;letter-spacing:.12em;color:var(--acc);text-transform:uppercase;font-weight:600}
+    h1{margin-top:4px;font-size:23px}
+    .sub{color:var(--mut);font-size:13px;line-height:1.45}
+    .card{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--pad);transition:border-color .18s ease}
+    .card:hover{border-color:rgba(142,190,255,.35)}
+    .row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+    .stat{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px}
+    .stat .val{font-family:"Manrope",sans-serif;font-size:18px;font-weight:700;margin-top:4px}
+    .pill{padding:5px 10px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid transparent}
+    .pill.ok{background:rgba(34,197,94,.14);color:#86efac;border-color:rgba(34,197,94,.32)}
+    .pill.wait{background:rgba(142,190,255,.14);color:var(--acc);border-color:rgba(142,190,255,.32)}
+    .pill.no{background:rgba(239,68,68,.14);color:#fca5a5;border-color:rgba(239,68,68,.32)}
+    button{cursor:pointer;border:0;border-radius:14px;padding:11px 14px;font-weight:600;font-size:14px;font-family:inherit;transition:transform .12s ease,opacity .15s ease}
+    button:active{transform:scale(.99)}
+    .btn-acc{background:var(--acc);color:#090D18;width:100%}
+    .btn-ok{background:var(--ok);color:#052010;display:inline-flex;align-items:center;gap:6px}
     .btn-no{background:var(--err);color:#fff;display:inline-flex;align-items:center;gap:6px}
     .btn-ghost{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
-    input,textarea{width:100%;background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px;margin-top:6px}
-    .sample{border:1px dashed #475569;border-radius:14px;padding:12px;background:#0d121d;margin-top:10px}
-    .sample-head{display:flex;justify-content:space-between;font-size:12px;color:#93c5fd;border-bottom:1px solid #1e293b;padding-bottom:6px;margin-bottom:8px}
-    .sample-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px}
-    .sample-grid b{color:#e2e8f0}
-    .lesson{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
-    .lesson-imgs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-    .lesson-imgs img{width:100%;height:110px;object-fit:cover;border-radius:10px}
-    .req{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
-    .req img{width:100%;max-height:220px;object-fit:contain;border-radius:10px;background:#07090e;margin-top:8px}
-    .msg{margin-top:10px;padding:12px;border-radius:12px;font-size:14px;line-height:1.45}
-    .msg.ok{background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.4);color:#bbf7d0}
-    .msg.no{background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.4);color:#fecaca}
-    .msg.wait{background:rgba(234,179,8,.14);border:1px solid rgba(234,179,8,.4);color:#fef08a}
-    .modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;flex-direction:column;z-index:50}
+    input,textarea{width:100%;background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:14px;font-family:inherit;margin-top:8px}
+    input:focus,textarea:focus{outline:none;border-color:var(--acc)}
+    .steps{display:grid;gap:8px;margin-top:12px}
+    .step{display:flex;gap:12px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px}
+    .step.done{border-color:rgba(142,190,255,.55)}
+    .step-num{width:26px;height:26px;border-radius:999px;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--card);border:1px solid var(--line);flex-shrink:0}
+    .step.done .step-num{background:var(--acc);color:#090D18;border-color:var(--acc)}
+    .prog-wrap{height:8px;border-radius:999px;background:var(--card2);overflow:hidden;border:1px solid var(--line);margin-top:8px}
+    .prog-bar{height:100%;background:var(--acc);transition:width .25s ease}
+    .lesson,.req{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:10px}
+    .req img{width:100%;max-height:210px;object-fit:contain;border-radius:12px;background:#090D18;margin-top:8px}
+    .nav{position:fixed;left:0;right:0;bottom:0;background:rgba(9,13,24,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line);z-index:30}
+    .nav-in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 8px;gap:4px}
+    .nav-btn{background:transparent;color:var(--mut);padding:8px 4px;border-radius:12px;font-size:11px;font-weight:600}
+    .nav-btn.active{background:var(--card2);color:var(--acc);border:1px solid var(--line)}
+    .modal{position:fixed;inset:0;background:rgba(9,13,24,.92);display:none;flex-direction:column;z-index:50}
     .modal.open{display:flex}
-    .modal-top{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#0d111a;border-bottom:1px solid var(--line)}
+    .modal-top{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:var(--card);border-bottom:1px solid var(--line)}
     .modal iframe{flex:1;width:100%;border:0;background:#fff}
-    .reader-body{flex:1;overflow:auto;padding:16px;background:var(--bg)}
-    .reader-imgs{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
-    .reader-imgs img{width:100%;border-radius:12px;display:block}
+    .reader-body{flex:1;overflow:auto;padding:16px}
     .hidden{display:none!important}
   </style>
 </head>
@@ -56,82 +71,156 @@
     <div class="hero-ov">
       <div class="tag">Scelixlooks • Hunter Eyes Protocol</div>
       <h1>Eyemaxxing</h1>
-      <p class="sub">30 kunlik qo‘llanma — PDF darsliklar, sxemalar va mashqlar</p>
+      <p class="sub">30 kunlik qo‘llanma — PDF darsliklar, sxemalar va progress nazorati</p>
     </div>
   </div>
 
-  <div class="card">
+  <!-- 1. DASHBOARD -->
+  <section id="tab-dashboard" class="card">
     <div class="row">
       <div>
-        <div id="userLabel" style="font-weight:700">Foydalanuvchi</div>
+        <div id="userLabel" style="font-weight:700;font-size:16px">Foydalanuvchi</div>
         <div id="subInfo" class="sub">Tekshirilmoqda...</div>
       </div>
       <span id="statusPill" class="pill no">Yopiq</span>
     </div>
-    <div id="statusBanner"></div>
-  </div>
 
-  <div id="payCard" class="card">
-    <h3 style="margin:0 0 6px">Kurs narxi: 29 000 UZS (30 kun)</h3>
-    <div class="sub">To‘lov ilova ichida amalga oshiriladi. Karta raqam: <b id="cardNum">8600 0000 0000 0000</b></div>
-
-    <div class="sample">
-      <div class="sample-head"><span>CHEK NAMUNASI (TO‘LOV)</span><span>TO‘LANDI ✓</span></div>
-      <div class="sample-grid">
-        <div><span>Karta:</span> <b>8600 •••• 0000</b></div>
-        <div><span>Summa:</span> <b>29 000 UZS</b></div>
-        <div><span>Sana:</span> <b>20.12.2026 13:45</b></div>
-        <div><span>Holat:</span> <b>Muvaffaqiyatli</b></div>
+    <div class="grid2">
+      <div class="stat">
+        <div class="sub">Faol kurslar</div>
+        <div id="activeCoursesCount" class="val">0</div>
+      </div>
+      <div class="stat">
+        <div class="sub">Kirish muddati</div>
+        <div id="expiryVal" class="val">—</div>
       </div>
     </div>
 
-    <button class="btn-gold" style="margin-top:12px" onclick="openCheckout()">Sotib olish (29 000 UZS)</button>
+    <div class="prog-wrap"><div id="progressBar" class="prog-bar" style="width:0%"></div></div>
+    <div id="progressText" class="sub" style="margin-top:6px">Progress: 0%</div>
 
-    <div id="checkoutBox" class="hidden" style="margin-top:12px">
-      <label class="sub">Chek rasmini yuklang (Chek yuborish)</label>
-      <input id="receiptFile" type="file" accept="image/*" />
-      <button id="submitBtn" class="btn-ok" style="width:100%;justify-content:center;margin-top:10px" onclick="submitReceipt()">Chek yuborish</button>
+    <div id="payBox" style="margin-top:14px">
+      <div class="row">
+        <div>
+          <h3 style="font-size:16px">Kurs narxi: 29 000 UZS (30 kun)</h3>
+          <div class="sub">Karta: <b id="cardNum">8600 0000 0000 0000</b></div>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div id="step1" class="step">
+          <div class="step-num">1</div>
+          <div><b>To‘lov kutilmoqda</b> <span class="pill wait" style="margin-left:6px">Pending</span><div class="sub">Foydalanuvchi chek yuboradi.</div></div>
+        </div>
+        <div id="step2" class="step">
+          <div class="step-num">2</div>
+          <div><b>Administrator tekshirmoqda</b> <span class="pill wait" style="margin-left:6px">Under review</span><div class="sub">Admin to‘lovni tekshiradi.</div></div>
+        </div>
+        <div id="step3" class="step">
+          <div class="step-num">3</div>
+          <div><b>To‘lov tasdiqlandi</b> <span class="pill ok" style="margin-left:6px">Approved</span><div class="sub">Kurs avtomatik ochiladi.</div></div>
+        </div>
+      </div>
+
+      <button class="btn-acc" style="margin-top:12px" onclick="openCheckout()">Sotib olish (29 000 UZS)</button>
+      <div id="checkoutBox" class="hidden" style="margin-top:10px">
+        <label class="sub">Chek rasmini yuklang</label>
+        <input id="receiptFile" type="file" accept="image/*" />
+        <button id="submitBtn" class="btn-ok" style="width:100%;justify-content:center;margin-top:10px" onclick="submitReceipt()">Chek yuborish</button>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <div id="lessonsCard" class="card hidden">
-    <h3 style="margin:0 0 6px">Darsliklar (1 oyga ochiq)</h3>
-    <div id="lessonsList"></div>
-  </div>
-
-  <div id="adminCard" class="card hidden">
+  <!-- 2. MY COURSES -->
+  <section id="tab-courses" class="card hidden">
     <div class="row">
-      <h3 style="margin:0">Admin panel (@abthe01)</h3>
+      <h3>My Courses</h3>
+      <span id="courseAccessBadge" class="pill no">Yopiq</span>
+    </div>
+    <p class="sub" style="margin-top:6px">Sotib olingan kurs darslari va o‘qilganini belgilash.</p>
+    <div id="lessonsList"></div>
+  </section>
+
+  <!-- 3. PURCHASE HISTORY -->
+  <section id="tab-history" class="card hidden">
+    <h3>Purchase History</h3>
+    <p class="sub" style="margin-top:6px">Xaridlar tarixi, summa, cheklar va holat.</p>
+    <div id="historyList"></div>
+  </section>
+
+  <!-- 4. PROFILE -->
+  <section id="tab-profile" class="card hidden">
+    <h3>Profile</h3>
+    <div class="stat" style="margin-top:12px">
+      <div class="sub">Ism va username</div>
+      <div id="profileName" class="val">—</div>
+    </div>
+    <label class="sub" style="display:block;margin-top:12px">Ko‘rinadigan ism (lokal)</label>
+    <input id="profileDisplayInput" placeholder="Ismingizni kiriting" />
+    <div class="row" style="margin-top:10px">
+      <button class="btn-ghost" onclick="saveProfileName()">Saqlash</button>
+      <button class="btn-ghost" onclick="resetLocalProgress()">Progressni tozalash</button>
+    </div>
+  </section>
+
+  <!-- 5. SUPPORT -->
+  <section id="tab-support" class="card hidden">
+    <h3>Support</h3>
+    <p class="sub" style="margin-top:6px">To‘lov yoki kirish bo‘yicha yordam.</p>
+    <div class="card2" style="padding:12px;border-radius:16px;border:1px solid var(--line);margin-top:10px">
+      <div><b>Telegram administrator:</b> @abthe01</div>
+      <div class="sub" style="margin-top:6px">Eslatma: chekdagi muvaffaqiyatli tranzaksiya yozuvi o‘z-o‘zidan kursni ochmaydi; admin tasdiqlashi kerak.</div>
+      <a href="https://t.me/abthe01" target="_blank" style="display:inline-block;margin-top:10px;color:var(--acc);font-weight:600;text-decoration:none">Admin bilan bog‘lanish →</a>
+    </div>
+  </section>
+
+  <!-- 6. ADMIN PANEL -->
+  <section id="adminCard" class="card hidden">
+    <div class="row">
+      <h3>Admin Panel (@abthe01)</h3>
       <button class="btn-ghost" onclick="toggleAdminBody()">Ochish / Yopish</button>
     </div>
     <div id="adminBody" class="hidden" style="margin-top:12px">
-      <h4>1. Hero (Eyemaxxing) rasmini o‘zgartirish</h4>
-      <input id="heroUrlInput" placeholder="Rasm URL (yoki pastdan fayl tanlang)" />
+      <h4>Kurs holati va karta</h4>
+      <input id="cardInput" placeholder="8600 ..." />
+      <div class="row" style="margin-top:8px">
+        <button class="btn-ghost" onclick="saveCard()">Kartani saqlash</button>
+        <button class="btn-ghost" onclick="toggleCourseOpen()">Kursni ochish / yopish</button>
+      </div>
+      <div id="courseOpenLabel" class="sub" style="margin-top:6px"></div>
+
+      <h4 style="margin-top:16px">Hero rasm</h4>
+      <input id="heroUrlInput" placeholder="Rasm URL" />
       <input id="heroFileInput" type="file" accept="image/*" />
       <button class="btn-ghost" style="margin-top:8px" onclick="saveHero()">Hero rasmni saqlash</button>
 
-      <h4 style="margin-top:16px">2. Karta raqami</h4>
-      <input id="cardInput" placeholder="8600 ..." />
-      <button class="btn-ghost" style="margin-top:8px" onclick="saveCard()">Kartani saqlash</button>
-
-      <h4 style="margin-top:16px">3. Darslik va PDF qo‘shish</h4>
-      <input id="lessonTitle" placeholder="Dars nomi (masalan: 1-hafta — Anatomiya)" />
-      <textarea id="lessonDesc" rows="3" placeholder="Dars matni / qisqacha tavsif"></textarea>
+      <h4 style="margin-top:16px">Darslik / PDF qo‘shish</h4>
+      <input id="lessonTitle" placeholder="Dars nomi" />
+      <textarea id="lessonDesc" rows="2" placeholder="Tavsif"></textarea>
       <input id="lessonPdf" placeholder="PDF havola (https://...pdf)" />
-      <input id="lessonImgs" placeholder="Qo‘shimcha rasmlar URL (vergul bilan)" />
-      <button class="btn-ok" style="margin-top:8px" onclick="addLesson()">Darslikni qo‘shish</button>
+      <button class="btn-ok" style="margin-top:8px" onclick="addLesson()">Darslik qo‘shish</button>
 
-      <h4 style="margin-top:18px">4. Kelgan so‘rovlar va cheklar</h4>
+      <h4 style="margin-top:18px">So‘rovlar va 30 kunlik muddat</h4>
       <div id="requestsList"></div>
     </div>
-  </div>
+  </section>
 </div>
+
+<nav class="nav">
+  <div class="nav-in">
+    <button class="nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">Home</button>
+    <button class="nav-btn" data-tab="courses" onclick="switchTab('courses')">Courses</button>
+    <button class="nav-btn" data-tab="history" onclick="switchTab('history')">History</button>
+    <button class="nav-btn" data-tab="profile" onclick="switchTab('profile')">Profile</button>
+    <button class="nav-btn" data-tab="support" onclick="switchTab('support')">Support</button>
+  </div>
+</nav>
 
 <div id="pdfModal" class="modal">
   <div class="modal-top">
-    <span id="pdfTitle" style="font-weight:700">PDF Qo‘llanma</span>
+    <span id="pdfTitle" style="font-weight:700">Darslik</span>
     <div class="row">
-      <a id="pdfExternal" target="_blank" style="color:#93c5fd;font-size:13px;margin-right:8px">Yangi oynada</a>
+      <a id="pdfExternal" target="_blank" style="color:var(--acc);font-size:13px;margin-right:8px">Yangi oyna</a>
       <button class="btn-ghost" onclick="closePdf()">Yopish</button>
     </div>
   </div>
@@ -150,67 +239,57 @@ tg?.ready(); tg?.expand();
 const tgUser = tg?.initDataUnsafe?.user;
 const urlUser = new URLSearchParams(location.search).get("u");
 const currentUsername = (tgUser?.username || urlUser || "mehmon").toLowerCase().replace(/^@/, "");
-const currentName = tgUser?.first_name || currentUsername;
+const currentName = localStorage.getItem("scelix_name_" + currentUsername) || tgUser?.first_name || currentUsername;
 const isAdmin = currentUsername === ADMIN_USERNAME;
 
+let completedLessons = JSON.parse(localStorage.getItem("scelix_done_" + currentUsername) || "[]");
 let state = {
   cardNumber: "8600 0000 0000 0000",
   heroImage: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=900&q=80",
+  courseOpen: true,
   lessons: [],
   requests: []
 };
 
-function sbHeaders(extra = {}) {
-  return {
-    apikey: SUPABASE_ANON_KEY,
-    Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-    ...extra
-  };
+function switchTab(tab) {
+  ["dashboard","courses","history","profile","support"].forEach(t => {
+    document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+  });
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
 }
 
+function sbHeaders(extra = {}) {
+  return { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, ...extra };
+}
 async function sbSelect(table, query = "") {
-  const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}${query}`, {
-    headers: sbHeaders()
-  });
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}${query}`, { headers: sbHeaders() });
   if (!res.ok) throw new Error(await res.text());
   return res.json();
 }
-
 async function sbUpsert(table, body) {
   const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}`, {
     method: "POST",
-    headers: sbHeaders({
-      "Content-Type": "application/json",
-      Prefer: "resolution=merge-duplicates,return=representation"
-    }),
+    headers: sbHeaders({ "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=representation" }),
     body: JSON.stringify(body)
   });
   if (!res.ok) throw new Error(await res.text());
   return res.json();
 }
-
 async function sbPatch(table, filter, body) {
   const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}?${filter}`, {
     method: "PATCH",
-    headers: sbHeaders({
-      "Content-Type": "application/json",
-      Prefer: "return=representation"
-    }),
+    headers: sbHeaders({ "Content-Type": "application/json", Prefer: "return=representation" }),
     body: JSON.stringify(body)
   });
   if (!res.ok) throw new Error(await res.text());
   return res.json();
 }
-
 async function uploadToBucket(bucket, file, folder) {
   const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
   const path = `${folder}/${currentUsername}_${Date.now()}.${ext}`;
   const res = await fetch(`${SUPABASE_URL}/storage/v1/object/${bucket}/${path}`, {
     method: "POST",
-    headers: sbHeaders({
-      "Content-Type": file.type || "image/jpeg",
-      "x-upsert": "true"
-    }),
+    headers: sbHeaders({ "Content-Type": file.type || "image/jpeg", "x-upsert": "true" }),
     body: file
   });
   if (!res.ok) throw new Error(await res.text());
@@ -218,98 +297,78 @@ async function uploadToBucket(bucket, file, folder) {
 }
 
 async function syncFromSupabase() {
-  if (SUPABASE_URL.includes("YOUR_PROJECT_REF")) {
-    render();
-    return;
-  }
   try {
     const [settingsRows, reqRows] = await Promise.all([
       sbSelect("course_settings", "?id=eq.main&select=*"),
       sbSelect("course_requests", "?select=*&order=created_at.desc")
     ]);
     if (settingsRows?.[0]) {
-      state.cardNumber = settingsRows[0].card_number || state.cardNumber;
-      state.heroImage = settingsRows[0].hero_image || state.heroImage;
-      state.lessons = Array.isArray(settingsRows[0].lessons) ? settingsRows[0].lessons : [];
+      const s = settingsRows[0];
+      state.cardNumber = s.card_number || state.cardNumber;
+      state.heroImage = s.hero_image || state.heroImage;
+      state.lessons = Array.isArray(s.lessons) ? s.lessons : [];
+      if (typeof s.course_open === "boolean") state.courseOpen = s.course_open;
     }
     state.requests = (reqRows || []).map(r => ({
-      id: r.id,
-      username: r.username,
-      name: r.name,
-      receiptUrl: r.receipt_url,
-      status: r.status,
-      expiresAt: Number(r.expires_at || 0),
-      createdAt: Number(r.created_at || 0)
+      id: r.id, username: r.username, name: r.name,
+      receiptUrl: r.receipt_url, status: r.status,
+      expiresAt: Number(r.expires_at || 0), createdAt: Number(r.created_at || 0)
     }));
-  } catch (err) {
-    console.error("Supabase sync error:", err);
-  }
+  } catch (e) { console.error(e); }
   render();
 }
 
 function getLatestRequest(u) {
   const list = state.requests.filter(r => r.username === u);
-  if (!list.length) return null;
-  return [...list].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))[0];
+  return list.length ? [...list].sort((a,b) => (b.createdAt||0) - (a.createdAt||0))[0] : null;
 }
-
 function hasActiveAccess(u) {
   if (u === ADMIN_USERNAME) return true;
-  const approved = state.requests.find(
-    r => r.username === u && r.status === "approved" && Number(r.expiresAt || 0) > Date.now()
-  );
-  return Boolean(approved);
+  if (!state.courseOpen) return false;
+  return state.requests.some(r => r.username === u && r.status === "approved" && Number(r.expiresAt||0) > Date.now());
 }
 
 function openCheckout() { document.getElementById("checkoutBox").classList.remove("hidden"); }
 
 async function submitReceipt() {
   const file = document.getElementById("receiptFile").files[0];
-  if (!file) return alert("Iltimos, chek rasmini tanlang.");
+  if (!file) return alert("Chek rasmini tanlang.");
   const btn = document.getElementById("submitBtn");
-  btn.disabled = true;
-  btn.textContent = "Yuklanmoqda...";
+  btn.disabled = true; btn.textContent = "Yuklanmoqda...";
   try {
     const receiptUrl = await uploadToBucket("receipts", file, "submissions");
-    const id = "req_" + Date.now();
     await sbUpsert("course_requests", {
-      id,
-      username: currentUsername,
-      name: currentName,
-      receipt_url: receiptUrl,
-      status: "pending",
-      expires_at: 0,
-      created_at: Date.now()
+      id: "req_" + Date.now(), username: currentUsername, name: currentName,
+      receipt_url: receiptUrl, status: "pending", expires_at: 0, created_at: Date.now()
     });
     document.getElementById("receiptFile").value = "";
     await syncFromSupabase();
-  } catch (e) {
-    alert("Xato: " + e.message);
-  } finally {
-    btn.disabled = false;
-    btn.textContent = "Chek yuborish";
-  }
+  } catch (e) { alert("Xato: " + e.message); }
+  finally { btn.disabled = false; btn.textContent = "Chek yuborish"; }
 }
 
-async function approveReq(id) {
+async function approveReq(id, days = 30) {
   if (!isAdmin) return;
   const req = state.requests.find(r => r.id === id);
   if (!req) return;
-  const thirtyDays = 30 * 24 * 60 * 60 * 1000;
   const prev = Math.max(Date.now(), Number(req.expiresAt || 0));
   await sbPatch("course_requests", `id=eq.${encodeURIComponent(id)}`, {
-    status: "approved",
-    expires_at: prev + thirtyDays
+    status: "approved", expires_at: prev + days * 86400000
   });
   await syncFromSupabase();
 }
-
 async function rejectReq(id) {
   if (!isAdmin) return;
-  await sbPatch("course_requests", `id=eq.${encodeURIComponent(id)}`, {
-    status: "rejected"
-  });
+  await sbPatch("course_requests", `id=eq.${encodeURIComponent(id)}`, { status: "rejected" });
   await syncFromSupabase();
+}
+
+function toggleLessonDone(id, ev) {
+  ev.stopPropagation();
+  if (completedLessons.includes(id)) completedLessons = completedLessons.filter(x => x !== id);
+  else completedLessons.push(id);
+  localStorage.setItem("scelix_done_" + currentUsername, JSON.stringify(completedLessons));
+  render();
 }
 
 function openLesson(id) {
@@ -319,35 +378,32 @@ function openLesson(id) {
   const reader = document.getElementById("lessonReader");
   const ext = document.getElementById("pdfExternal");
   document.getElementById("pdfTitle").textContent = l.title;
-
   if (l.pdfUrl) {
-    ext.classList.remove("hidden");
-    ext.href = l.pdfUrl;
-    frame.classList.remove("hidden");
-    reader.classList.add("hidden");
+    ext.classList.remove("hidden"); ext.href = l.pdfUrl;
+    frame.classList.remove("hidden"); reader.classList.add("hidden");
     frame.src = l.pdfUrl;
   } else {
-    ext.classList.add("hidden");
-    frame.classList.add("hidden");
-    frame.src = "";
+    ext.classList.add("hidden"); frame.classList.add("hidden"); frame.src = "";
     reader.classList.remove("hidden");
-    const imgs = (l.images || []).map(u => `<img src="${u}" alt="" />`).join("");
-    reader.innerHTML = `
-      <h3 style="margin-top:0">${l.title}</h3>
-      <p style="line-height:1.6;color:var(--txt)">${l.desc || "Matn kiritilmagan."}</p>
-      ${imgs ? `<div class="reader-imgs">${imgs}</div>` : ""}
-    `;
+    reader.innerHTML = `<h3>${l.title}</h3><p class="sub" style="margin-top:8px">${l.desc || "Matn kiritilmagan."}</p>`;
   }
   document.getElementById("pdfModal").classList.add("open");
 }
+function closePdf() { document.getElementById("pdfModal").classList.remove("open"); document.getElementById("pdfFrame").src = ""; }
 
-function closePdf() {
-  document.getElementById("pdfModal").classList.remove("open");
-  document.getElementById("pdfFrame").src = "";
+function saveProfileName() {
+  const v = document.getElementById("profileDisplayInput").value.trim();
+  if (!v) return;
+  localStorage.setItem("scelix_name_" + currentUsername, v);
+  location.reload();
+}
+function resetLocalProgress() {
+  completedLessons = [];
+  localStorage.removeItem("scelix_done_" + currentUsername);
+  render();
 }
 
 function toggleAdminBody() { document.getElementById("adminBody").classList.toggle("hidden"); }
-
 async function saveSettings(patch) {
   await sbUpsert("course_settings", {
     id: "main",
@@ -357,9 +413,9 @@ async function saveSettings(patch) {
   });
   await syncFromSupabase();
 }
-
+async function saveCard() { const v = document.getElementById("cardInput").value.trim(); if (v) await saveSettings({ card_number: v }); }
+async function toggleCourseOpen() { state.courseOpen = !state.courseOpen; render(); }
 async function saveHero() {
-  if (!isAdmin) return;
   const file = document.getElementById("heroFileInput").files[0];
   const url = document.getElementById("heroUrlInput").value.trim();
   let heroImage = state.heroImage;
@@ -367,99 +423,101 @@ async function saveHero() {
   else if (url) heroImage = url;
   await saveSettings({ hero_image: heroImage });
 }
-
-async function saveCard() {
-  if (!isAdmin) return;
-  const v = document.getElementById("cardInput").value.trim();
-  if (v) await saveSettings({ card_number: v });
-}
-
 async function addLesson() {
-  if (!isAdmin) return;
   const title = document.getElementById("lessonTitle").value.trim();
   if (!title) return alert("Dars nomini kiriting.");
   const desc = document.getElementById("lessonDesc").value.trim();
   const pdfUrl = document.getElementById("lessonPdf").value.trim();
-  const images = document.getElementById("lessonImgs").value.split(",").map(s => s.trim()).filter(Boolean);
-  const nextLessons = [...state.lessons, { id: "l_" + Date.now(), title, desc, pdfUrl, images }];
-  await saveSettings({ lessons: nextLessons });
+  await saveSettings({ lessons: [...state.lessons, { id: "l_" + Date.now(), title, desc, pdfUrl }] });
   document.getElementById("lessonTitle").value = "";
   document.getElementById("lessonDesc").value = "";
   document.getElementById("lessonPdf").value = "";
-  document.getElementById("lessonImgs").value = "";
 }
 
 function render() {
   document.getElementById("heroImg").src = state.heroImage;
   document.getElementById("cardNum").textContent = state.cardNumber;
   document.getElementById("userLabel").textContent = `${currentName} (@${currentUsername})`;
-
-  const active = hasActiveAccess(currentUsername);
-  const myLastReq = getLatestRequest(currentUsername);
-  const pill = document.getElementById("statusPill");
-  const banner = document.getElementById("statusBanner");
-  const subInfo = document.getElementById("subInfo");
-
-  if (active) {
-    const approvedReq = state.requests.find(r => r.username === currentUsername && r.status === "approved");
-    subInfo.textContent = currentUsername === ADMIN_USERNAME
-      ? "Administrator kirishi"
-      : approvedReq?.expiresAt ? `Faol: ${new Date(approvedReq.expiresAt).toLocaleDateString("uz-UZ")}` : "30 kunlik kurs ochiq";
-    pill.className = "pill ok";
-    pill.textContent = currentUsername === ADMIN_USERNAME ? "Admin (Faol)" : "Faol (30 kun)";
-    banner.innerHTML = approvedReq
-      ? `<div class="msg ok">So‘rovingiz qabul qilindi. Scelixlooks Eyemaxxing qo‘llanmasi sizga 1 oyga ochiq.</div>`
-      : "";
-    document.getElementById("lessonsCard").classList.remove("hidden");
-    document.getElementById("payCard").classList.add("hidden");
-  } else {
-    subInfo.textContent = "30 kunlik kurs hali ochilmagan";
-    pill.className = myLastReq?.status === "pending" ? "pill wait" : "pill no";
-    pill.textContent = myLastReq?.status === "pending" ? "Kutilmoqda" : "Yopiq";
-    document.getElementById("lessonsCard").classList.add("hidden");
-    document.getElementById("payCard").classList.remove("hidden");
-
-    if (myLastReq?.status === "pending") {
-      banner.innerHTML = `<div class="msg wait">So‘rovingiz 24 soat ichida ko‘rib chiqiladi.</div>`;
-    } else if (myLastReq?.status === "rejected") {
-      banner.innerHTML = `<div class="msg no">So‘rovingiz rad etildi, iltimos chekni qaytatdan tashlab yana urinib ko‘ring.</div>`;
-    } else {
-      banner.innerHTML = "";
-    }
+  document.getElementById("profileName").textContent = `${currentName} (@${currentUsername})`;
+  if (document.activeElement?.id !== "profileDisplayInput") {
+    document.getElementById("profileDisplayInput").value = currentName;
   }
 
+  const active = hasActiveAccess(currentUsername);
+  const lastReq = getLatestRequest(currentUsername);
+  const approvedReq = state.requests.find(r => r.username === currentUsername && r.status === "approved");
+
+  const pill = document.getElementById("statusPill");
+  const badge = document.getElementById("courseAccessBadge");
+  document.getElementById("activeCoursesCount").textContent = active ? "1" : "0";
+  document.getElementById("expiryVal").textContent = currentUsername === ADMIN_USERNAME
+    ? "Cheksiz"
+    : approvedReq?.expiresAt ? new Date(approvedReq.expiresAt).toLocaleDateString("uz-UZ") : "—";
+
+  if (active) {
+    pill.className = "pill ok"; pill.textContent = "Faol";
+    badge.className = "pill ok"; badge.textContent = "Ochiq";
+    document.getElementById("subInfo").textContent = "30 kunlik kurs faol";
+    document.getElementById("payBox").classList.add("hidden");
+  } else {
+    pill.className = lastReq?.status === "pending" ? "pill wait" : "pill no";
+    pill.textContent = lastReq?.status === "pending" ? "Kutilmoqda" : "Yopiq";
+    badge.className = pill.className; badge.textContent = pill.textContent;
+    document.getElementById("subInfo").textContent = state.courseOpen ? "Kurs hali ochilmagan" : "Kurs vaqtincha yopilgan";
+    document.getElementById("payBox").classList.remove("hidden");
+  }
+
+  const s1 = document.getElementById("step1"), s2 = document.getElementById("step2"), s3 = document.getElementById("step3");
+  s1.classList.toggle("done", Boolean(lastReq));
+  s2.classList.toggle("done", lastReq?.status === "pending" || active);
+  s3.classList.toggle("done", active);
+
+  const total = state.lessons.length || 1;
+  const pct = Math.round((completedLessons.length / total) * 100);
+  document.getElementById("progressBar").style.width = (active ? pct : 0) + "%";
+  document.getElementById("progressText").textContent = `Progress: ${active ? pct : 0}% (${completedLessons.length}/${state.lessons.length} dars)`;
+
   const lBox = document.getElementById("lessonsList");
-  lBox.innerHTML = state.lessons.map(l => `
-    <div class="lesson" onclick="openLesson('${l.id}')">
-      <div class="row"><b>${l.title}</b><span class="tag">${l.pdfUrl ? "PDF OCHISH →" : "MATN / RASM →"}</span></div>
-      <div class="sub" style="margin-top:6px">${l.desc || ""}</div>
-      ${l.images?.length ? `<div class="lesson-imgs">${l.images.map(u => `<img src="${u}" alt="" />`).join("")}</div>` : ""}
+  if (!active) {
+    lBox.innerHTML = `<div class="sub" style="margin-top:10px">Darslarni ko‘rish uchun to‘lov tasdiqlanishi kerak.</div>`;
+  } else if (!state.lessons.length) {
+    lBox.innerHTML = `<div class="sub" style="margin-top:10px">Hozircha darslik qo‘shilmagan.</div>`;
+  } else {
+    lBox.innerHTML = state.lessons.map(l => {
+      const done = completedLessons.includes(l.id);
+      return `<div class="lesson" onclick="openLesson('${l.id}')">
+        <div class="row"><b>${l.title}</b><button class="btn-ghost" style="padding:6px 10px;font-size:12px" onclick="toggleLessonDone('${l.id}',event)">${done ? "✓ O‘qildi" : "Belgilash"}</button></div>
+        <div class="sub" style="margin-top:6px">${l.desc || ""}</div>
+      </div>`;
+    }).join("");
+  }
+
+  const myReqs = state.requests.filter(r => r.username === currentUsername);
+  document.getElementById("historyList").innerHTML = myReqs.length ? myReqs.map(r => `
+    <div class="req">
+      <div class="row"><b>29 000 UZS</b><span class="pill ${r.status === 'approved' ? 'ok' : r.status === 'rejected' ? 'no' : 'wait'}">${r.status}</span></div>
+      <div class="sub" style="margin-top:4px">${r.createdAt ? new Date(r.createdAt).toLocaleString("uz-UZ") : ""}</div>
+      ${r.receiptUrl ? `<img src="${r.receiptUrl}" alt="Chek" />` : ""}
     </div>
-  `).join("");
+  `).join("") : `<div class="sub" style="margin-top:10px">Xaridlar tarixi bo‘sh.</div>`;
 
   const adminCard = document.getElementById("adminCard");
   if (isAdmin) {
     adminCard.classList.remove("hidden");
-    if (document.activeElement?.id !== "heroUrlInput") {
-      document.getElementById("heroUrlInput").value = state.heroImage;
-    }
-    if (document.activeElement?.id !== "cardInput") {
-      document.getElementById("cardInput").value = state.cardNumber;
-    }
-    const rBox = document.getElementById("requestsList");
-    rBox.innerHTML = state.requests.length ? state.requests.map(r => `
+    if (document.activeElement?.id !== "cardInput") document.getElementById("cardInput").value = state.cardNumber;
+    if (document.activeElement?.id !== "heroUrlInput") document.getElementById("heroUrlInput").value = state.heroImage;
+    document.getElementById("courseOpenLabel").textContent = "Joriy holat: " + (state.courseOpen ? "Ochiq" : "Yopiq");
+    document.getElementById("requestsList").innerHTML = state.requests.length ? state.requests.map(r => `
       <div class="req">
         <div class="row"><b>@${r.username}</b><span class="pill ${r.status === 'approved' ? 'ok' : r.status === 'rejected' ? 'no' : 'wait'}">${r.status}</span></div>
         ${r.receiptUrl ? `<img src="${r.receiptUrl}" alt="Chek" />` : ""}
         <div class="row" style="margin-top:10px">
-          <button class="btn-ok" onclick="approveReq('${r.id}')">✓ Tasdiqlash</button>
+          <button class="btn-ok" onclick="approveReq('${r.id}',30)">✓ +30 kun</button>
           <button class="btn-no" onclick="rejectReq('${r.id}')">✕ Rad etish</button>
         </div>
       </div>
-    `).join("") : `<div class="sub">Hozircha cheklar yo‘q.</div>`;
-  } else {
-    adminCard.classList.add("hidden");
-  }
+    `).join("") : `<div class="sub">So‘rovlar yo‘q.</div>`;
+  } else adminCard.classList.add("hidden");
 }
 
 syncFromSupabase();
