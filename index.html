@@ -67,6 +67,11 @@
     .c-foot{display:flex;align-items:center;justify-content:space-between;margin-top:8px;font-size:11px;color:#94A3B8}
     .c-go{width:30px;height:30px;border-radius:999px;background:rgba(30,41,59,.85);border:1px solid rgba(148,163,184,.4);display:grid;place-items:center;color:#fff;font-size:14px}
 
+    .benefit-card{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px}
+    .benefit-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;font-size:12.5px;color:#CBD5E1}
+    .benefit-list li{display:flex;align-items:center;gap:8px}
+    .benefit-list span{color:#60A5FA;font-weight:700}
+
     .social-bar{margin-top:12px;background:var(--card);border:1px solid rgba(34,197,94,.32);border-radius:18px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
     .trust-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:rgba(34,197,94,.14);color:#4ADE80;font-size:11px;font-weight:700}
     .avatars{display:flex;align-items:center}
@@ -170,6 +175,22 @@
 
     <div id="homeCoursesGrid" class="grid2"></div>
 
+    <!-- KICHIK BO'LIM: SIZ KURSLARDAN NIMA OLASIZ? + PDF -->
+    <div class="benefit-card">
+      <div class="row">
+        <div>
+          <h3 id="benefitTitle" style="font-size:17px">Siz kurslardan nima olasiz?</h3>
+          <div id="benefitSub" class="sub" style="font-size:12px">30 kunlik amaliy reja va PDF qo‘llanma</div>
+        </div>
+        <button id="benefitPdfBtn" class="btn btn-pri" style="padding:8px 12px" onclick="openPreviewPdf()">PDF ko‘rish →</button>
+      </div>
+      <ul class="benefit-list">
+        <li><span>•</span><span id="benefitItem1">Bosqichma-bosqich kundalik mashqlar va texnikalar</span></li>
+        <li><span>•</span><span id="benefitItem2">Teri, soch, nigoh va jag‘ chizig‘i bo‘yicha aniq tartib</span></li>
+        <li><span>•</span><span id="benefitItem3">Ko‘chirib olinadigan PDF darslik va eslatmalar</span></li>
+      </ul>
+    </div>
+
     <div class="social-bar">
       <div style="display:flex;align-items:center;gap:11px">
         <span style="color:#4ADE80;font-weight:800;font-size:18px">✓</span>
@@ -252,6 +273,11 @@
         <h4 id="admCardTitle">Karta raqami</h4>
         <input id="cardInput" placeholder="8600 ..." />
         <button id="admSaveCardBtn" class="btn btn-ghost" style="margin-top:8px" onclick="saveCard()">Kartani saqlash</button>
+
+        <h4 id="admPreviewPdfTitle" style="margin-top:16px">«Siz kurslardan nima olasiz?» PDF</h4>
+        <input id="previewPdfUrlInput" placeholder="PDF havola (https://...)" />
+        <input id="previewPdfFileInput" type="file" accept="application/pdf,.pdf" />
+        <button id="admSavePreviewPdfBtn" class="btn btn-ghost" style="margin-top:8px" onclick="savePreviewPdf()">PDFni saqlash</button>
 
         <h4 id="admBannerTitle" style="margin-top:16px">Banner rasmlarini almashtirish (1, 2, 3)</h4>
         <select id="editBannerIdx" onchange="fillBannerEditor()">
@@ -338,6 +364,13 @@ const I18N = {
     ourCoursesTitle: "Kurslarimiz",
     ourCoursesSub: "O‘zgarishni boshlash uchun kursni tanlang.",
     viewAll: "Barchasi ›",
+    benefitTitle: "Siz kurslardan nima olasiz?",
+    benefitSub: "30 kunlik amaliy reja va PDF qo‘llanma",
+    benefitPdfBtn: "PDF ko‘rish →",
+    benefitItem1: "Bosqichma-bosqich kundalik mashqlar va texnikalar",
+    benefitItem2: "Teri, soch, nigoh va jag‘ chizig‘i bo‘yicha aniq tartib",
+    benefitItem3: "Ko‘chirib olinadigan PDF darslik va eslatmalar",
+    noPreviewPdf: "Bu bo‘limga hali PDF ulanmagan. Admin paneldan qo‘shing.",
     trustTitle: "10,000+ foydalanuvchi",
     trustBadge: "Ishonchli",
     trustSub: "Tasdiqlangan natijalar va darsliklar",
@@ -358,6 +391,7 @@ const I18N = {
     navHome: "Asosiy", navCourses: "Kurslar", navHistory: "Tarix", navProfile: "Profil", navSupport: "Yordam",
     openExternal: "Yangi oyna",
     admToggle: "Ochish / Yopish", admCardTitle: "Karta raqami", admSaveCard: "Kartani saqlash",
+    admPreviewPdfTitle: "«Siz kurslardan nima olasiz?» PDF", admSavePreviewPdf: "PDFni saqlash",
     admBannerTitle: "Banner rasmlarini almashtirish (1, 2, 3)", admSaveBanner: "Banner rasmini saqlash",
     admSampleTitle: "Chek namunasi rasmi", admSaveSample: "Namunani saqlash",
     admCourseTitle: "Kurs rasm, narx, tavsif va darslik/PDF", admSaveCourse: "Kurs ma’lumotlarini saqlash",
@@ -385,6 +419,13 @@ const I18N = {
     ourCoursesTitle: "Our Courses",
     ourCoursesSub: "Choose a course and start your transformation.",
     viewAll: "View All ›",
+    benefitTitle: "What you get from the courses?",
+    benefitSub: "30-day action plan & PDF guide",
+    benefitPdfBtn: "View PDF →",
+    benefitItem1: "Step-by-step daily routines and techniques",
+    benefitItem2: "Clear protocol for skin, hair, eyes & jawline",
+    benefitItem3: "Downloadable PDF guide and checklists",
+    noPreviewPdf: "No PDF attached yet. Add it in Admin Panel.",
     trustTitle: "Join 10,000+ users",
     trustBadge: "Verified",
     trustSub: "Trusted results and verified lessons",
@@ -405,6 +446,7 @@ const I18N = {
     navHome: "Home", navCourses: "Courses", navHistory: "History", navProfile: "Profile", navSupport: "Support",
     openExternal: "New tab",
     admToggle: "Open / Close", admCardTitle: "Card number", admSaveCard: "Save card",
+    admPreviewPdfTitle: "“What you get from the courses?” PDF", admSavePreviewPdf: "Save PDF",
     admBannerTitle: "Change banner images (1, 2, 3)", admSaveBanner: "Save banner image",
     admSampleTitle: "Receipt sample image", admSaveSample: "Save sample",
     admCourseTitle: "Course image, price, description & lesson/PDF", admSaveCourse: "Save course info",
@@ -449,6 +491,7 @@ let slideIdx = 0;
 let selectedCourseKey = "eyemaxxing";
 let state = {
   cardNumber: "8600 0000 0000 0000",
+  previewPdf: "",
   banners: [{ image: "" }, { image: "" }, { image: "" }],
   sampleReceipt: "",
   courses: DEFAULT_COURSES,
@@ -520,11 +563,11 @@ async function sbPatch(table, filter, body) {
   return r.json();
 }
 async function uploadFile(file, folder) {
-  const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
+  const ext = (file.name.split(".").pop() || "bin").toLowerCase();
   const path = `${folder}/${currentUsername}_${Date.now()}.${ext}`;
   const r = await fetch(`${SUPABASE_URL}/storage/v1/object/receipts/${path}`, {
     method: "POST",
-    headers: sbHeaders({ "Content-Type": file.type || "image/jpeg", "x-upsert": "true" }),
+    headers: sbHeaders({ "Content-Type": file.type || "application/octet-stream", "x-upsert": "true" }),
     body: file
   });
   if (!r.ok) throw new Error(await r.text());
@@ -543,6 +586,7 @@ async function syncFromSupabase() {
       if (Array.isArray(s.lessons)) {
         const metaObj = s.lessons.find(x => x && x._meta);
         if (metaObj?.sampleReceipt) state.sampleReceipt = metaObj.sampleReceipt;
+        if (metaObj?.previewPdf) state.previewPdf = metaObj.previewPdf;
         if (Array.isArray(metaObj?.banners)) {
           state.banners = [0,1,2].map(i => ({ image: metaObj.banners[i]?.image || "" }));
         }
@@ -576,6 +620,14 @@ function hasCourseAccess(courseKey) {
     r.username === currentUsername && r.courseKey === courseKey &&
     r.status === "approved" && r.expiresAt > Date.now()
   );
+}
+
+function openPreviewPdf() {
+  if (!state.previewPdf) return alert(I18N[lang].noPreviewPdf);
+  document.getElementById("pdfTitle").textContent = I18N[lang].benefitTitle;
+  document.getElementById("pdfExternal").href = state.previewPdf;
+  document.getElementById("pdfFrame").src = state.previewPdf;
+  document.getElementById("pdfModal").classList.add("open");
 }
 
 function onCourseClick(courseKey) {
@@ -623,13 +675,25 @@ async function submitReceipt() {
 }
 
 async function saveSettingsPayload() {
-  const metaPayload = [{ _meta: true, sampleReceipt: state.sampleReceipt, banners: state.banners, courses: state.courses }];
+  const metaPayload = [{
+    _meta: true,
+    sampleReceipt: state.sampleReceipt,
+    previewPdf: state.previewPdf,
+    banners: state.banners,
+    courses: state.courses
+  }];
   await sbUpsert("course_settings", { id: "main", card_number: state.cardNumber, hero_image: state.banners[0]?.image || "", lessons: metaPayload });
   await syncFromSupabase();
 }
 async function saveCard() {
   const v = document.getElementById("cardInput").value.trim();
   if (!v) return; state.cardNumber = v; await saveSettingsPayload();
+}
+async function savePreviewPdf() {
+  const f = document.getElementById("previewPdfFileInput").files[0];
+  const url = document.getElementById("previewPdfUrlInput").value.trim();
+  state.previewPdf = f ? await uploadFile(f, "preview_pdf") : url;
+  await saveSettingsPayload();
 }
 function fillBannerEditor() {
   const idx = Number(document.getElementById("editBannerIdx").value || 0);
@@ -710,6 +774,12 @@ function render() {
   document.getElementById("ourCoursesTitle").textContent = t.ourCoursesTitle;
   document.getElementById("ourCoursesSub").textContent = t.ourCoursesSub;
   document.getElementById("viewAllBtn").textContent = t.viewAll;
+  document.getElementById("benefitTitle").textContent = t.benefitTitle;
+  document.getElementById("benefitSub").textContent = t.benefitSub;
+  document.getElementById("benefitPdfBtn").textContent = t.benefitPdfBtn;
+  document.getElementById("benefitItem1").textContent = t.benefitItem1;
+  document.getElementById("benefitItem2").textContent = t.benefitItem2;
+  document.getElementById("benefitItem3").textContent = t.benefitItem3;
   document.getElementById("trustTitle").textContent = t.trustTitle;
   document.getElementById("trustBadge").textContent = t.trustBadge;
   document.getElementById("trustSub").textContent = t.trustSub;
@@ -802,6 +872,8 @@ function render() {
     document.getElementById("adminToggleBtn").textContent = t.admToggle;
     document.getElementById("admCardTitle").textContent = t.admCardTitle;
     document.getElementById("admSaveCardBtn").textContent = t.admSaveCard;
+    document.getElementById("admPreviewPdfTitle").textContent = t.admPreviewPdfTitle;
+    document.getElementById("admSavePreviewPdfBtn").textContent = t.admSavePreviewPdf;
     document.getElementById("admBannerTitle").textContent = t.admBannerTitle;
     document.getElementById("admSaveBannerBtn").textContent = t.admSaveBanner;
     document.getElementById("admSampleTitle").textContent = t.admSampleTitle;
@@ -811,6 +883,7 @@ function render() {
     document.getElementById("admReqTitle").textContent = t.admReqTitle;
 
     if (document.activeElement?.id !== "cardInput") document.getElementById("cardInput").value = state.cardNumber;
+    if (document.activeElement?.id !== "previewPdfUrlInput") document.getElementById("previewPdfUrlInput").value = state.previewPdf;
     if (document.activeElement?.id !== "sampleUrlInput") document.getElementById("sampleUrlInput").value = state.sampleReceipt;
     if (document.activeElement?.id !== "editBannerUrl") fillBannerEditor();
     if (document.activeElement?.id !== "editCourseImgUrl" && document.activeElement?.id !== "editCourseDesc" && document.activeElement?.id !== "editCoursePrice") {
