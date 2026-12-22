@@ -2,7 +2,7 @@
 <html lang="uz">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Scelixlooks — Premium Appearance System</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -12,57 +12,59 @@
     :root{
       --bg:#060A13;--card:#0E182B;--card2:#14223B;--line:#223557;
       --txt:#F4F7FF;--mut:#8FA2C2;--acc:#3B82F6;--acc2:#60A5FA;
-      --ok:#22C55E;--warn:#F59E0B;--err:#EF4444;--r:20px
+      --ok:#22C55E;--warn:#F59E0B;--err:#EF4444;--r:20px;
+      --safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)
     }
-    *{box-sizing:border-box}
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{margin:0;padding:0;overflow-x:hidden}
     body{
-      margin:0;font-family:"Inter",system-ui,-apple-system,sans-serif;color:var(--txt);
+      font-family:"Inter",system-ui,-apple-system,sans-serif;color:var(--txt);
       background:
         radial-gradient(ellipse 90% 55% at 50% -10%, rgba(37,99,235,.32), transparent 65%),
         radial-gradient(ellipse 70% 45% at 85% 95%, rgba(29,78,216,.18), transparent 60%),
         var(--bg);
-      min-height:100vh;-webkit-font-smoothing:antialiased
+      min-height:100dvh;-webkit-font-smoothing:antialiased
     }
     h1,h2,h3,h4{font-family:"Manrope","Inter",sans-serif;margin:0;letter-spacing:-0.02em}
-    .wrap{max-width:540px;margin:0 auto;padding:14px 14px 100px}
+    .wrap{max-width:540px;margin:0 auto;padding:calc(12px + var(--safe-t)) 14px calc(96px + var(--safe-b))}
 
     .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
     .brand{display:flex;align-items:center;gap:10px;min-width:0}
-    .brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#3B82F6,#1D4ED8);display:grid;place-items:center;box-shadow:0 8px 24px rgba(37,99,235,.35);flex-shrink:0;overflow:hidden;border:1px solid rgba(96,165,250,.35)}
+    .brand-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(145deg,#3B82F6,#1D4ED8);display:grid;place-items:center;box-shadow:0 8px 24px rgba(37,99,235,.35);flex-shrink:0;overflow:hidden;border:1px solid rgba(96,165,250,.35)}
     .brand-mark img{width:100%;height:100%;object-fit:cover;display:block}
     .brand-title{font-family:"Manrope",sans-serif;font-weight:800;font-size:17px;letter-spacing:.03em}
     .brand-sub{font-size:9.5px;letter-spacing:.12em;color:var(--mut);text-transform:uppercase;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
     .top-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
-    .lang-box{display:inline-flex;align-items:center;gap:3px;padding:3px;border-radius:11px;background:var(--card);border:1px solid var(--line)}
-    .lang-btn{display:inline-flex;align-items:center;gap:4px;padding:5px 7px;border-radius:8px;border:0;background:transparent;color:var(--mut);font-size:11px;font-weight:700;cursor:pointer}
+    .lang-box{display:inline-flex;align-items:center;gap:3px;padding:3px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+    .lang-btn{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 9px;border-radius:9px;border:0;background:transparent;color:var(--mut);font-size:11.5px;font-weight:700;cursor:pointer}
     .lang-btn.active{background:var(--card2);color:var(--txt);border:1px solid rgba(96,165,250,.45)}
     .flag{width:16px;height:12px;border-radius:2px;display:block;flex-shrink:0}
 
-    .icon-btn{position:relative;width:38px;height:38px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--txt);display:grid;place-items:center;cursor:pointer;flex-shrink:0}
-    .notif-dot{position:absolute;top:8px;right:9px;width:7px;height:7px;border-radius:999px;background:#38BDF8}
+    .icon-btn{position:relative;width:44px;height:44px;border-radius:13px;background:var(--card);border:1px solid var(--line);color:var(--txt);display:grid;place-items:center;cursor:pointer;flex-shrink:0}
+    .notif-dot{position:absolute;top:10px;right:11px;width:7px;height:7px;border-radius:999px;background:#38BDF8}
 
     .hero{position:relative;border-radius:24px;overflow:hidden;border:1px solid rgba(96,165,250,.32);background:var(--card);min-height:248px}
     .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
-    .hero-ov{position:relative;z-index:2;padding:20px;min-height:248px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(90deg,rgba(6,10,19,.93) 0%,rgba(6,10,19,.66) 62%,rgba(6,10,19,.30) 100%)}
+    .hero-ov{position:relative;z-index:2;padding:20px;min-height:248px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(90deg,rgba(6,10,19,.93) 0%,rgba(6,10,19,.68) 64%,rgba(6,10,19,.32) 100%)}
     .chip{display:inline-flex;align-items:center;width:fit-content;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(30,58,138,.65);border:1px solid rgba(96,165,250,.45);color:#DBEAFE}
-    .hero h1{font-size:23px;line-height:1.18;margin-top:12px;max-width:340px}
+    .hero h1{font-size:22px;line-height:1.18;margin-top:12px;max-width:340px}
     .hero p{margin:8px 0 0;font-size:13px;color:#CBD5E1;max-width:320px;line-height:1.45}
-    .hero-btn{margin-top:14px;display:inline-flex;align-items:center;gap:8px;width:fit-content;background:linear-gradient(180deg,#3B82F6,#2563EB);color:#fff;border:0;border-radius:14px;padding:12px 18px;font-weight:700;font-size:14px;cursor:pointer}
+    .hero-btn{margin-top:14px;display:inline-flex;align-items:center;gap:8px;width:fit-content;min-height:44px;background:linear-gradient(180deg,#3B82F6,#2563EB);color:#fff;border:0;border-radius:14px;padding:0 18px;font-weight:700;font-size:14px;cursor:pointer}
     .dots{display:flex;gap:7px;justify-content:center;margin-top:12px}
     .dots button{width:8px;height:8px;padding:0;border:0;border-radius:999px;background:#334155;cursor:pointer}
     .dots button.on{width:22px;background:#3B82F6}
 
     .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:18px}
-    .pill-link{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer}
+    .pill-link{min-height:38px;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:999px;padding:0 14px;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center}
 
     .grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:12px}
     .c-tile{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card);min-height:194px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between}
-    .c-tile:hover{border-color:var(--acc2)}
+    .c-tile:active{transform:scale(.99)}
     .c-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
     .c-tile-ov{position:relative;z-index:2;padding:12px;height:100%;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,rgba(6,10,19,.18) 0%,rgba(6,10,19,.52) 48%,rgba(6,10,19,.96) 100%)}
     .c-badge{width:34px;height:34px;border-radius:11px;background:rgba(15,23,42,.72);border:1px solid rgba(96,165,250,.4);display:grid;place-items:center;color:#93C5FD}
-    .c-title{font-family:"Manrope",sans-serif;font-size:17px;font-weight:800}
+    .c-title{font-family:"Manrope",sans-serif;font-size:16.5px;font-weight:800}
     .c-sub{font-size:11.5px;color:#CBD5E1;margin-top:2px;line-height:1.3}
     .c-price{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:#93C5FD}
     .c-foot{display:flex;align-items:center;justify-content:space-between;margin-top:8px;font-size:11px;color:#94A3B8}
@@ -70,8 +72,8 @@
 
     .benefit-card{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px}
     .benefit-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;font-size:12.5px;color:#CBD5E1}
-    .benefit-list li{display:flex;align-items:center;gap:8px}
-    .benefit-list span{color:#60A5FA;font-weight:700}
+    .benefit-list li{display:flex;align-items:flex-start;gap:8px}
+    .benefit-list span:first-child{color:#60A5FA;font-weight:700}
 
     .social-bar{margin-top:12px;background:var(--card);border:1px solid rgba(34,197,94,.32);border-radius:18px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
     .trust-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:rgba(34,197,94,.14);color:#4ADE80;font-size:11px;font-weight:700}
@@ -82,13 +84,14 @@
     .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:15px;margin-top:12px}
     .row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
     .sub{color:var(--mut);font-size:13px;line-height:1.45}
-    .btn{border:0;border-radius:13px;padding:10px 14px;font-weight:600;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+    .btn{min-height:44px;border:0;border-radius:13px;padding:0 14px;font-weight:600;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none}
+    .btn:disabled{opacity:.6;cursor:not-allowed}
     .btn-pri{background:linear-gradient(180deg,#3B82F6,#2563EB);color:#fff}
-    .btn-wide{width:100%;padding:13px 16px;font-size:14px}
+    .btn-wide{width:100%;font-size:14.5px}
     .btn-ghost{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
     .btn-ok{background:#16A34A;color:#fff}
     .btn-no{background:#DC2626;color:#fff}
-    .pill{padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700}
+    .pill{padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
     .pill.ok{background:rgba(34,197,94,.16);color:#4ADE80}
     .pill.wait{background:rgba(245,158,11,.16);color:#FBBF24}
     .pill.no{background:rgba(239,68,68,.16);color:#F87171}
@@ -97,30 +100,37 @@
     .course-row-img{width:84px;height:76px;border-radius:14px;object-fit:cover;flex-shrink:0;background:var(--card2)}
     .sample-img{width:100%;max-height:220px;object-fit:contain;border-radius:14px;background:#060A13;border:1px solid var(--line);margin-top:8px}
 
-    input,textarea,select{width:100%;background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:14px;font-family:inherit;margin-top:8px}
+    input,textarea,select{width:100%;min-height:44px;background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;font-family:inherit;margin-top:8px}
+    textarea{min-height:72px;resize:vertical}
+    .filters{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+    .chip-btn{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--mut);font-size:12px;font-weight:600;cursor:pointer}
+    .chip-btn.on{background:rgba(59,130,246,.2);border-color:var(--acc2);color:#DBEAFE}
     .hidden{display:none!important}
 
-    .nav{position:fixed;left:0;right:0;bottom:0;background:rgba(6,10,19,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);z-index:30}
+    .nav{position:fixed;left:0;right:0;bottom:0;background:rgba(6,10,19,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line);z-index:30;padding-bottom:var(--safe-b)}
     .nav-in{max-width:540px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 6px 8px}
-    .nav-btn{background:transparent;border:0;color:var(--mut);padding:6px 2px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:600;cursor:pointer}
+    .nav-btn{min-height:48px;background:transparent;border:0;color:var(--mut);padding:4px 2px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;cursor:pointer}
     .nav-btn.active{color:#60A5FA}
 
-    .modal{position:fixed;inset:0;background:rgba(6,10,19,.95);z-index:60;display:none;flex-direction:column}
+    .modal{position:fixed;inset:0;background:rgba(6,10,19,.96);z-index:60;display:none;flex-direction:column;padding-top:var(--safe-t)}
     .modal.open{display:flex}
     .modal-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:var(--card);border-bottom:1px solid var(--line)}
     .modal iframe{flex:1;width:100%;border:0;background:#fff}
+
+    .toast{position:fixed;left:50%;bottom:calc(82px + var(--safe-b));transform:translateX(-50%) translateY(16px);background:#0F1E38;border:1px solid rgba(96,165,250,.55);color:#F4F7FF;padding:10px 16px;border-radius:14px;font-size:13px;font-weight:600;z-index:90;opacity:0;pointer-events:none;transition:.2s ease;max-width:90vw;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    .toast.err{border-color:rgba(239,68,68,.75);background:#2A1018}
   </style>
 </head>
 <body>
 <div class="wrap">
-  <!-- GLOBAL HEADER -->
   <header class="topbar">
     <div id="brandBlock" class="brand">
       <div id="brandMark" class="brand-mark">
         <svg id="brandDefaultSvg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
           <path d="M17 4H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
         </svg>
-        <img id="brandLogoImg" class="hidden" alt="SCELIXLOOKS" />
+        <img id="brandLogoImg" class="hidden" alt="SCELIXLOOKS" onerror="this.classList.add('hidden');document.getElementById('brandDefaultSvg').classList.remove('hidden')" />
       </div>
       <div>
         <div class="brand-title">SCELIXLOOKS</div>
@@ -139,7 +149,7 @@
           <span>EN</span>
         </button>
       </div>
-      <button id="notifBtn" class="icon-btn" onclick="switchTab('history')" title="History">
+      <button id="notifBtn" class="icon-btn" onclick="switchTab('history')" aria-label="History">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
         </svg>
@@ -151,7 +161,7 @@
   <!-- 1. HOME -->
   <section id="tab-home">
     <div class="hero">
-      <img id="heroBannerImg" class="hero-bg" src="" alt="" />
+      <img id="heroBannerImg" class="hero-bg" src="" alt="" onerror="this.style.display='none'" />
       <div class="hero-ov">
         <div>
           <span id="heroChip" class="chip">KO‘RINISHNI YAXSHILASH</span>
@@ -162,9 +172,9 @@
       </div>
     </div>
     <div id="heroDots" class="dots">
-      <button class="on" onclick="setSlide(0)"></button>
-      <button onclick="setSlide(1)"></button>
-      <button onclick="setSlide(2)"></button>
+      <button class="on" onclick="setSlide(0)" aria-label="Banner 1"></button>
+      <button onclick="setSlide(1)" aria-label="Banner 2"></button>
+      <button onclick="setSlide(2)" aria-label="Banner 3"></button>
     </div>
 
     <div class="sec-head">
@@ -177,14 +187,13 @@
 
     <div id="homeCoursesGrid" class="grid2"></div>
 
-    <!-- KICHIK BO'LIM: SIZ KURSLARDAN NIMA OLASIZ? + PDF -->
     <div class="benefit-card">
       <div class="row">
         <div>
           <h3 id="benefitTitle" style="font-size:17px">Siz kurslardan nima olasiz?</h3>
           <div id="benefitSub" class="sub" style="font-size:12px">30 kunlik amaliy reja va PDF qo‘llanma</div>
         </div>
-        <button id="benefitPdfBtn" class="btn btn-pri" style="padding:8px 12px" onclick="openPreviewPdf()">Ko‘rish →</button>
+        <button id="benefitPdfBtn" class="btn btn-pri" onclick="openPreviewPdf()">Ko‘rish →</button>
       </div>
       <ul class="benefit-list">
         <li><span>•</span><span id="benefitItem1">Bosqichma-bosqich kundalik mashqlar va texnikalar</span></li>
@@ -229,20 +238,27 @@
           <div style="font-weight:700;font-size:15px"><span id="lblCourse">Kurs</span>: <span id="checkoutCourseName">Eyemaxxing</span></div>
           <div class="sub"><span id="lblPrice">Narxi</span>: <b id="checkoutCoursePrice">29 000 so‘m</b> • <span id="lblCard">Karta</span>: <b id="cardNum">8600 0000 0000 0000</b></div>
         </div>
-        <button id="closeCheckoutBtn" class="btn btn-ghost" onclick="document.getElementById('checkoutCard').classList.add('hidden')">Yopish</button>
+        <div class="row">
+          <button id="copyCardBtn" class="btn btn-ghost" onclick="copyCard()">Nusxalash</button>
+          <button id="closeCheckoutBtn" class="btn btn-ghost" onclick="document.getElementById('checkoutCard').classList.add('hidden')">Yopish</button>
+        </div>
       </div>
       <div id="sampleReceiptWrap" class="hidden">
         <div id="lblSample" class="sub" style="margin-top:10px">Chek namunasi:</div>
         <img id="sampleReceiptImg" class="sample-img" alt="Sample" onerror="this.parentElement.classList.add('hidden')" />
       </div>
-      <input id="receiptFile" type="file" accept="image/*" />
+      <input id="receiptFile" type="file" accept="image/jpeg,image/png,image/webp" onchange="previewReceiptFile()" />
+      <img id="receiptPreviewImg" class="sample-img hidden" alt="Receipt preview" />
       <button id="submitReceiptBtn" class="btn btn-ok btn-wide" style="margin-top:10px" onclick="submitReceipt()">Chek yuborish</button>
     </div>
   </section>
 
   <!-- 3. HISTORY -->
   <section id="tab-history" class="hidden">
-    <h2 id="historyHeading" style="font-size:21px">To‘lovlar tarixi</h2>
+    <div class="row">
+      <h2 id="historyHeading" style="font-size:21px">To‘lovlar tarixi</h2>
+      <button id="refreshHistoryBtn" class="pill-link" onclick="syncFromSupabase(true)">↻</button>
+    </div>
     <div id="historyList"></div>
   </section>
 
@@ -252,18 +268,18 @@
     <div class="card">
       <div id="profileName" style="font-size:18px;font-weight:700">—</div>
       <div id="profileHandle" class="sub">@username</div>
-      <input id="profileInput" placeholder="Ko‘rinadigan ism" />
+      <input id="profileInput" maxlength="60" placeholder="Ko‘rinadigan ism" />
       <button id="saveProfileBtn" class="btn btn-pri btn-wide" style="margin-top:10px" onclick="saveProfile()">Saqlash</button>
     </div>
   </section>
 
-  <!-- 5. SUPPORT + ADMIN PANEL (@abthe01 FAQAT SHU YERDA) -->
+  <!-- 5. SUPPORT + ADMIN PANEL -->
   <section id="tab-support" class="hidden">
     <h2 id="supportHeading" style="font-size:21px">Yordam</h2>
     <div class="card">
       <div id="adminLabel" style="font-weight:700">Telegram administrator: @abthe01</div>
       <p id="supportDesc" class="sub" style="margin-top:6px">To‘lov cheki yuborilgach, admin tasdiqlagan kurs darsligi ochiladi.</p>
-      <a id="supportLinkBtn" href="https://t.me/abthe01" target="_blank" class="btn btn-pri btn-wide" style="margin-top:12px;text-decoration:none">Telegramda yozish →</a>
+      <a id="supportLinkBtn" href="https://t.me/abthe01" target="_blank" rel="noopener noreferrer" class="btn btn-pri btn-wide" style="margin-top:12px">Telegramda yozish →</a>
     </div>
 
     <div id="adminCard" class="card hidden">
@@ -277,8 +293,8 @@
         <button id="admSaveCardBtn" class="btn btn-ghost" style="margin-top:8px" onclick="saveCard()">Kartani saqlash</button>
 
         <h4 id="admLogoTitle" style="margin-top:16px">Logo rasmi (SCELIXLOOKS chap tarafi)</h4>
-        <input id="brandLogoUrlInput" placeholder="Logo rasm URL (bo‘sh qoldirsangiz S belgisi turadi)" />
-        <input id="brandLogoFileInput" type="file" accept="image/*" />
+        <input id="brandLogoUrlInput" placeholder="Logo rasm URL (https://...)" />
+        <input id="brandLogoFileInput" type="file" accept="image/jpeg,image/png,image/webp" />
         <div class="row" style="margin-top:8px">
           <button id="admSaveLogoBtn" class="btn btn-ghost" onclick="saveBrandLogo()">Logoni saqlash</button>
           <button id="admClearLogoBtn" class="btn btn-ghost" onclick="clearBrandLogo()">S ga qaytarish</button>
@@ -295,13 +311,13 @@
           <option value="1">2-banner</option>
           <option value="2">3-banner</option>
         </select>
-        <input id="editBannerUrl" placeholder="Banner rasm URL" />
-        <input id="editBannerFile" type="file" accept="image/*" />
+        <input id="editBannerUrl" placeholder="Banner rasm URL (https://...)" />
+        <input id="editBannerFile" type="file" accept="image/jpeg,image/png,image/webp" />
         <button id="admSaveBannerBtn" class="btn btn-ghost" style="margin-top:8px" onclick="saveBannerImage()">Banner rasmini saqlash</button>
 
         <h4 id="admSampleTitle" style="margin-top:16px">Chek namunasi rasmi</h4>
-        <input id="sampleUrlInput" placeholder="Chek namunasi URL" />
-        <input id="sampleFileInput" type="file" accept="image/*" />
+        <input id="sampleUrlInput" placeholder="Chek namunasi URL (https://...)" />
+        <input id="sampleFileInput" type="file" accept="image/jpeg,image/png,image/webp" />
         <button id="admSaveSampleBtn" class="btn btn-ghost" style="margin-top:8px" onclick="saveSampleReceipt()">Namunani saqlash</button>
         <img id="admSamplePreview" class="sample-img hidden" alt="Sample preview" onerror="this.classList.add('hidden')" />
 
@@ -312,21 +328,27 @@
           <option value="skincare">Skincare</option>
           <option value="jawline">Jawline</option>
         </select>
-        <input id="editCoursePrice" type="number" placeholder="Narx" />
+        <input id="editCoursePrice" type="number" min="1000" step="1000" placeholder="Narx" />
         <textarea id="editCourseDesc" rows="2" placeholder="Tavsif"></textarea>
-        <input id="editCourseImgUrl" placeholder="Kurs rasm URL" />
-        <input id="editCourseImgFile" type="file" accept="image/*" />
-        <input id="editCoursePdfUrl" placeholder="Darslik / PDF havola" />
+        <input id="editCourseImgUrl" placeholder="Kurs rasm URL (https://...)" />
+        <input id="editCourseImgFile" type="file" accept="image/jpeg,image/png,image/webp" />
+        <input id="editCoursePdfUrl" placeholder="Darslik / PDF havola (https://...)" />
         <button id="admSaveCourseBtn" class="btn btn-pri" style="margin-top:8px" onclick="saveCourseAsset()">Kurs ma’lumotlarini saqlash</button>
 
         <h4 id="admReqTitle" style="margin-top:18px">Kelgan cheklar va kurslar</h4>
+        <input id="admSearchInput" placeholder="@username qidirish..." oninput="renderAdminRequests()" />
+        <div class="filters">
+          <button class="chip-btn on" data-filter="all" onclick="setReqFilter('all')">All</button>
+          <button class="chip-btn" data-filter="pending" onclick="setReqFilter('pending')">Pending</button>
+          <button class="chip-btn" data-filter="approved" onclick="setReqFilter('approved')">Approved</button>
+          <button class="chip-btn" data-filter="rejected" onclick="setReqFilter('rejected')">Rejected</button>
+        </div>
         <div id="adminRequests"></div>
       </div>
     </div>
   </section>
 </div>
 
-<!-- 5-TAB BOTTOM NAV -->
 <nav class="nav">
   <div class="nav-in">
     <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
@@ -352,22 +374,26 @@
   </div>
 </nav>
 
-<!-- LESSON / PDF MODAL -->
 <div id="pdfModal" class="modal">
   <div class="modal-top">
     <b id="pdfTitle">Darslik</b>
     <div class="row">
-      <a id="pdfExternal" target="_blank" style="color:#60A5FA;font-size:13px;text-decoration:none">Yangi oyna</a>
+      <a id="pdfExternal" target="_blank" rel="noopener noreferrer" style="color:#60A5FA;font-size:13px;text-decoration:none">Yangi oyna</a>
       <button id="closePdfBtn" class="btn btn-ghost" onclick="closePdfModal()">Yopish</button>
     </div>
   </div>
-  <iframe id="pdfFrame"></iframe>
+  <iframe id="pdfFrame" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
 </div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script>
 const SUPABASE_URL = "https://dvqbcjvqqistqbmwghpm.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_cF-iw-8xeOPE0C1kTcJvPQ_ZP_uDjBF";
 const ADMIN_USERNAME = "abthe01";
+const CACHE_KEY = "scelix_state_cache_v1";
+const MAX_IMG_BYTES = 5 * 1024 * 1024;
+const MAX_PDF_BYTES = 15 * 1024 * 1024;
 
 const I18N = {
   uz: {
@@ -381,7 +407,8 @@ const I18N = {
     benefitItem1: "Bosqichma-bosqich kundalik mashqlar va texnikalar",
     benefitItem2: "Teri, soch, nigoh va jag‘ chizig‘i bo‘yicha aniq tartib",
     benefitItem3: "Ko‘chirib olinadigan PDF darslik va eslatmalar",
-    noPreviewPdf: "Bu bo‘limga hali PDF ulanmagan. Admin paneldan qo‘shing.",
+    noPreviewPdf: "Bu bo‘limga hali PDF ulanmagan.",
+    noLessonPdf: "Bu kursga hali darslik havolasi ulanmagan.",
     trustTitle: "10,000+ foydalanuvchi",
     trustBadge: "Ishonchli",
     trustSub: "Tasdiqlangan natijalar va darsliklar",
@@ -390,11 +417,13 @@ const I18N = {
     totalLabel: "4 ta kurs jami narxi:",
     coursesHint: "Kursni tanlab «Sotib olish» ni bossangiz, to‘lov oynasi ochiladi.",
     lblCourse: "Kurs", lblPrice: "Narxi", lblCard: "Karta", lblSample: "Chek namunasi:",
+    copyCard: "Nusxalash", copiedCard: "Nusxalandi",
     close: "Yopish", submitReceipt: "Chek yuborish", uploading: "Yuklanmoqda...",
+    selectReceipt: "Chek rasmini tanlang.", receiptSent: "Chek yuborildi. Admin tasdiqlashini kuting.",
     openLesson: "Darslikni ochish →", buyOrEnter: "Sotib olish", openBadge: "Ochiq",
-    lessonsWord: "dars", daysWord: "kun",
+    lessonsWord: "dars", daysWord: "kun", daysLeft: "kun qoldi",
     historyHeading: "To‘lovlar tarixi", historyEmpty: "To‘lovlar tarixi bo‘sh.",
-    profileHeading: "Profil", save: "Saqlash",
+    profileHeading: "Profil", save: "Saqlash", saved: "Saqlandi.",
     supportHeading: "Yordam",
     adminLabel: "Telegram administrator: @abthe01",
     supportDesc: "To‘lov cheki yuborilgach, admin tasdiqlagan kurs darsligi ochiladi.",
@@ -408,9 +437,9 @@ const I18N = {
     admSampleTitle: "Chek namunasi rasmi", admSaveSample: "Namunani saqlash",
     admCourseTitle: "Kurs rasm, narx, tavsif va darslik/PDF", admSaveCourse: "Kurs ma’lumotlarini saqlash",
     admReqTitle: "Kelgan cheklar va kurslar", admNoReq: "So‘rovlar yo‘q.",
-    approve30: "✓ +30 kun", reject: "✕ Rad etish", som: "so‘m",
-    sampleSaved: "Chek namunasi saqlandi.",
-    sampleMissing: "Avval rasm tanlang yoki URL kiriting.",
+    reject: "✕ Rad etish", som: "so‘m",
+    badUrl: "Faqat https:// yoki http:// havola kiriting.",
+    badFile: "Ruxsat etilmagan fayl turi yoki hajmi katta.",
     courseSub: {
       hairmaxxing: "Qalinroq va mustahkam sochlar.",
       eyemaxxing: "Aniq va jozibador nigoh.",
@@ -422,11 +451,7 @@ const I18N = {
       { chip: "O‘Z USTIDA ISHLASH", title: "O‘ZINGIZNING ENG YAXSHI VERSIYANGIZGA AYLANING.", desc: "Bilim. Intizom. Davomiylik. Yo‘lingiz shu yerdan boshlanadi.", btn: "Scelixlooks’ga qo‘shilish →" },
       { chip: "TERI PARVARISHI", title: "SOG‘LOM TERI. O‘ZIGA ISHONGAN SIZ.", desc: "Teri parvarishi fanini o‘rganing va kundalik rutinani tuzing.", btn: "Skincare’ni ochish →" }
     ],
-    bannerOpts: [
-      "1-banner — Ko‘rinishni yaxshilash",
-      "2-banner — O‘z ustida ishlash",
-      "3-banner — Teri parvarishi"
-    ]
+    bannerOpts: ["1-banner — Ko‘rinishni yaxshilash", "2-banner — O‘z ustida ishlash", "3-banner — Teri parvarishi"]
   },
   en: {
     brandSub: "PREMIUM APPEARANCE SYSTEM",
@@ -439,7 +464,8 @@ const I18N = {
     benefitItem1: "Step-by-step daily routines and techniques",
     benefitItem2: "Clear protocol for skin, hair, eyes & jawline",
     benefitItem3: "Downloadable PDF guide and checklists",
-    noPreviewPdf: "No PDF attached yet. Add it in Admin Panel.",
+    noPreviewPdf: "No PDF attached to this section yet.",
+    noLessonPdf: "No lesson link attached to this course yet.",
     trustTitle: "Join 10,000+ users",
     trustBadge: "Verified",
     trustSub: "Trusted results and verified lessons",
@@ -448,11 +474,13 @@ const I18N = {
     totalLabel: "Total for 4 courses:",
     coursesHint: "Select a course and tap Buy to open checkout.",
     lblCourse: "Course", lblPrice: "Price", lblCard: "Card", lblSample: "Receipt sample:",
+    copyCard: "Copy", copiedCard: "Copied",
     close: "Close", submitReceipt: "Submit receipt", uploading: "Uploading...",
+    selectReceipt: "Select a receipt image.", receiptSent: "Receipt submitted. Waiting for admin approval.",
     openLesson: "Open lesson →", buyOrEnter: "Buy", openBadge: "Open",
-    lessonsWord: "lessons", daysWord: "days",
+    lessonsWord: "lessons", daysWord: "days", daysLeft: "days left",
     historyHeading: "Payment History", historyEmpty: "No payment history yet.",
-    profileHeading: "Profile", save: "Save",
+    profileHeading: "Profile", save: "Save", saved: "Saved.",
     supportHeading: "Support",
     adminLabel: "Telegram administrator: @abthe01",
     supportDesc: "Once your receipt is approved by admin, the course lesson unlocks.",
@@ -466,9 +494,9 @@ const I18N = {
     admSampleTitle: "Receipt sample image", admSaveSample: "Save sample",
     admCourseTitle: "Course image, price, description & lesson/PDF", admSaveCourse: "Save course info",
     admReqTitle: "Submitted receipts & courses", admNoReq: "No requests.",
-    approve30: "✓ +30 days", reject: "✕ Reject", som: "UZS",
-    sampleSaved: "Receipt sample saved.",
-    sampleMissing: "Select an image file or enter a URL first.",
+    reject: "✕ Reject", som: "UZS",
+    badUrl: "Enter a valid https:// or http:// URL.",
+    badFile: "Unsupported file type or size too large.",
     courseSub: {
       hairmaxxing: "Stronger, thicker, healthier hair.",
       eyemaxxing: "Sharper, deeper, more attractive eyes.",
@@ -480,21 +508,9 @@ const I18N = {
       { chip: "SELF IMPROVEMENT", title: "BECOME THE BEST VERSION OF YOURSELF.", desc: "Knowledge. Discipline. Consistency. Your journey starts here.", btn: "Join Scelixlooks →" },
       { chip: "SKINCARE", title: "HEALTHY SKIN. CONFIDENT YOU.", desc: "Learn the science of skincare and build your daily routine.", btn: "Discover Skincare →" }
     ],
-    bannerOpts: [
-      "Banner 1 — Looks Maximization",
-      "Banner 2 — Self Improvement",
-      "Banner 3 — Skincare"
-    ]
+    bannerOpts: ["Banner 1 — Looks Maximization", "Banner 2 — Self Improvement", "Banner 3 — Skincare"]
   }
 };
-
-const tg = window.Telegram?.WebApp;
-try { tg?.ready(); tg?.expand(); } catch (_) {}
-const tgUser = tg?.initDataUnsafe?.user;
-const urlUser = new URLSearchParams(location.search).get("u");
-const currentUsername = (tgUser?.username || urlUser || "mehmon").toLowerCase().replace(/^@/, "");
-const currentName = localStorage.getItem("scelix_name_" + currentUsername) || tgUser?.first_name || currentUsername;
-const isAdmin = currentUsername === ADMIN_USERNAME;
 
 const DEFAULT_COURSES = [
   { key: "hairmaxxing", title: "Hairmaxxing", sub: "", price: 25000, lessons: 30, days: 30, image: "", pdfUrl: "" },
@@ -503,9 +519,18 @@ const DEFAULT_COURSES = [
   { key: "jawline", title: "Jawline", sub: "", price: 49000, lessons: 30, days: 30, image: "", pdfUrl: "" }
 ];
 
-let lang = localStorage.getItem("scelix_lang") || "uz";
+const tg = window.Telegram?.WebApp;
+try { tg?.ready(); tg?.expand(); } catch (_) {}
+const tgUser = tg?.initDataUnsafe?.user;
+const currentUsername = (tgUser?.username || "guest").toLowerCase().replace(/^@/, "");
+const currentName = localStorage.getItem("scelix_name_" + currentUsername) || tgUser?.first_name || currentUsername;
+const isAdmin = Boolean(tgUser?.username) && currentUsername === ADMIN_USERNAME;
+
+let lang = localStorage.getItem("scelix_lang") === "en" ? "en" : "uz";
 let slideIdx = 0;
 let selectedCourseKey = "eyemaxxing";
+let reqFilter = "all";
+let toastTimer = null;
 let state = {
   cardNumber: "8600 0000 0000 0000",
   brandLogo: "",
@@ -516,29 +541,56 @@ let state = {
   requests: []
 };
 
-function setLang(next) {
-  lang = next === "en" ? "en" : "uz";
-  localStorage.setItem("scelix_lang", lang);
-  document.documentElement.lang = lang;
-  render();
+function haptic(style = "light") {
+  try { tg?.HapticFeedback?.impactOccurred(style); } catch (_) {}
+}
+function toast(msg, isErr = false) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.className = "toast show" + (isErr ? " err" : "");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.className = "toast"; }, 2600);
+}
+function escapeHtml(s) {
+  return String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+}
+function safeUrl(u) {
+  if (!u) return "";
+  try {
+    const parsed = new URL(u);
+    return (parsed.protocol === "https:" || parsed.protocol === "http:") ? parsed.href : "";
+  } catch (_) { return ""; }
+}
+function validateFile(file, kind) {
+  if (!file) return false;
+  if (kind === "pdf") {
+    const okType = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+    return okType && file.size <= MAX_PDF_BYTES;
+  }
+  return ["image/jpeg","image/png","image/webp"].includes(file.type) && file.size <= MAX_IMG_BYTES;
 }
 function formatMoney(n) {
   return Number(n || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " " + I18N[lang].som;
 }
-function setSlide(i) {
-  slideIdx = (i + 3) % 3;
+
+function setLang(next) {
+  lang = next === "en" ? "en" : "uz";
+  localStorage.setItem("scelix_lang", lang);
+  document.documentElement.lang = lang;
+  haptic("light");
+  renderStaticTexts();
   renderHero();
+  renderCourses();
+  renderHistory();
+  if (isAdmin) renderAdminRequests();
 }
-function onHeroAction() {
-  if (slideIdx === 2) onCourseClick("skincare");
-  else switchTab("courses");
+function setSlide(i) { slideIdx = (i + 3) % 3; haptic("light"); renderHero(); }
+function onHeroAction() { haptic("medium"); if (slideIdx === 2) onCourseClick("skincare"); else switchTab("courses"); }
+function setReqFilter(f) {
+  reqFilter = f;
+  document.querySelectorAll(".filters .chip-btn").forEach(b => b.classList.toggle("on", b.dataset.filter === f));
+  renderAdminRequests();
 }
-setInterval(() => {
-  if (!document.getElementById("tab-home").classList.contains("hidden")) {
-    slideIdx = (slideIdx + 1) % 3;
-    renderHero();
-  }
-}, 5000);
 
 function courseIconSvg(key) {
   if (key === "hairmaxxing") return `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18"/><path d="M7 6c0 5 10 5 10 12"/></svg>`;
@@ -548,40 +600,25 @@ function courseIconSvg(key) {
 }
 
 function switchTab(tab) {
+  haptic("light");
   ["home","courses","history","profile","support"].forEach(t => {
     document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
   });
   document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function sbHeaders(extra = {}) {
   return { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, ...extra };
 }
-async function sbSelect(table, q = "") {
-  const r = await fetch(`${SUPABASE_URL}/rest/v1/${table}${q}`, { headers: sbHeaders() });
+async function sbFetch(path, opts = {}) {
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, { ...opts, headers: sbHeaders(opts.headers || {}) });
   if (!r.ok) throw new Error(await r.text());
   return r.json();
 }
-async function sbUpsert(table, body) {
-  const r = await fetch(`${SUPABASE_URL}/rest/v1/${table}`, {
-    method: "POST",
-    headers: sbHeaders({ "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=representation" }),
-    body: JSON.stringify(body)
-  });
-  if (!r.ok) throw new Error(await r.text());
-  return r.json();
-}
-async function sbPatch(table, filter, body) {
-  const r = await fetch(`${SUPABASE_URL}/rest/v1/${table}?${filter}`, {
-    method: "PATCH",
-    headers: sbHeaders({ "Content-Type": "application/json", Prefer: "return=representation" }),
-    body: JSON.stringify(body)
-  });
-  if (!r.ok) throw new Error(await r.text());
-  return r.json();
-}
-async function uploadFile(file, folder) {
-  const ext = (file.name.split(".").pop() || "bin").toLowerCase();
+async function uploadFile(file, folder, kind = "img") {
+  if (!validateFile(file, kind)) throw new Error(I18N[lang].badFile);
+  const ext = (file.name.split(".").pop() || "bin").toLowerCase().replace(/[^a-z0-9]/g, "");
   const path = `${folder}/${currentUsername}_${Date.now()}.${ext}`;
   const r = await fetch(`${SUPABASE_URL}/storage/v1/object/receipts/${path}`, {
     method: "POST",
@@ -592,79 +629,85 @@ async function uploadFile(file, folder) {
   return `${SUPABASE_URL}/storage/v1/object/public/receipts/${path}`;
 }
 
-async function syncFromSupabase() {
+function loadCache() {
+  try {
+    const raw = localStorage.getItem(CACHE_KEY);
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === "object") state = { ...state, ...parsed };
+  } catch (_) {}
+}
+function saveCache() {
+  try { localStorage.setItem(CACHE_KEY, JSON.stringify(state)); } catch (_) {}
+}
+
+async function syncFromSupabase(showToast = false) {
   try {
     const [settings, reqs] = await Promise.all([
-      sbSelect("course_settings", "?id=eq.main&select=*"),
-      sbSelect("course_requests", "?select=*&order=created_at.desc")
+      sbFetch("course_settings?id=eq.main&select=*"),
+      sbFetch("course_requests?select=*&order=created_at.desc")
     ]);
     if (settings?.[0]) {
       const s = settings[0];
       state.cardNumber = s.card_number || state.cardNumber;
-      if (Array.isArray(s.lessons)) {
-        const metaObj = s.lessons.find(x => x && x._meta);
-        if (metaObj) {
-          state.brandLogo = metaObj.brandLogo || "";
-          if (metaObj.sampleReceipt) state.sampleReceipt = metaObj.sampleReceipt;
-          if (metaObj.previewPdf) state.previewPdf = metaObj.previewPdf;
-          if (Array.isArray(metaObj.banners)) {
-            state.banners = [0,1,2].map(i => ({ image: metaObj.banners[i]?.image || "" }));
-          }
-          if (Array.isArray(metaObj.courses)) {
-            state.courses = DEFAULT_COURSES.map(dc => {
-              const saved = metaObj.courses.find(mc => mc.key === dc.key) || {};
-              return { ...dc, ...saved, price: Number(saved.price ?? dc.price) };
-            });
-          }
+      const meta = Array.isArray(s.lessons) ? s.lessons.find(x => x && x._meta) : null;
+      if (meta) {
+        state.brandLogo = safeUrl(meta.brandLogo || "");
+        state.previewPdf = safeUrl(meta.previewPdf || "");
+        state.sampleReceipt = safeUrl(meta.sampleReceipt || "");
+        if (Array.isArray(meta.banners)) state.banners = [0,1,2].map(i => ({ image: safeUrl(meta.banners[i]?.image || "") }));
+        if (Array.isArray(meta.courses)) {
+          state.courses = DEFAULT_COURSES.map(dc => {
+            const saved = meta.courses.find(mc => mc.key === dc.key) || {};
+            return { ...dc, ...saved, price: Number(saved.price ?? dc.price), image: safeUrl(saved.image || ""), pdfUrl: safeUrl(saved.pdfUrl || "") };
+          });
         }
       }
-      if (s.hero_image && !state.banners[0]?.image) state.banners[0].image = s.hero_image;
+      if (s.hero_image && !state.banners[0]?.image) state.banners[0].image = safeUrl(s.hero_image);
     }
     state.requests = (reqs || []).map(r => {
-      const parts = (r.name || "").split(" | ");
-      const courseKey = (parts[1] || "eyemaxxing").toLowerCase();
-      const courseObj = state.courses.find(c => c.key === courseKey) || DEFAULT_COURSES[1];
+      const key = ((r.name || "").split(" | ")[1] || "eyemaxxing").toLowerCase();
+      const courseObj = state.courses.find(c => c.key === key) || DEFAULT_COURSES[1];
       return {
-        id: r.id, username: r.username, courseKey,
+        id: r.id, username: r.username, courseKey: key,
         courseTitle: courseObj.title, coursePrice: courseObj.price,
-        receiptUrl: r.receipt_url, status: r.status,
+        receiptUrl: safeUrl(r.receipt_url || ""), status: r.status,
         expiresAt: Number(r.expires_at || 0), createdAt: Number(r.created_at || 0)
       };
     });
-  } catch (e) { console.error(e); }
-  render();
+    saveCache();
+    renderAll();
+    if (showToast) toast(I18N[lang].saved);
+  } catch (e) {
+    console.error(e);
+    if (showToast) toast(e.message, true);
+  }
 }
 
-function hasCourseAccess(courseKey) {
-  if (currentUsername === ADMIN_USERNAME) return true;
-  return state.requests.some(r =>
-    r.username === currentUsername && r.courseKey === courseKey &&
-    r.status === "approved" && r.expiresAt > Date.now()
-  );
+function hasCourseAccess(key) {
+  if (isAdmin) return true;
+  return state.requests.some(r => r.username === currentUsername && r.courseKey === key && r.status === "approved" && r.expiresAt > Date.now());
 }
-
-function openPreviewPdf() {
-  if (!state.previewPdf) return alert(I18N[lang].noPreviewPdf);
-  document.getElementById("pdfTitle").textContent = I18N[lang].benefitTitle;
-  document.getElementById("pdfExternal").href = state.previewPdf;
-  document.getElementById("pdfFrame").src = state.previewPdf;
+function openModalUrl(title, url) {
+  const safe = safeUrl(url);
+  if (!safe) return false;
+  document.getElementById("pdfTitle").textContent = title;
+  document.getElementById("pdfExternal").href = safe;
+  document.getElementById("pdfFrame").src = safe;
   document.getElementById("pdfModal").classList.add("open");
+  return true;
 }
-
-function onCourseClick(courseKey) {
-  const c = state.courses.find(x => x.key === courseKey);
+function openPreviewPdf() {
+  if (!openModalUrl(I18N[lang].benefitTitle, state.previewPdf)) toast(I18N[lang].noPreviewPdf, true);
+}
+function onCourseClick(key) {
+  const c = state.courses.find(x => x.key === key);
   if (!c) return;
-  selectedCourseKey = courseKey;
-
-  if (hasCourseAccess(courseKey)) {
-    if (!c.pdfUrl) return alert(lang === "en" ? "No lesson link attached yet." : "Bu kursga hali darslik havolasi ulanmagan.");
-    document.getElementById("pdfTitle").textContent = c.title;
-    document.getElementById("pdfExternal").href = c.pdfUrl;
-    document.getElementById("pdfFrame").src = c.pdfUrl;
-    document.getElementById("pdfModal").classList.add("open");
+  selectedCourseKey = key;
+  if (hasCourseAccess(key)) {
+    if (!openModalUrl(c.title, c.pdfUrl)) toast(I18N[lang].noLessonPdf, true);
     return;
   }
-
   switchTab("courses");
   document.getElementById("checkoutCourseName").textContent = c.title;
   document.getElementById("checkoutCoursePrice").textContent = formatMoney(c.price);
@@ -674,94 +717,119 @@ function closePdfModal() {
   document.getElementById("pdfModal").classList.remove("open");
   document.getElementById("pdfFrame").src = "";
 }
+function copyCard() {
+  navigator.clipboard?.writeText(state.cardNumber).catch(() => {});
+  haptic("light");
+  toast(I18N[lang].copiedCard);
+}
+function previewReceiptFile() {
+  const f = document.getElementById("receiptFile").files[0];
+  const img = document.getElementById("receiptPreviewImg");
+  if (!f || !validateFile(f, "img")) { img.classList.add("hidden"); return; }
+  img.src = URL.createObjectURL(f);
+  img.classList.remove("hidden");
+}
 
 async function submitReceipt() {
   const f = document.getElementById("receiptFile").files[0];
-  if (!f) return alert(lang === "en" ? "Select a receipt image." : "Chek rasmini tanlang.");
+  if (!f) return toast(I18N[lang].selectReceipt, true);
   const btn = document.getElementById("submitReceiptBtn");
   btn.disabled = true; btn.textContent = I18N[lang].uploading;
   try {
-    const url = await uploadFile(f, "submissions");
-    await sbUpsert("course_requests", {
-      id: "req_" + Date.now(), username: currentUsername,
-      name: `${currentName} | ${selectedCourseKey}`,
-      receipt_url: url, status: "pending", expires_at: 0, created_at: Date.now()
+    const url = await uploadFile(f, "submissions", "img");
+    await sbFetch("course_requests", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=representation" },
+      body: JSON.stringify({
+        id: "req_" + Date.now(), username: currentUsername,
+        name: `${currentName} | ${selectedCourseKey}`,
+        receipt_url: url, status: "pending", expires_at: 0, created_at: Date.now()
+      })
     });
     document.getElementById("receiptFile").value = "";
+    document.getElementById("receiptPreviewImg").classList.add("hidden");
     document.getElementById("checkoutCard").classList.add("hidden");
     await syncFromSupabase();
+    toast(I18N[lang].receiptSent);
     switchTab("history");
-  } catch (e) { alert("Error: " + e.message); }
+  } catch (e) { toast(e.message, true); }
   finally { btn.disabled = false; btn.textContent = I18N[lang].submitReceipt; }
 }
 
-async function saveSettingsPayload() {
-  const metaPayload = [{
-    _meta: true,
-    brandLogo: state.brandLogo,
-    sampleReceipt: state.sampleReceipt,
-    previewPdf: state.previewPdf,
-    banners: state.banners,
-    courses: state.courses
-  }];
-  await sbUpsert("course_settings", { id: "main", card_number: state.cardNumber, hero_image: state.banners[0]?.image || "", lessons: metaPayload });
-  await syncFromSupabase();
-}
-async function saveCard() {
-  const v = document.getElementById("cardInput").value.trim();
-  if (!v) return; state.cardNumber = v; await saveSettingsPayload();
-}
-async function saveBrandLogo() {
-  const f = document.getElementById("brandLogoFileInput").files[0];
-  const url = document.getElementById("brandLogoUrlInput").value.trim();
-  if (!f && !url) return;
+async function saveSettings(patchFn) {
   try {
-    state.brandLogo = f ? await uploadFile(f, "brand_logo") : url;
-    document.getElementById("brandLogoFileInput").value = "";
-    await saveSettingsPayload();
-  } catch (e) { alert("Logo xato: " + e.message); }
+    await patchFn();
+    const meta = [{ _meta: true, brandLogo: state.brandLogo, previewPdf: state.previewPdf, sampleReceipt: state.sampleReceipt, banners: state.banners, courses: state.courses }];
+    await sbFetch("course_settings", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Prefer: "resolution=merge-duplicates,return=representation" },
+      body: JSON.stringify({ id: "main", card_number: state.cardNumber, hero_image: state.banners[0]?.image || "", lessons: meta })
+    });
+    await syncFromSupabase(true);
+  } catch (e) { toast(e.message, true); }
 }
-async function clearBrandLogo() {
-  state.brandLogo = "";
-  document.getElementById("brandLogoUrlInput").value = "";
-  document.getElementById("brandLogoFileInput").value = "";
-  await saveSettingsPayload();
+function pickUrlOrFile(urlId, fileId, folder, kind = "img") {
+  const f = document.getElementById(fileId).files[0];
+  const rawUrl = document.getElementById(urlId).value.trim();
+  if (f) return uploadFile(f, folder, kind);
+  const safe = safeUrl(rawUrl);
+  if (rawUrl && !safe) throw new Error(I18N[lang].badUrl);
+  return Promise.resolve(safe);
 }
-async function savePreviewPdf() {
-  const f = document.getElementById("previewPdfFileInput").files[0];
-  const url = document.getElementById("previewPdfUrlInput").value.trim();
-  if (!f && !url) return;
+
+const saveCard = () => saveSettings(async () => { const v = document.getElementById("cardInput").value.trim(); if (v) state.cardNumber = v; });
+const saveBrandLogo = () => saveSettings(async () => { state.brandLogo = await pickUrlOrFile("brandLogoUrlInput", "brandLogoFileInput", "brand_logo"); document.getElementById("brandLogoFileInput").value = ""; });
+const clearBrandLogo = () => saveSettings(async () => { state.brandLogo = ""; document.getElementById("brandLogoUrlInput").value = ""; });
+const savePreviewPdf = () => saveSettings(async () => { state.previewPdf = await pickUrlOrFile("previewPdfUrlInput", "previewPdfFileInput", "preview_pdf", "pdf"); document.getElementById("previewPdfFileInput").value = ""; });
+const saveSampleReceipt = () => saveSettings(async () => { state.sampleReceipt = await pickUrlOrFile("sampleUrlInput", "sampleFileInput", "samples"); document.getElementById("sampleFileInput").value = ""; });
+const saveBannerImage = () => saveSettings(async () => {
+  const idx = Number(document.getElementById("editBannerIdx").value || 0);
+  state.banners[idx].image = await pickUrlOrFile("editBannerUrl", "editBannerFile", "banner_" + idx);
+  document.getElementById("editBannerFile").value = "";
+});
+const saveCourseAsset = () => saveSettings(async () => {
+  const key = document.getElementById("editCourseKey").value;
+  const price = Number(document.getElementById("editCoursePrice").value);
+  const sub = document.getElementById("editCourseDesc").value.trim();
+  const pdfRaw = document.getElementById("editCoursePdfUrl").value.trim();
+  const pdfUrl = pdfRaw ? safeUrl(pdfRaw) : "";
+  if (pdfRaw && !pdfUrl) throw new Error(I18N[lang].badUrl);
+  const image = await pickUrlOrFile("editCourseImgUrl", "editCourseImgFile", "courses_" + key);
+  document.getElementById("editCourseImgFile").value = "";
+  state.courses = state.courses.map(c => c.key === key ? { ...c, price: price > 0 ? price : c.price, sub, image, pdfUrl } : c);
+});
+
+async function approveReq(id, days) {
+  const req = state.requests.find(r => r.id === id);
+  if (!req) return;
+  const expires_at = Math.max(Date.now(), req.expiresAt || 0) + days * 86400000;
   try {
-    state.previewPdf = f ? await uploadFile(f, "preview_pdf") : url;
-    document.getElementById("previewPdfFileInput").value = "";
-    await saveSettingsPayload();
-  } catch (e) { alert("PDF xato: " + e.message); }
+    await sbFetch(`course_requests?id=eq.${encodeURIComponent(id)}`, {
+      method: "PATCH", headers: { "Content-Type": "application/json", Prefer: "return=representation" },
+      body: JSON.stringify({ status: "approved", expires_at })
+    });
+    await syncFromSupabase(true);
+  } catch (e) { toast(e.message, true); }
+}
+async function rejectReq(id) {
+  try {
+    await sbFetch(`course_requests?id=eq.${encodeURIComponent(id)}`, {
+      method: "PATCH", headers: { "Content-Type": "application/json", Prefer: "return=representation" },
+      body: JSON.stringify({ status: "rejected" })
+    });
+    await syncFromSupabase(true);
+  } catch (e) { toast(e.message, true); }
+}
+function saveProfile() {
+  const v = document.getElementById("profileInput").value.trim();
+  if (!v) return;
+  localStorage.setItem("scelix_name_" + currentUsername, v);
+  toast(I18N[lang].saved);
+  setTimeout(() => location.reload(), 400);
 }
 function fillBannerEditor() {
   const idx = Number(document.getElementById("editBannerIdx").value || 0);
   document.getElementById("editBannerUrl").value = state.banners[idx]?.image || "";
-}
-async function saveBannerImage() {
-  const idx = Number(document.getElementById("editBannerIdx").value || 0);
-  const f = document.getElementById("editBannerFile").files[0];
-  const url = document.getElementById("editBannerUrl").value.trim();
-  if (!f && !url) return;
-  try {
-    state.banners[idx].image = f ? await uploadFile(f, "banner_" + idx) : url;
-    document.getElementById("editBannerFile").value = "";
-    await saveSettingsPayload();
-  } catch (e) { alert("Banner xato: " + e.message); }
-}
-async function saveSampleReceipt() {
-  const f = document.getElementById("sampleFileInput").files[0];
-  const url = document.getElementById("sampleUrlInput").value.trim();
-  if (!f && !url) return alert(I18N[lang].sampleMissing);
-  try {
-    state.sampleReceipt = f ? await uploadFile(f, "samples") : url;
-    document.getElementById("sampleFileInput").value = "";
-    await saveSettingsPayload();
-    alert(I18N[lang].sampleSaved);
-  } catch (e) { alert("Namuna xato: " + e.message); }
 }
 function fillCourseEditor() {
   const key = document.getElementById("editCourseKey").value;
@@ -771,220 +839,125 @@ function fillCourseEditor() {
   document.getElementById("editCourseImgUrl").value = c.image || "";
   document.getElementById("editCoursePdfUrl").value = c.pdfUrl || "";
 }
-async function saveCourseAsset() {
-  const key = document.getElementById("editCourseKey").value;
-  const priceVal = Number(document.getElementById("editCoursePrice").value);
-  const subVal = document.getElementById("editCourseDesc").value.trim();
-  const f = document.getElementById("editCourseImgFile").files[0];
-  const imgUrl = document.getElementById("editCourseImgUrl").value.trim();
-  const pdfUrl = document.getElementById("editCoursePdfUrl").value.trim();
-  try {
-    const finalImg = f ? await uploadFile(f, "courses_" + key) : imgUrl;
-    document.getElementById("editCourseImgFile").value = "";
-    state.courses = state.courses.map(c => c.key === key ? {
-      ...c, price: Number.isFinite(priceVal) && priceVal > 0 ? priceVal : c.price,
-      sub: subVal, image: finalImg, pdfUrl
-    } : c);
-    await saveSettingsPayload();
-  } catch (e) { alert("Kurs xato: " + e.message); }
-}
-async function approveReq(id, days = 30) {
-  const req = state.requests.find(r => r.id === id);
-  if (!req) return;
-  const base = Math.max(Date.now(), req.expiresAt || 0);
-  await sbPatch("course_requests", `id=eq.${encodeURIComponent(id)}`, { status: "approved", expires_at: base + days * 86400000 });
-  await syncFromSupabase();
-}
-async function rejectReq(id) {
-  await sbPatch("course_requests", `id=eq.${encodeURIComponent(id)}`, { status: "rejected" });
-  await syncFromSupabase();
-}
-function saveProfile() {
-  const v = document.getElementById("profileInput").value.trim();
-  if (!v) return;
-  localStorage.setItem("scelix_name_" + currentUsername, v);
-  location.reload();
-}
-
-function renderBrandLogo() {
-  const img = document.getElementById("brandLogoImg");
-  const svg = document.getElementById("brandDefaultSvg");
-  if (state.brandLogo) {
-    img.src = state.brandLogo;
-    img.classList.remove("hidden");
-    svg.classList.add("hidden");
-  } else {
-    img.classList.add("hidden");
-    svg.classList.remove("hidden");
-  }
-}
 
 function renderHero() {
-  const t = I18N[lang];
-  const b = t.banners[slideIdx] || t.banners[0];
+  const b = I18N[lang].banners[slideIdx] || I18N[lang].banners[0];
   document.getElementById("heroChip").textContent = b.chip;
   document.getElementById("heroTitle").textContent = b.title;
   document.getElementById("heroDesc").textContent = b.desc;
   document.getElementById("heroBtn").textContent = b.btn;
   const img = document.getElementById("heroBannerImg");
   const src = state.banners[slideIdx]?.image || "";
-  if (src) { img.src = src; img.style.display = "block"; } else img.style.display = "none";
+  img.src = src; img.style.display = src ? "block" : "none";
   document.querySelectorAll("#heroDots button").forEach((btn, i) => btn.classList.toggle("on", i === slideIdx));
 }
 
-function render() {
+function renderStaticTexts() {
   const t = I18N[lang];
   document.getElementById("langUz").classList.toggle("active", lang === "uz");
   document.getElementById("langEn").classList.toggle("active", lang === "en");
+  const map = {
+    brandSub: t.brandSub, ourCoursesTitle: t.ourCoursesTitle, ourCoursesSub: t.ourCoursesSub, viewAllBtn: t.viewAll,
+    benefitTitle: t.benefitTitle, benefitSub: t.benefitSub, benefitPdfBtn: t.benefitPdfBtn,
+    benefitItem1: t.benefitItem1, benefitItem2: t.benefitItem2, benefitItem3: t.benefitItem3,
+    trustTitle: t.trustTitle, trustBadge: t.trustBadge, trustSub: t.trustSub,
+    coursesHeading: t.coursesHeading, backHomeBtn: t.backHome, totalLabel: t.totalLabel, coursesHint: t.coursesHint,
+    lblCourse: t.lblCourse, lblPrice: t.lblPrice, lblCard: t.lblCard, lblSample: t.lblSample,
+    copyCardBtn: t.copyCard, closeCheckoutBtn: t.close, submitReceiptBtn: t.submitReceipt,
+    historyHeading: t.historyHeading, profileHeading: t.profileHeading, saveProfileBtn: t.save,
+    supportHeading: t.supportHeading, adminLabel: t.adminLabel, supportDesc: t.supportDesc, supportLinkBtn: t.supportLink,
+    navHome: t.navHome, navCourses: t.navCourses, navHistory: t.navHistory, navProfile: t.navProfile, navSupport: t.navSupport,
+    pdfExternal: t.openExternal, closePdfBtn: t.close,
+    adminToggleBtn: t.admToggle, admCardTitle: t.admCardTitle, admSaveCardBtn: t.admSaveCard,
+    admLogoTitle: t.admLogoTitle, admSaveLogoBtn: t.admSaveLogo, admClearLogoBtn: t.admClearLogo,
+    admPreviewPdfTitle: t.admPreviewPdfTitle, admSavePreviewPdfBtn: t.admSavePreviewPdf,
+    admBannerTitle: t.admBannerTitle, admSaveBannerBtn: t.admSaveBanner,
+    admSampleTitle: t.admSampleTitle, admSaveSampleBtn: t.admSaveSample,
+    admCourseTitle: t.admCourseTitle, admSaveCourseBtn: t.admSaveCourse, admReqTitle: t.admReqTitle
+  };
+  Object.entries(map).forEach(([id, val]) => { const el = document.getElementById(id); if (el) el.textContent = val; });
+  const sel = document.getElementById("editBannerIdx");
+  const prev = sel.value || "0";
+  sel.innerHTML = t.bannerOpts.map((lbl, i) => `<option value="${i}">${escapeHtml(lbl)}</option>`).join("");
+  sel.value = prev;
+}
 
-  renderBrandLogo();
-  document.getElementById("brandSub").textContent = t.brandSub;
-  document.getElementById("ourCoursesTitle").textContent = t.ourCoursesTitle;
-  document.getElementById("ourCoursesSub").textContent = t.ourCoursesSub;
-  document.getElementById("viewAllBtn").textContent = t.viewAll;
-  document.getElementById("benefitTitle").textContent = t.benefitTitle;
-  document.getElementById("benefitSub").textContent = t.benefitSub;
-  document.getElementById("benefitPdfBtn").textContent = t.benefitPdfBtn;
-  document.getElementById("benefitItem1").textContent = t.benefitItem1;
-  document.getElementById("benefitItem2").textContent = t.benefitItem2;
-  document.getElementById("benefitItem3").textContent = t.benefitItem3;
-  document.getElementById("trustTitle").textContent = t.trustTitle;
-  document.getElementById("trustBadge").textContent = t.trustBadge;
-  document.getElementById("trustSub").textContent = t.trustSub;
-  document.getElementById("coursesHeading").textContent = t.coursesHeading;
-  document.getElementById("backHomeBtn").textContent = t.backHome;
-  document.getElementById("totalLabel").textContent = t.totalLabel;
-  const totalSum = state.courses.reduce((s, c) => s + Number(c.price || 0), 0);
-  document.getElementById("totalPriceVal").textContent = formatMoney(totalSum);
-  document.getElementById("coursesHint").textContent = t.coursesHint;
-  document.getElementById("lblCourse").textContent = t.lblCourse;
-  document.getElementById("lblPrice").textContent = t.lblPrice;
-  document.getElementById("lblCard").textContent = t.lblCard;
-  document.getElementById("lblSample").textContent = t.lblSample;
-  document.getElementById("closeCheckoutBtn").textContent = t.close;
-  document.getElementById("submitReceiptBtn").textContent = t.submitReceipt;
-  document.getElementById("historyHeading").textContent = t.historyHeading;
-  document.getElementById("profileHeading").textContent = t.profileHeading;
-  document.getElementById("saveProfileBtn").textContent = t.save;
-  document.getElementById("supportHeading").textContent = t.supportHeading;
-  document.getElementById("adminLabel").textContent = t.adminLabel;
-  document.getElementById("supportDesc").textContent = t.supportDesc;
-  document.getElementById("supportLinkBtn").textContent = t.supportLink;
-  document.getElementById("navHome").textContent = t.navHome;
-  document.getElementById("navCourses").textContent = t.navCourses;
-  document.getElementById("navHistory").textContent = t.navHistory;
-  document.getElementById("navProfile").textContent = t.navProfile;
-  document.getElementById("navSupport").textContent = t.navSupport;
-  document.getElementById("pdfExternal").textContent = t.openExternal;
-  document.getElementById("closePdfBtn").textContent = t.close;
-
-  const bannerSel = document.getElementById("editBannerIdx");
-  if (bannerSel) {
-    const prevIdx = bannerSel.value || "0";
-    bannerSel.innerHTML = t.bannerOpts.map((label, i) => `<option value="${i}">${label}</option>`).join("");
-    bannerSel.value = prevIdx;
-  }
-
-  renderHero();
-
+function renderCourses() {
+  const t = I18N[lang];
+  document.getElementById("totalPriceVal").textContent = formatMoney(state.courses.reduce((s, c) => s + Number(c.price || 0), 0));
   document.getElementById("homeCoursesGrid").innerHTML = state.courses.map(c => {
-    const desc = c.sub || t.courseSub[c.key] || "";
-    return `<div class="c-tile" onclick="onCourseClick('${c.key}')">
-      ${c.image ? `<img src="${c.image}" alt="${c.title}" onerror="this.remove()" />` : ""}
-      <div class="c-tile-ov">
-        <div class="c-badge">${courseIconSvg(c.key)}</div>
-        <div>
-          <div class="c-title">${c.title}</div>
-          <div class="c-sub">${desc}</div>
-          <div class="c-price">${formatMoney(c.price)}</div>
-          <div class="c-foot"><span>${c.lessons} ${t.lessonsWord} • ${c.days} ${t.daysWord}</span><span class="c-go">→</span></div>
-        </div>
-      </div>
-    </div>`;
+    const desc = escapeHtml(c.sub || t.courseSub[c.key] || "");
+    const img = c.image ? `<img src="${escapeHtml(c.image)}" alt="${escapeHtml(c.title)}" onerror="this.remove()" />` : "";
+    return `<div class="c-tile" onclick="onCourseClick('${c.key}')">${img}<div class="c-tile-ov"><div class="c-badge">${courseIconSvg(c.key)}</div><div><div class="c-title">${escapeHtml(c.title)}</div><div class="c-sub">${desc}</div><div class="c-price">${formatMoney(c.price)}</div><div class="c-foot"><span>${c.lessons} ${t.lessonsWord} • ${c.days} ${t.daysWord}</span><span class="c-go">→</span></div></div></div></div>`;
   }).join("");
 
   document.getElementById("coursesList").innerHTML = state.courses.map(c => {
     const ok = hasCourseAccess(c.key);
-    const desc = c.sub || t.courseSub[c.key] || "";
-    return `<div class="course-row-card">
-      ${c.image ? `<img class="course-row-img" src="${c.image}" alt="${c.title}" onerror="this.remove()" />` : `<div class="course-row-img" style="display:grid;place-items:center">${courseIconSvg(c.key)}</div>`}
-      <div style="flex:1;min-width:0">
-        <div class="row"><b>${c.title}</b><span class="pill ${ok ? 'ok' : 'wait'}">${ok ? t.openBadge : formatMoney(c.price)}</span></div>
-        <div class="sub" style="font-size:12px">${desc}</div>
-        <button class="btn btn-pri" style="margin-top:8px;padding:8px 12px" onclick="onCourseClick('${c.key}')">${ok ? t.openLesson : t.buyOrEnter}</button>
-      </div>
-    </div>`;
+    const desc = escapeHtml(c.sub || t.courseSub[c.key] || "");
+    const thumb = c.image ? `<img class="course-row-img" src="${escapeHtml(c.image)}" alt="${escapeHtml(c.title)}" onerror="this.remove()" />` : `<div class="course-row-img" style="display:grid;place-items:center">${courseIconSvg(c.key)}</div>`;
+    return `<div class="course-row-card">${thumb}<div style="flex:1;min-width:0"><div class="row"><b>${escapeHtml(c.title)}</b><span class="pill ${ok ? "ok" : "wait"}">${ok ? t.openBadge : formatMoney(c.price)}</span></div><div class="sub" style="font-size:12px">${desc}</div><button class="btn btn-pri" style="margin-top:8px" onclick="onCourseClick('${c.key}')">${ok ? t.openLesson : t.buyOrEnter}</button></div></div>`;
   }).join("");
+}
+
+function renderHistory() {
+  const t = I18N[lang];
+  const mine = state.requests.filter(r => r.username === currentUsername);
+  document.getElementById("historyList").innerHTML = mine.length ? mine.map(r => {
+    const left = r.status === "approved" && r.expiresAt > Date.now() ? ` • ${Math.ceil((r.expiresAt - Date.now()) / 86400000)} ${t.daysLeft}` : "";
+    const cls = r.status === "approved" ? "ok" : r.status === "rejected" ? "no" : "wait";
+    return `<div class="card"><div class="row"><b>${escapeHtml(r.courseTitle)}</b><span class="pill ${cls}">${escapeHtml(r.status)}</span></div><div class="sub" style="margin-top:4px">${formatMoney(r.coursePrice)}${left}</div>${r.receiptUrl ? `<img class="sample-img" src="${escapeHtml(r.receiptUrl)}" alt="Receipt" onerror="this.remove()" />` : ""}</div>`;
+  }).join("") : `<div class="card sub">${t.historyEmpty}</div>`;
+}
+
+function renderAdminRequests() {
+  const t = I18N[lang];
+  const q = (document.getElementById("admSearchInput")?.value || "").trim().toLowerCase().replace(/^@/, "");
+  const list = state.requests.filter(r => (reqFilter === "all" || r.status === reqFilter) && (!q || r.username.toLowerCase().includes(q)));
+  document.getElementById("adminRequests").innerHTML = list.length ? list.map(r => {
+    const cls = r.status === "approved" ? "ok" : r.status === "rejected" ? "no" : "wait";
+    return `<div class="card"><div class="row"><div><b>@${escapeHtml(r.username)}</b> • <span style="color:#60A5FA;font-weight:700">${escapeHtml(r.courseTitle)}</span></div><span class="pill ${cls}">${escapeHtml(r.status)}</span></div><div class="sub" style="margin-top:4px">${t.lblPrice}: ${formatMoney(r.coursePrice)}</div>${r.receiptUrl ? `<img class="sample-img" src="${escapeHtml(r.receiptUrl)}" alt="Receipt" onerror="this.remove()" />` : ""}<div class="row" style="margin-top:10px"><button class="btn btn-ok" onclick="approveReq('${escapeHtml(r.id)}',7)">+7d</button><button class="btn btn-ok" onclick="approveReq('${escapeHtml(r.id)}',30)">+30d</button><button class="btn btn-ok" onclick="approveReq('${escapeHtml(r.id)}',90)">+90d</button><button class="btn btn-no" onclick="rejectReq('${escapeHtml(r.id)}')">${t.reject}</button></div></div>`;
+  }).join("") : `<div class="sub" style="margin-top:8px">${t.admNoReq}</div>`;
+}
+
+function renderAll() {
+  renderStaticTexts();
+  renderHero();
+  renderCourses();
+  renderHistory();
+
+  const logoImg = document.getElementById("brandLogoImg");
+  const logoSvg = document.getElementById("brandDefaultSvg");
+  if (state.brandLogo) { logoImg.src = state.brandLogo; logoImg.classList.remove("hidden"); logoSvg.classList.add("hidden"); }
+  else { logoImg.classList.add("hidden"); logoSvg.classList.remove("hidden"); }
 
   document.getElementById("cardNum").textContent = state.cardNumber;
   const sampleWrap = document.getElementById("sampleReceiptWrap");
   if (state.sampleReceipt) { sampleWrap.classList.remove("hidden"); document.getElementById("sampleReceiptImg").src = state.sampleReceipt; }
   else sampleWrap.classList.add("hidden");
 
-  const mine = state.requests.filter(r => r.username === currentUsername);
-  document.getElementById("historyList").innerHTML = mine.length ? mine.map(r => `
-    <div class="card">
-      <div class="row"><b>${r.courseTitle}</b><span class="pill ${r.status === 'approved' ? 'ok' : r.status === 'rejected' ? 'no' : 'wait'}">${r.status}</span></div>
-      <div class="sub" style="margin-top:4px">${r.createdAt ? new Date(r.createdAt).toLocaleString(lang === "en" ? "en-US" : "uz-UZ") : ""} • ${formatMoney(r.coursePrice)}</div>
-      ${r.receiptUrl ? `<img class="sample-img" src="${r.receiptUrl}" alt="Receipt" />` : ""}
-    </div>
-  `).join("") : `<div class="card sub">${t.historyEmpty}</div>`;
-
   document.getElementById("profileName").textContent = currentName;
   document.getElementById("profileHandle").textContent = "@" + currentUsername;
   if (document.activeElement?.id !== "profileInput") document.getElementById("profileInput").value = currentName;
 
   const adm = document.getElementById("adminCard");
+  adm.classList.toggle("hidden", !isAdmin);
   if (isAdmin) {
-    adm.classList.remove("hidden");
-    document.getElementById("adminToggleBtn").textContent = t.admToggle;
-    document.getElementById("admCardTitle").textContent = t.admCardTitle;
-    document.getElementById("admSaveCardBtn").textContent = t.admSaveCard;
-    document.getElementById("admLogoTitle").textContent = t.admLogoTitle;
-    document.getElementById("admSaveLogoBtn").textContent = t.admSaveLogo;
-    document.getElementById("admClearLogoBtn").textContent = t.admClearLogo;
-    document.getElementById("admPreviewPdfTitle").textContent = t.admPreviewPdfTitle;
-    document.getElementById("admSavePreviewPdfBtn").textContent = t.admSavePreviewPdf;
-    document.getElementById("admBannerTitle").textContent = t.admBannerTitle;
-    document.getElementById("admSaveBannerBtn").textContent = t.admSaveBanner;
-    document.getElementById("admSampleTitle").textContent = t.admSampleTitle;
-    document.getElementById("admSaveSampleBtn").textContent = t.admSaveSample;
-    document.getElementById("admCourseTitle").textContent = t.admCourseTitle;
-    document.getElementById("admSaveCourseBtn").textContent = t.admSaveCourse;
-    document.getElementById("admReqTitle").textContent = t.admReqTitle;
-
     if (document.activeElement?.id !== "cardInput") document.getElementById("cardInput").value = state.cardNumber;
     if (document.activeElement?.id !== "brandLogoUrlInput") document.getElementById("brandLogoUrlInput").value = state.brandLogo;
     if (document.activeElement?.id !== "previewPdfUrlInput") document.getElementById("previewPdfUrlInput").value = state.previewPdf;
     if (document.activeElement?.id !== "sampleUrlInput") document.getElementById("sampleUrlInput").value = state.sampleReceipt;
-    const samplePrev = document.getElementById("admSamplePreview");
-    if (state.sampleReceipt) { samplePrev.src = state.sampleReceipt; samplePrev.classList.remove("hidden"); }
-    else samplePrev.classList.add("hidden");
+    const prev = document.getElementById("admSamplePreview");
+    if (state.sampleReceipt) { prev.src = state.sampleReceipt; prev.classList.remove("hidden"); } else prev.classList.add("hidden");
     if (document.activeElement?.id !== "editBannerUrl") fillBannerEditor();
-    if (document.activeElement?.id !== "editCourseImgUrl" && document.activeElement?.id !== "editCourseDesc" && document.activeElement?.id !== "editCoursePrice") {
-      fillCourseEditor();
-    }
-
-    document.getElementById("adminRequests").innerHTML = state.requests.length ? state.requests.map(r => `
-      <div class="card">
-        <div class="row">
-          <div><b>@${r.username}</b> • <span style="color:#60A5FA;font-weight:700">${r.courseTitle}</span></div>
-          <span class="pill ${r.status === 'approved' ? 'ok' : r.status === 'rejected' ? 'no' : 'wait'}">${r.status}</span>
-        </div>
-        <div class="sub" style="margin-top:4px">${t.lblPrice}: ${formatMoney(r.coursePrice)}</div>
-        ${r.receiptUrl ? `<img class="sample-img" src="${r.receiptUrl}" alt="Receipt" />` : ""}
-        <div class="row" style="margin-top:10px">
-          <button class="btn btn-ok" onclick="approveReq('${r.id}',30)">${t.approve30}</button>
-          <button class="btn btn-no" onclick="rejectReq('${r.id}')">${t.reject}</button>
-        </div>
-      </div>
-    `).join("") : `<div class="sub" style="margin-top:8px">${t.admNoReq}</div>`;
-  } else adm.classList.add("hidden");
+    if (!["editCourseImgUrl","editCourseDesc","editCoursePrice","editCoursePdfUrl"].includes(document.activeElement?.id)) fillCourseEditor();
+    renderAdminRequests();
+  }
 }
 
-render();
+document.addEventListener("visibilitychange", () => { if (!document.hidden) syncFromSupabase(); });
+loadCache();
+renderAll();
 syncFromSupabase();
-setInterval(syncFromSupabase, 10000);
 </script>
 </body>
 </html>
